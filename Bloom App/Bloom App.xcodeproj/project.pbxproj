@@ -14,6 +14,8 @@
 		436C7DA52F1BEDCF0071FF64 /* CheckboxStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 436C7DA32F1BEDA60071FF64 /* CheckboxStyle.swift */; };
 		43FE9CC12F1CD71E00CAA079 /* ResetPassword.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43FE9CC02F1CD71E00CAA079 /* ResetPassword.swift */; };
 		43FE9CD22F1D21E300CAA079 /* EmailVerificationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43FE9CD12F1D21CE00CAA079 /* EmailVerificationView.swift */; };
+		43FE9CDB2F1D41F800CAA079 /* SoundPlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43FE9CDA2F1D41F600CAA079 /* SoundPlayerView.swift */; };
+		43FE9CDD2F1D420600CAA079 /* ImageGalleryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43FE9CDC2F1D420400CAA079 /* ImageGalleryView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -25,6 +27,8 @@
 		436C7DA32F1BEDA60071FF64 /* CheckboxStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckboxStyle.swift; sourceTree = "<group>"; };
 		43FE9CC02F1CD71E00CAA079 /* ResetPassword.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResetPassword.swift; sourceTree = "<group>"; };
 		43FE9CD12F1D21CE00CAA079 /* EmailVerificationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmailVerificationView.swift; sourceTree = "<group>"; };
+		43FE9CDA2F1D41F600CAA079 /* SoundPlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundPlayerView.swift; sourceTree = "<group>"; };
+		43FE9CDC2F1D420400CAA079 /* ImageGalleryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageGalleryView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -66,6 +70,7 @@
 		436C7D942F1BE5D70071FF64 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				43FE9CD92F1D33DB00CAA079 /* BeruhigungViews */,
 				436C7DA62F1BFF9F0071FF64 /* LoginViews */,
 			);
 			path = Views;
@@ -83,6 +88,15 @@
 				436C7D952F1BE5ED0071FF64 /* LoginView.swift */,
 			);
 			path = LoginViews;
+			sourceTree = "<group>";
+		};
+		43FE9CD92F1D33DB00CAA079 /* BeruhigungViews */ = {
+			isa = PBXGroup;
+			children = (
+				43FE9CDC2F1D420400CAA079 /* ImageGalleryView.swift */,
+				43FE9CDA2F1D41F600CAA079 /* SoundPlayerView.swift */,
+			);
+			path = BeruhigungViews;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -163,7 +177,9 @@
 			files = (
 				436C7D992F1BE9C70071FF64 /* LoginView.swift in Sources */,
 				436C7D9A2F1BE9D10071FF64 /* RegisterView.swift in Sources */,
+				43FE9CDD2F1D420600CAA079 /* ImageGalleryView.swift in Sources */,
 				43FE9CC12F1CD71E00CAA079 /* ResetPassword.swift in Sources */,
+				43FE9CDB2F1D41F800CAA079 /* SoundPlayerView.swift in Sources */,
 				436C7DA22F1BEC760071FF64 /* BloomInputField.swift in Sources */,
 				436C7DA02F1BEC200071FF64 /* ForgotPasswordView.swift in Sources */,
 				43FE9CD22F1D21E300CAA079 /* EmailVerificationView.swift in Sources */,
