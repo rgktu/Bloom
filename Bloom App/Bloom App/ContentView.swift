@@ -52,7 +52,7 @@ struct ContentView: View {
                     // Überschrift und Logo
                     VStack(spacing: 0) {
                         HStack(spacing: 0) {
-                            Image("bloom")
+                            Image("bloom") // Stelle sicher, dass das Bild in Assets ist
                                 .resizable()
                                 .scaledToFit()
                                 .frame(width: 250, height: 250)
@@ -75,7 +75,6 @@ struct ContentView: View {
                     
                     // Buttons
                     VStack(spacing: 14) {
-                        // Navigation per String-Identifikator
                         Button(action: {
                             path.append("login")
                         }) {
@@ -131,12 +130,17 @@ struct ContentView: View {
                 }
             }
             // DIE NAVIGATIONS-ZENTRALE:
-            // Hier wird definiert, welche View bei welchem String erscheint
             .navigationDestination(for: String.self) { viewName in
                 if viewName == "login" {
                     LoginView(path: $path)
                 } else if viewName == "register" {
                     RegisterView(path: $path)
+                } else if viewName == "forgotPassword" {
+                    ForgotPasswordView(path: $path)
+                } else if viewName.contains("@") {
+                    // Falls der String ein @ enthält, ist es eine E-Mail
+                    // -> Zeige die Bestätigungsseite
+                    EmailVerificationView(path: $path, email: viewName)
                 }
             }
         }

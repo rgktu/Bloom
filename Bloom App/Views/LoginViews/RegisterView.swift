@@ -8,7 +8,6 @@
 import SwiftUI
 
 struct RegisterView: View {
-    // State Variablen für die Eingaben
     @State private var name = ""
     @State private var email = ""
     @State private var pass = ""
@@ -17,12 +16,10 @@ struct RegisterView: View {
     
     @Binding var path: NavigationPath
     
-    // Logik-Check: Ist das Formular bereit zum Absenden?
     var isFormValid: Bool {
         let hasAtSymbol = email.contains("@")
         let passwordsMatch = !pass.isEmpty && pass == confirm
         let nameNotEmpty = !name.isEmpty
-        
         return agb && hasAtSymbol && passwordsMatch && nameNotEmpty
     }
     
@@ -31,11 +28,9 @@ struct RegisterView: View {
             Color(red: 13/255, green: 22/255, blue: 38/255).ignoresSafeArea()
             
             VStack(spacing: 0) {
-                // Header
+                // Header (Balken entfernt)
                 HStack {
-                    Button(action: {
-                        path = NavigationPath() // Zurück zur ContentView
-                    }) {
+                    Button(action: { path.removeLast() }) {
                         Image(systemName: "chevron.left")
                             .foregroundColor(.white)
                             .padding(12)
@@ -43,12 +38,9 @@ struct RegisterView: View {
                             .clipShape(Circle())
                     }
                     Spacer()
-                    HStack(spacing: 6) {
-                        Capsule().fill(Color.blue).frame(width: 35, height: 4)
-                        Capsule().fill(Color.white.opacity(0.2)).frame(width: 35, height: 4)
-                    }
-                    Spacer()
-                    Circle().frame(width: 44).opacity(0)
+                    
+                    // Der Bereich, wo die Striche waren, ist jetzt leer
+                    // Das sorgt dafür, dass das Design "atmen" kann
                 }
                 .padding([.horizontal, .top])
                 
@@ -73,7 +65,6 @@ struct RegisterView: View {
                                     .keyboardType(.emailAddress)
                                     .autocapitalization(.none)
                                 
-                                // Kleiner Hinweis, falls das @ fehlt
                                 if !email.isEmpty && !email.contains("@") {
                                     Text("Ungültige E-Mail Adresse")
                                         .font(.caption2)
@@ -86,7 +77,6 @@ struct RegisterView: View {
                             
                             VStack(alignment: .leading, spacing: 4) {
                                 BloomInputField(label: "WIEDERHOLEN", placeholder: "********", text: $confirm, isSecure: true)
-                                
                                 if !confirm.isEmpty && pass != confirm {
                                     Text("Passwörter stimmen nicht überein")
                                         .font(.caption2)
@@ -106,11 +96,10 @@ struct RegisterView: View {
                     .padding(.horizontal, 25)
                 }
                 
-                // Bottom Buttons
+                // Buttons unten
                 VStack(spacing: 16) {
                     Button(action: {
-                        // Register Logik hier
-                        print("Registrierung für \(email) gestartet")
+                        path.append(email)
                     }) {
                         Text("Konto erstellen")
                             .font(.headline)
@@ -122,17 +111,11 @@ struct RegisterView: View {
                     }
                     .disabled(!isFormValid)
                     
-                    // LOGIN LINK mit Slide-Effekt
                     HStack(spacing: 4) {
                         Text("Bereits ein Konto?")
                             .foregroundColor(.white.opacity(0.6))
-                        
-                        Button(action: {
-                            path.append("login")
-                        }) {
-                            Text("Anmelden")
-                                .foregroundColor(.blue)
-                                .bold()
+                        Button(action: { path.removeLast() }) {
+                            Text("Anmelden").foregroundColor(.blue).bold()
                         }
                     }
                     .font(.system(size: 15))
