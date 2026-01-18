@@ -6,8 +6,23 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		436C7D992F1BE9C70071FF64 /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 436C7D952F1BE5ED0071FF64 /* LoginView.swift */; };
+		436C7D9A2F1BE9D10071FF64 /* RegisterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 436C7D962F1BE5FE0071FF64 /* RegisterView.swift */; };
+		436C7DA02F1BEC200071FF64 /* ForgotPasswordView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 436C7D9F2F1BEC0E0071FF64 /* ForgotPasswordView.swift */; };
+		436C7DA22F1BEC760071FF64 /* BloomInputField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 436C7DA12F1BEC740071FF64 /* BloomInputField.swift */; };
+		436C7DA52F1BEDCF0071FF64 /* CheckboxStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 436C7DA32F1BEDA60071FF64 /* CheckboxStyle.swift */; };
+		43FE9CC12F1CD71E00CAA079 /* ResetPassword.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43FE9CC02F1CD71E00CAA079 /* ResetPassword.swift */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		436C7D512F1BD7720071FF64 /* Bloom App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Bloom App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		436C7D952F1BE5ED0071FF64 /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
+		436C7D962F1BE5FE0071FF64 /* RegisterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegisterView.swift; sourceTree = "<group>"; };
+		436C7D9F2F1BEC0E0071FF64 /* ForgotPasswordView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForgotPasswordView.swift; sourceTree = "<group>"; };
+		436C7DA12F1BEC740071FF64 /* BloomInputField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BloomInputField.swift; sourceTree = "<group>"; };
+		436C7DA32F1BEDA60071FF64 /* CheckboxStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckboxStyle.swift; sourceTree = "<group>"; };
+		43FE9CC02F1CD71E00CAA079 /* ResetPassword.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResetPassword.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -33,6 +48,7 @@
 			isa = PBXGroup;
 			children = (
 				436C7D532F1BD7720071FF64 /* Bloom App */,
+				436C7D942F1BE5D70071FF64 /* Views */,
 				436C7D522F1BD7720071FF64 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -43,6 +59,27 @@
 				436C7D512F1BD7720071FF64 /* Bloom App.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		436C7D942F1BE5D70071FF64 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				436C7DA62F1BFF9F0071FF64 /* LoginViews */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		436C7DA62F1BFF9F0071FF64 /* LoginViews */ = {
+			isa = PBXGroup;
+			children = (
+				436C7DA32F1BEDA60071FF64 /* CheckboxStyle.swift */,
+				436C7DA12F1BEC740071FF64 /* BloomInputField.swift */,
+				436C7D9F2F1BEC0E0071FF64 /* ForgotPasswordView.swift */,
+				43FE9CC02F1CD71E00CAA079 /* ResetPassword.swift */,
+				436C7D962F1BE5FE0071FF64 /* RegisterView.swift */,
+				436C7D952F1BE5ED0071FF64 /* LoginView.swift */,
+			);
+			path = LoginViews;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -94,6 +131,8 @@
 			);
 			mainGroup = 436C7D482F1BD7720071FF64;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 436C7D522F1BD7720071FF64 /* Products */;
 			projectDirPath = "";
@@ -119,6 +158,12 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				436C7D992F1BE9C70071FF64 /* LoginView.swift in Sources */,
+				436C7D9A2F1BE9D10071FF64 /* RegisterView.swift in Sources */,
+				43FE9CC12F1CD71E00CAA079 /* ResetPassword.swift in Sources */,
+				436C7DA22F1BEC760071FF64 /* BloomInputField.swift in Sources */,
+				436C7DA02F1BEC200071FF64 /* ForgotPasswordView.swift in Sources */,
+				436C7DA52F1BEDCF0071FF64 /* CheckboxStyle.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -251,7 +296,9 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
 				ENABLE_PREVIEWS = YES;
+				"EXCLUDED_ARCHS[sdk=*]" = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -282,6 +329,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = SM99UV9564;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
