@@ -14,6 +14,18 @@
 		436C7DA52F1BEDCF0071FF64 /* CheckboxStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 436C7DA32F1BEDA60071FF64 /* CheckboxStyle.swift */; };
 		43FE9CC12F1CD71E00CAA079 /* ResetPassword.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43FE9CC02F1CD71E00CAA079 /* ResetPassword.swift */; };
 		43FE9CD22F1D21E300CAA079 /* EmailVerificationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43FE9CD12F1D21CE00CAA079 /* EmailVerificationView.swift */; };
+		43FE9CEC2F1D441100CAA079 /* Home.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43FE9CEB2F1D440E00CAA079 /* Home.swift */; };
+		43FE9CEE2F1D442500CAA079 /* Bewegung.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43FE9CED2F1D442100CAA079 /* Bewegung.swift */; };
+		43FE9CF02F1D4DF400CAA079 /* Profile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43FE9CEF2F1D4DE900CAA079 /* Profile.swift */; };
+		43FE9CF32F1D4F9700CAA079 /* Atemuebungen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43FE9CF22F1D4F8F00CAA079 /* Atemuebungen.swift */; };
+		43FE9CF62F1DBBF700CAA079 /* SoundModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43FE9CF52F1DBBF500CAA079 /* SoundModel.swift */; };
+		43FE9CF82F1DBC0300CAA079 /* AudioManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43FE9CF72F1DBC0100CAA079 /* AudioManager.swift */; };
+		43FE9CFA2F1DBE9900CAA079 /* Beruhigung.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43FE9CF92F1DBE8700CAA079 /* Beruhigung.swift */; };
+		43FE9CFC2F1DBEA200CAA079 /* Kalender.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43FE9CFB2F1DBE9E00CAA079 /* Kalender.swift */; };
+		43FE9CFE2F1DBEB000CAA079 /* Statistiken.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43FE9CFD2F1DBEA600CAA079 /* Statistiken.swift */; };
+		43FE9D002F1DC04B00CAA079 /* bird.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 43FE9CFF2F1DC04B00CAA079 /* bird.mp3 */; };
+		43FE9D032F1DC72D00CAA079 /* rain.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 43FE9D022F1DC72D00CAA079 /* rain.mp3 */; };
+		43FE9D042F1DC72D00CAA079 /* ocean.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 43FE9D012F1DC72D00CAA079 /* ocean.mp3 */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -25,6 +37,18 @@
 		436C7DA32F1BEDA60071FF64 /* CheckboxStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckboxStyle.swift; sourceTree = "<group>"; };
 		43FE9CC02F1CD71E00CAA079 /* ResetPassword.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResetPassword.swift; sourceTree = "<group>"; };
 		43FE9CD12F1D21CE00CAA079 /* EmailVerificationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmailVerificationView.swift; sourceTree = "<group>"; };
+		43FE9CEB2F1D440E00CAA079 /* Home.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Home.swift; sourceTree = "<group>"; };
+		43FE9CED2F1D442100CAA079 /* Bewegung.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Bewegung.swift; sourceTree = "<group>"; };
+		43FE9CEF2F1D4DE900CAA079 /* Profile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Profile.swift; sourceTree = "<group>"; };
+		43FE9CF22F1D4F8F00CAA079 /* Atemuebungen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Atemuebungen.swift; sourceTree = "<group>"; };
+		43FE9CF52F1DBBF500CAA079 /* SoundModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundModel.swift; sourceTree = "<group>"; };
+		43FE9CF72F1DBC0100CAA079 /* AudioManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioManager.swift; sourceTree = "<group>"; };
+		43FE9CF92F1DBE8700CAA079 /* Beruhigung.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Beruhigung.swift; sourceTree = "<group>"; };
+		43FE9CFB2F1DBE9E00CAA079 /* Kalender.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Kalender.swift; sourceTree = "<group>"; };
+		43FE9CFD2F1DBEA600CAA079 /* Statistiken.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Statistiken.swift; sourceTree = "<group>"; };
+		43FE9CFF2F1DC04B00CAA079 /* bird.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = bird.mp3; sourceTree = "<group>"; };
+		43FE9D012F1DC72D00CAA079 /* ocean.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = ocean.mp3; sourceTree = "<group>"; };
+		43FE9D022F1DC72D00CAA079 /* rain.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = rain.mp3; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -66,6 +90,9 @@
 		436C7D942F1BE5D70071FF64 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				43FE9CF42F1DBBE600CAA079 /* BeruhigungViews */,
+				43FE9CF12F1D4F7F00CAA079 /* AtemViews */,
+				43FE9CEA2F1D440200CAA079 /* HomeViews */,
 				436C7DA62F1BFF9F0071FF64 /* LoginViews */,
 			);
 			path = Views;
@@ -83,6 +110,39 @@
 				436C7D952F1BE5ED0071FF64 /* LoginView.swift */,
 			);
 			path = LoginViews;
+			sourceTree = "<group>";
+		};
+		43FE9CEA2F1D440200CAA079 /* HomeViews */ = {
+			isa = PBXGroup;
+			children = (
+				43FE9CEF2F1D4DE900CAA079 /* Profile.swift */,
+				43FE9CED2F1D442100CAA079 /* Bewegung.swift */,
+				43FE9CEB2F1D440E00CAA079 /* Home.swift */,
+			);
+			path = HomeViews;
+			sourceTree = "<group>";
+		};
+		43FE9CF12F1D4F7F00CAA079 /* AtemViews */ = {
+			isa = PBXGroup;
+			children = (
+				43FE9CF22F1D4F8F00CAA079 /* Atemuebungen.swift */,
+			);
+			path = AtemViews;
+			sourceTree = "<group>";
+		};
+		43FE9CF42F1DBBE600CAA079 /* BeruhigungViews */ = {
+			isa = PBXGroup;
+			children = (
+				43FE9CFD2F1DBEA600CAA079 /* Statistiken.swift */,
+				43FE9CFB2F1DBE9E00CAA079 /* Kalender.swift */,
+				43FE9CF92F1DBE8700CAA079 /* Beruhigung.swift */,
+				43FE9CF72F1DBC0100CAA079 /* AudioManager.swift */,
+				43FE9CF52F1DBBF500CAA079 /* SoundModel.swift */,
+				43FE9CFF2F1DC04B00CAA079 /* bird.mp3 */,
+				43FE9D012F1DC72D00CAA079 /* ocean.mp3 */,
+				43FE9D022F1DC72D00CAA079 /* rain.mp3 */,
+			);
+			path = BeruhigungViews;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -151,6 +211,9 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				43FE9D002F1DC04B00CAA079 /* bird.mp3 in Resources */,
+				43FE9D032F1DC72D00CAA079 /* rain.mp3 in Resources */,
+				43FE9D042F1DC72D00CAA079 /* ocean.mp3 in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -162,10 +225,19 @@
 			buildActionMask = 2147483647;
 			files = (
 				436C7D992F1BE9C70071FF64 /* LoginView.swift in Sources */,
+				43FE9CF32F1D4F9700CAA079 /* Atemuebungen.swift in Sources */,
+				43FE9CF02F1D4DF400CAA079 /* Profile.swift in Sources */,
+				43FE9CFE2F1DBEB000CAA079 /* Statistiken.swift in Sources */,
+				43FE9CF82F1DBC0300CAA079 /* AudioManager.swift in Sources */,
+				43FE9CEE2F1D442500CAA079 /* Bewegung.swift in Sources */,
+				43FE9CEC2F1D441100CAA079 /* Home.swift in Sources */,
 				436C7D9A2F1BE9D10071FF64 /* RegisterView.swift in Sources */,
 				43FE9CC12F1CD71E00CAA079 /* ResetPassword.swift in Sources */,
 				436C7DA22F1BEC760071FF64 /* BloomInputField.swift in Sources */,
+				43FE9CFA2F1DBE9900CAA079 /* Beruhigung.swift in Sources */,
 				436C7DA02F1BEC200071FF64 /* ForgotPasswordView.swift in Sources */,
+				43FE9CFC2F1DBEA200CAA079 /* Kalender.swift in Sources */,
+				43FE9CF62F1DBBF700CAA079 /* SoundModel.swift in Sources */,
 				43FE9CD22F1D21E300CAA079 /* EmailVerificationView.swift in Sources */,
 				436C7DA52F1BEDCF0071FF64 /* CheckboxStyle.swift in Sources */,
 			);

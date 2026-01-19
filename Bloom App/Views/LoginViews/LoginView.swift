@@ -95,6 +95,9 @@ struct LoginView: View {
                 Button(action: {
                     // Login Logik hier ausführen
                     print("Login versucht mit: \(email)")
+                    
+                    // NAVIGATIONS-LOGIK: Schiebt den Homescreen auf den Stack
+                    path.append("home")
                 }) {
                     Text("Anmelden")
                         .font(.headline)

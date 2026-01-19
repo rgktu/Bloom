@@ -25,12 +25,19 @@ struct RegisterView: View {
     
     var body: some View {
         ZStack {
-            Color(red: 13/255, green: 22/255, blue: 38/255).ignoresSafeArea()
+            // Bloom Hintergrund
+            Color(red: 13/255, green: 22/255, blue: 38/255)
+                .ignoresSafeArea()
             
             VStack(spacing: 0) {
-                // Header (Balken entfernt)
+                // Header
                 HStack {
-                    Button(action: { path.removeLast() }) {
+                    // DER PFEIL OBEN LINKS
+                    Button(action: {
+                        // Leert den gesamten Pfad und schickt dich sofort
+                        // zur allerersten Seite (ContentView/Startseite)
+                        path = NavigationPath()
+                    }) {
                         Image(systemName: "chevron.left")
                             .foregroundColor(.white)
                             .padding(12)
@@ -38,9 +45,6 @@ struct RegisterView: View {
                             .clipShape(Circle())
                     }
                     Spacer()
-                    
-                    // Der Bereich, wo die Striche waren, ist jetzt leer
-                    // Das sorgt dafür, dass das Design "atmen" kann
                 }
                 .padding([.horizontal, .top])
                 
@@ -99,7 +103,8 @@ struct RegisterView: View {
                 // Buttons unten
                 VStack(spacing: 16) {
                     Button(action: {
-                        path.append(email)
+                        // Nach Erstellung ebenfalls zur Startseite
+                        path = NavigationPath()
                     }) {
                         Text("Konto erstellen")
                             .font(.headline)
@@ -114,8 +119,14 @@ struct RegisterView: View {
                     HStack(spacing: 4) {
                         Text("Bereits ein Konto?")
                             .foregroundColor(.white.opacity(0.6))
-                        Button(action: { path.removeLast() }) {
-                            Text("Anmelden").foregroundColor(.blue).bold()
+                        
+                        // DIREKTER SPRUNG IN DIE LOGIN VIEW
+                        Button(action: {
+                            path.append("login")
+                        }) {
+                            Text("Anmelden")
+                                .foregroundColor(.blue)
+                                .bold()
                         }
                     }
                     .font(.system(size: 15))
@@ -126,6 +137,11 @@ struct RegisterView: View {
             }
         }
         .navigationBarHidden(true)
+        .navigationDestination(for: String.self) { value in
+            if value == "login" {
+                LoginView(path: $path)
+            }
+        }
     }
 }
 
