@@ -52,8 +52,6 @@ struct Beruhigung: View {
                             soundSection
                         } else if selectedCategory == "Bilder" {
                             // MARK: BILDER SEKTION
-                            
-                            // 1. Balken-Button oben
                             PhotosPicker(selection: $selectedItems, matching: .images) {
                                 HStack {
                                     Image(systemName: "photo.badge.plus")
@@ -77,17 +75,16 @@ struct Beruhigung: View {
                             sectionTitle("Ruhe & Kosmos")
                             standardImageGrid(data: [("Sterne", "sparkles"), ("Mond", "moon.stars.fill")])
                             
-                            // 3. Hinzugefügte Bilder (FIX: Quadratisch & nicht verzerrt)
                             if !userImages.isEmpty {
                                 sectionTitle("Hinzugefügte Bilder")
                                 LazyVGrid(columns: [GridItem(.flexible(), spacing: 15), GridItem(.flexible(), spacing: 15)], spacing: 15) {
                                     ForEach(userImages) { item in
                                         item.image
                                             .resizable()
-                                            .aspectRatio(contentMode: .fill) // Füllt die Fläche aus
+                                            .aspectRatio(contentMode: .fill)
                                             .frame(minWidth: 0, maxWidth: .infinity)
-                                            .frame(height: 180) // Einheitliche Höhe
-                                            .clipped() // WICHTIG: Schneidet Überstände ab -> kein Verzerren
+                                            .frame(height: 180)
+                                            .clipped()
                                             .cornerRadius(22)
                                             .onTapGesture {
                                                 withAnimation(.spring()) {
@@ -105,7 +102,7 @@ struct Beruhigung: View {
                 }
             }
             
-            // MARK: VOLLBILD FIX (Schritt zurück statt Startseite)
+            // MARK: VOLLBILD ANSICHT
             if let fullImage = selectedFullScreenImage {
                 ZStack {
                     Color.black.ignoresSafeArea()
@@ -137,6 +134,8 @@ struct Beruhigung: View {
                 .zIndex(10)
             }
         }
+        // HIER IST DER FIX: Versteckt den Haupt-Zurück-Button, wenn ein Bild groß ist
+        .navigationBarBackButtonHidden(selectedFullScreenImage != nil)
         .fileImporter(isPresented: $showFilePicker, allowedContentTypes: [.mp3], allowsMultipleSelection: false) { result in
             switch result {
             case .success(let urls):
@@ -175,10 +174,9 @@ struct Beruhigung: View {
                 }
             }
         }
-        selectedItems = [] // Reset für neue Auswahl
+        selectedItems = []
     }
     
-    // MARK: - UI Sektionen
     private var headerView: some View {
         HStack {
             Text("Beruhigung").font(.system(size: 34, weight: .bold)).foregroundColor(.white)

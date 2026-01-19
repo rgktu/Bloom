@@ -10,6 +10,8 @@ import SwiftUI
 struct Homescreen: View {
     @State private var animateGradient = false
     @State private var selectedTab = "house"
+    // NEU: State für das SOS-Fenster
+    @State private var showSOS = false
     
     var body: some View {
         NavigationStack {
@@ -24,9 +26,14 @@ struct Homescreen: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 
                 // 3. UI-Ebene (Tab Bar)
-                CustomTabBar(selectedTab: $selectedTab)
+                // ÄNDERUNG: showSOS Binding übergeben
+                CustomTabBar(selectedTab: $selectedTab, showSOS: $showSOS)
             }
             .ignoresSafeArea(.container, edges: .bottom)
+            // NEU: Das SOS Fenster als Overlay über die gesamte App
+            .fullScreenCover(isPresented: $showSOS) {
+                SOSStartView(isPresented: $showSOS, selectedTab: $selectedTab)
+            }
         }
     }
     
@@ -124,7 +131,7 @@ struct Homescreen: View {
     }
 }
 
-// MARK: - UI Komponenten (Karten & Buttons)
+// MARK: - UI Komponenten (Karten & Buttons) - Unverändert
 
 struct BeruhigungCard: View {
     let icon: String
@@ -213,6 +220,8 @@ struct MainCircleButton: View {
 
 struct CustomTabBar: View {
     @Binding var selectedTab: String
+    // NEU: Binding für SOS Zustand
+    @Binding var showSOS: Bool
     
     var body: some View {
         ZStack(alignment: .bottom) {
@@ -235,7 +244,12 @@ struct CustomTabBar: View {
             .padding(.bottom, 38)
             .background(Color(red: 5/255, green: 11/255, blue: 26/255))
             
-            Button(action: { print("Notfall") }) {
+            // ÄNDERUNG: Button setzt showSOS auf true
+            Button(action: {
+                withAnimation(.spring()) {
+                    showSOS = true
+                }
+            }) {
                 ZStack {
                     Circle()
                         .fill(Color(red: 5/255, green: 11/255, blue: 26/255))

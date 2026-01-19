@@ -26,6 +26,7 @@
 		43FE9D002F1DC04B00CAA079 /* bird.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 43FE9CFF2F1DC04B00CAA079 /* bird.mp3 */; };
 		43FE9D032F1DC72D00CAA079 /* rain.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 43FE9D022F1DC72D00CAA079 /* rain.mp3 */; };
 		43FE9D042F1DC72D00CAA079 /* ocean.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 43FE9D012F1DC72D00CAA079 /* ocean.mp3 */; };
+		43FE9D082F1E203500CAA079 /* SOSStartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43FE9D072F1E203300CAA079 /* SOSStartView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -49,6 +50,7 @@
 		43FE9CFF2F1DC04B00CAA079 /* bird.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = bird.mp3; sourceTree = "<group>"; };
 		43FE9D012F1DC72D00CAA079 /* ocean.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = ocean.mp3; sourceTree = "<group>"; };
 		43FE9D022F1DC72D00CAA079 /* rain.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = rain.mp3; sourceTree = "<group>"; };
+		43FE9D072F1E203300CAA079 /* SOSStartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SOSStartView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -90,6 +92,7 @@
 		436C7D942F1BE5D70071FF64 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				43FE9D062F1E202500CAA079 /* SOSViews */,
 				43FE9CF42F1DBBE600CAA079 /* BeruhigungViews */,
 				43FE9CF12F1D4F7F00CAA079 /* AtemViews */,
 				43FE9CEA2F1D440200CAA079 /* HomeViews */,
@@ -143,6 +146,14 @@
 				43FE9D022F1DC72D00CAA079 /* rain.mp3 */,
 			);
 			path = BeruhigungViews;
+			sourceTree = "<group>";
+		};
+		43FE9D062F1E202500CAA079 /* SOSViews */ = {
+			isa = PBXGroup;
+			children = (
+				43FE9D072F1E203300CAA079 /* SOSStartView.swift */,
+			);
+			path = SOSViews;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -232,6 +243,7 @@
 				43FE9CEE2F1D442500CAA079 /* Bewegung.swift in Sources */,
 				43FE9CEC2F1D441100CAA079 /* Home.swift in Sources */,
 				436C7D9A2F1BE9D10071FF64 /* RegisterView.swift in Sources */,
+				43FE9D082F1E203500CAA079 /* SOSStartView.swift in Sources */,
 				43FE9CC12F1CD71E00CAA079 /* ResetPassword.swift in Sources */,
 				436C7DA22F1BEC760071FF64 /* BloomInputField.swift in Sources */,
 				43FE9CFA2F1DBE9900CAA079 /* Beruhigung.swift in Sources */,

@@ -25,11 +25,11 @@ struct AtemuebungView: View {
 
     var body: some View {
         ZStack {
-            // Hintergrund-Farbe (optional, falls benötigt)
-            Color.clear.ignoresSafeArea()
+            // Hintergrund
+            Color(red: 10/255, green: 17/255, blue: 33/255).ignoresSafeArea()
 
-            // MARK: - Navigation (Abbrechen Button)
-            if exerciseState != .countdown {
+            // MARK: - Navigation
+            if exerciseState != .countdown && exerciseState != .finished {
                 VStack {
                     HStack {
                         Button(action: { withAnimation { selectedTab = "house" } }) {
@@ -49,16 +49,10 @@ struct AtemuebungView: View {
             }
 
             VStack(spacing: 0) {
-                // TITEL: Festgelegter Abstand nach oben
-                Text("Tägliche Atemübungen")
-                    .font(.title)
-                    .fontWeight(.bold)
-                    .foregroundStyle(.white)
-                    .padding(.top, 85)
-
                 switch exerciseState {
                 case .ready:
-                    // START-SCREEN
+                    Text("Tägliche Atemübungen")
+                        .font(.title).fontWeight(.bold).foregroundStyle(.white).padding(.top, 85)
                     Spacer()
                     Button(action: { startCountdownSequence() }) {
                         VStack(spacing: 25) {
@@ -67,100 +61,70 @@ struct AtemuebungView: View {
                                 Circle().fill(LinearGradient(colors: [.blue, .blue.opacity(0.7)], startPoint: .top, endPoint: .bottom)).frame(width: 110, height: 110)
                                 Image(systemName: "play.fill").font(.system(size: 50)).foregroundColor(.white)
                             }
-                            Text("ÜBUNG STARTEN")
-                                .font(.headline)
-                                .fontWeight(.bold)
-                                .foregroundColor(.white)
-                                .tracking(3)
+                            Text("ÜBUNG STARTEN").font(.headline).fontWeight(.bold).foregroundColor(.white).tracking(3)
                         }
                     }
                     .padding(.bottom, 180)
                     Spacer()
 
                 case .countdown:
-                    // COUNTDOWN
+                    Text("Tägliche Atemübungen")
+                        .font(.title).fontWeight(.bold).foregroundStyle(.white).padding(.top, 85)
                     Spacer()
                     VStack(spacing: 20) {
-                        Text("Bereit machen...")
-                            .font(.title3)
-                            .foregroundColor(.white.opacity(0.5))
-                        
-                        Text("\(countdownValue)")
-                            .font(.system(size: 160, weight: .bold, design: .rounded))
-                            .foregroundColor(.white)
-                            .id("cnt_\(countdownValue)")
+                        Text("Bereit machen...").font(.title3).foregroundColor(.white.opacity(0.5))
+                        Text("\(countdownValue)").font(.system(size: 160, weight: .bold, design: .rounded)).foregroundColor(.white).id("cnt_\(countdownValue)")
                     }
                     .padding(.bottom, 175)
                     Spacer()
 
                 case .active:
-                    // AKTIVE ÜBUNG
+                    Text("Tägliche Atemübungen")
+                        .font(.title).fontWeight(.bold).foregroundStyle(.white).padding(.top, 85)
                     VStack(spacing: 15) {
-                        Text(statusText.uppercased())
-                            .font(.system(size: 20, weight: .bold))
-                            .foregroundStyle(Color(red: 47/255, green: 138/255, blue: 177/255))
-                            .tracking(2)
-                        
+                        Text(statusText.uppercased()).font(.system(size: 20, weight: .bold)).foregroundStyle(Color(red: 47/255, green: 138/255, blue: 177/255)).tracking(2)
                         BreathingCircleView(arcAngle: arcAngle, showTopGlow: showTopGlow, counterText: secondsLeft != nil ? "\(secondsLeft!)" : "", circleScale: circleScale)
-                        
-                        // Zeigt maximal Runde 10 von 10 an
-                        Text("Runde \(min(11 - remainingRounds, 10)) von 10")
-                            .font(.title3)
-                            .fontWeight(.medium)
-                            .foregroundColor(.white.opacity(0.8))
-                            .scaleEffect(roundScale)
-                            .padding(.top, 5)
+                        Text("Runde \(min(11 - remainingRounds, 10)) von 10").font(.title3).fontWeight(.medium).foregroundColor(.white.opacity(0.8)).scaleEffect(roundScale).padding(.top, 5)
                     }
                     .padding(.top, 30)
-                    
-                    Spacer() // Platz zwischen Rundenanzeige und Karte
-                    
+                    Spacer()
                     PracticeSequenceCard(title: "AKTUELLE ABFOLGE", sequenceName: "1-2-3 Technik", dotColor: Color(red: 47/255, green: 138/255, blue: 177/255)) {}
-                        .padding(.horizontal, 30)
-                        .padding(.bottom, 160) // Abstand zur TabBar unten
+                        .padding(.horizontal, 30).padding(.bottom, 160)
 
                 case .finished:
-                    // ABSCHLUSS-SCREEN
-                    Spacer()
-                    VStack(spacing: 35) {
-                        Image(systemName: "checkmark.seal.fill")
-                            .font(.system(size: 100))
-                            .foregroundColor(.green)
-                            .shadow(color: .green.opacity(0.4), radius: 20)
-                        
-                        VStack(spacing: 10) {
-                            Text("Hervorragend!")
-                                .font(.largeTitle).fontWeight(.bold).foregroundColor(.white)
-                            Text("Sitzung erfolgreich beendet.")
-                                .font(.headline).foregroundColor(.white.opacity(0.6))
-                        }
-                        
-                        VStack(spacing: 15) {
+                    VStack(spacing: 0) {
+                        Spacer().frame(height: 40)
+                        Image("bloom").resizable().scaledToFit().frame(width: 270, height: 270).shadow(color: Color.blue.opacity(0.4), radius: 30).padding(.bottom, 30)
+                        VStack(spacing: 8) { Text("Gut gemacht,"); Text("Max.") }.font(.system(size: 42, weight: .bold)).foregroundColor(.white).multilineTextAlignment(.center).padding(.bottom, 15)
+                        Text("Wie fühlst du dich jetzt?").font(.system(size: 20)).foregroundColor(.white.opacity(0.6)).padding(.bottom, 70)
+                        VStack(spacing: 20) {
+                            Button(action: { withAnimation { selectedTab = "house" } }) {
+                                Text("Viel besser").font(.system(size: 18, weight: .medium)).foregroundColor(.white).frame(maxWidth: .infinity).frame(height: 65).background(RoundedRectangle(cornerRadius: 35).stroke(Color.white.opacity(0.2), lineWidth: 1.5))
+                            }
                             Button(action: { restart() }) {
-                                Text("Nochmal")
-                                    .font(.headline)
-                                    .foregroundColor(.white)
-                                    .frame(maxWidth: .infinity)
-                                    .frame(height: 55)
-                                    .background(Color.white.opacity(0.15))
-                                    .cornerRadius(18)
-                            }
-                            
-                            // Button führt zu nichts (keine Aktion im closure)
-                            Button(action: { }) {
-                                Text("Weitere Übungen")
-                                    .font(.headline)
-                                    .foregroundColor(.white)
-                                    .frame(maxWidth: .infinity)
-                                    .frame(height: 55)
-                                    .background(Color.blue)
-                                    .cornerRadius(18)
+                                Text("Noch etwas unruhig").font(.system(size: 18, weight: .medium)).foregroundColor(.white).frame(maxWidth: .infinity).frame(height: 65).background(RoundedRectangle(cornerRadius: 35).stroke(Color.white.opacity(0.2), lineWidth: 1.5))
                             }
                         }
-                        .padding(.horizontal, 50)
+                        .padding(.horizontal, 40)
+                        Spacer().frame(height: 230)
                     }
-                    .padding(.bottom, 100)
-                    Spacer()
+                }
+            }
+        }
+        // MARK: - Sofort-Start Logik
+        .onAppear {
+            if selectedTab == "wind_instant" {
+                // Wir schalten direkt auf "active" um
+                exerciseState = .active
+                statusText = "Bereit?"
+                secondsLeft = nil
+                
+                // Wir setzen den Tab-Namen im Hintergrund auf "wind" zurück
+                selectedTab = "wind"
+                
+                // Kurze Pause für das Auge, dann startet die Animation
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                    Task { await runExercise() }
                 }
             }
         }
@@ -176,12 +140,9 @@ struct AtemuebungView: View {
             } else {
                 timer.invalidate()
                 withAnimation { exerciseState = .active }
-                
-                // Chill-Phase: 2 Sek ohne Zahl im Kreis
                 statusText = "Bereit?"
                 secondsLeft = nil
-                
-                DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
                     Task { await runExercise() }
                 }
             }
@@ -197,24 +158,15 @@ struct AtemuebungView: View {
     private func runExercise() async {
         remainingRounds = 10
         while remainingRounds > 0 {
-            // Beruhigender Runden-Plopp
             withAnimation(.easeInOut(duration: 0.8)) { roundScale = 1.2 }
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
                 withAnimation(.easeInOut(duration: 0.8)) { roundScale = 1.0 }
             }
-            
             await inhale()
             await pause(1, text: "Halten", glow: true)
             await exhale()
-            
             remainingRounds -= 1
-            
-            // Sofortiger Stopp nach Runde 10
-            if remainingRounds == 0 {
-                break
-            } else {
-                await pause(2, text: "Pause", glow: false)
-            }
+            if remainingRounds == 0 { break } else { await pause(2, text: "Pause", glow: false) }
         }
         withAnimation { exerciseState = .finished }
         UINotificationFeedbackGenerator().notificationOccurred(.success)
@@ -239,7 +191,7 @@ struct AtemuebungView: View {
     }
 }
 
-// MARK: - Subviews
+// Subviews (BreathingCircleView, PracticeSequenceCard, OrbitDotsRing) bleiben identisch wie zuvor...
 struct BreathingCircleView: View {
     let arcAngle: Double; let showTopGlow: Bool; let counterText: String; let circleScale: CGFloat
     let lightBlue = Color(red: 47/255, green: 138/255, blue: 177/255)
