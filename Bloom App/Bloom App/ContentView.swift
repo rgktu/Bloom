@@ -1,23 +1,36 @@
-//
-//  ContentView.swift
-//  Bloom App
-//
-//  Created by Göktu on 17.01.26.
-//
-
 import SwiftUI
 
 struct ContentView: View {
+    // MARK: - States & Settings
     @State private var animateGradient = false
-    
-    // WICHTIG: Das ist der Pfad, der die gesamte Navigation steuert
     @State private var path = NavigationPath()
     
+    // Dieser Schalter steuert, ob Login oder Home angezeigt wird
+    @AppStorage("isLoggedIn") private var isLoggedIn: Bool = false
+    
+    @EnvironmentObject var settings: UserSettings
+    
     var body: some View {
-        // Wir binden den NavigationStack an den 'path'
+        Group {
+            if isLoggedIn {
+                // ZEIGE HOMESCREEN, WENN EINGELOGGT
+                NavigationStack(path: $path) {
+                    Homescreen(path: $path)
+                }
+            } else {
+                // ZEIGE START-DESIGN, WENN NICHT EINGELOGGT
+                loginFlow
+            }
+        }
+        // Sorgt für einen sanften Übergang beim Wechseln der Ansichten
+        .animation(.easeInOut(duration: 0.5), value: isLoggedIn)
+    }
+    
+    // MARK: - Login Flow Design
+    private var loginFlow: some View {
         NavigationStack(path: $path) {
             ZStack {
-                // Hintergrund
+                // Hintergrund-Ebene mit Animation
                 LinearGradient(
                     colors: [
                         Color(red: 10/255, green: 20/255, blue: 40/255),
@@ -35,11 +48,12 @@ struct ContentView: View {
                 }
                 
                 VStack(spacing: 0) {
-                    // Oben der Knopf
+                    // Skip Button
                     HStack {
                         Spacer()
                         Button("Überspringen") {
-                            // Hier könntest du direkt zur Hauptseite springen
+                            // FIX: Setzt den Status auf eingeloggt, ContentView springt sofort zum Home
+                            isLoggedIn = true
                         }
                         .foregroundColor(.white.opacity(0.6))
                         .font(.system(size: 16))
@@ -49,7 +63,7 @@ struct ContentView: View {
                     
                     Spacer(minLength: 10)
                     
-                    // Überschrift und Logo
+                    // Logo Bereich
                     VStack(spacing: 0) {
                         HStack(spacing: 0) {
                             Image("bloom") // Stelle sicher, dass das Bild in Assets ist
@@ -71,13 +85,12 @@ struct ContentView: View {
                             .padding(.top, -40)
                             .padding(.leading, -20)
                     }
+                    
                     Spacer(minLength: 20)
                     
-                    // Buttons
+                    // Button Bereich
                     VStack(spacing: 14) {
-                        Button(action: {
-                            path.append("login")
-                        }) {
+                        Button(action: { path.append("login") }) {
                             Text("Kostenlos anmelden")
                                 .font(.headline)
                                 .foregroundColor(.white)
@@ -87,9 +100,7 @@ struct ContentView: View {
                                 .cornerRadius(27)
                         }
                         
-                        Button(action: {
-                            path.append("register")
-                        }) {
+                        Button(action: { path.append("register") }) {
                             Text("Registrieren")
                                 .font(.headline)
                                 .foregroundColor(.white)
@@ -101,6 +112,7 @@ struct ContentView: View {
                                 )
                         }
                         
+                        // "Oder" Trenner
                         HStack(spacing: 15) {
                             Rectangle().frame(height: 0.5).foregroundColor(.white.opacity(0.3))
                             Text("Oder").font(.footnote).foregroundColor(.white.opacity(0.6))
@@ -108,6 +120,7 @@ struct ContentView: View {
                         }
                         .padding(.vertical, 8)
                         
+                        // Social Login Icons
                         HStack(spacing: 40) {
                             Button(action: {}) {
                                 Image(systemName: "g.circle.fill")
@@ -126,27 +139,26 @@ struct ContentView: View {
                         }
                     }
                     .padding(.horizontal, 35)
+                    
                     Spacer(minLength: 120)
                 }
             }
-            // DIE NAVIGATIONS-ZENTRALE:
+            // Navigations-Ziele innerhalb des Login-Flows
             .navigationDestination(for: String.self) { viewName in
                 if viewName == "login" {
                     LoginView(path: $path)
                 } else if viewName == "register" {
                     RegisterView(path: $path)
-                } else if viewName == "forgotPassword" {
-                    ForgotPasswordView(path: $path)
-                } else if viewName.contains("@") {
-                    // Falls der String ein @ enthält, ist es eine E-Mail
-                    // -> Zeige die Bestätigungsseite
-                    EmailVerificationView(path: $path, email: viewName)
                 }
             }
         }
     }
 }
 
-#Preview {
-    ContentView()
+// MARK: - Preview
+struct ContentView_Previews: PreviewProvider {
+    static var previews: some View {
+        ContentView()
+            .environmentObject(UserSettings())
+    }
 }

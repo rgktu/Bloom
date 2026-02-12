@@ -7,6 +7,11 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		23A4AD492F3CF78E00BA5919 /* Notfallkontakte.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23A4AD482F3CF77B00BA5919 /* Notfallkontakte.swift */; };
+		23A4AD4B2F3CF79F00BA5919 /* Datenschutz.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23A4AD4A2F3CF79100BA5919 /* Datenschutz.swift */; };
+		23A4AD4D2F3CF7A300BA5919 /* AccountEinstellungen .swift in Sources */ = {isa = PBXBuildFile; fileRef = 23A4AD4C2F3CF7A300BA5919 /* AccountEinstellungen .swift */; };
+		23A4AD4F2F3CF7AE00BA5919 /* Hilfeinfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23A4AD4E2F3CF7AE00BA5919 /* Hilfeinfo.swift */; };
+		23A4AD5D2F3CF94D00BA5919 /* SofortHilfe.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23A4AD5C2F3CF94300BA5919 /* SofortHilfe.swift */; };
 		436C7D992F1BE9C70071FF64 /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 436C7D952F1BE5ED0071FF64 /* LoginView.swift */; };
 		436C7D9A2F1BE9D10071FF64 /* RegisterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 436C7D962F1BE5FE0071FF64 /* RegisterView.swift */; };
 		436C7DA02F1BEC200071FF64 /* ForgotPasswordView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 436C7D9F2F1BEC0E0071FF64 /* ForgotPasswordView.swift */; };
@@ -30,6 +35,11 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		23A4AD482F3CF77B00BA5919 /* Notfallkontakte.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notfallkontakte.swift; sourceTree = "<group>"; };
+		23A4AD4A2F3CF79100BA5919 /* Datenschutz.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Datenschutz.swift; sourceTree = "<group>"; };
+		23A4AD4C2F3CF7A300BA5919 /* AccountEinstellungen .swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AccountEinstellungen .swift"; sourceTree = "<group>"; };
+		23A4AD4E2F3CF7AE00BA5919 /* Hilfeinfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Hilfeinfo.swift; sourceTree = "<group>"; };
+		23A4AD5C2F3CF94300BA5919 /* SofortHilfe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SofortHilfe.swift; sourceTree = "<group>"; };
 		436C7D512F1BD7720071FF64 /* Bloom App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Bloom App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		436C7D952F1BE5ED0071FF64 /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
 		436C7D962F1BE5FE0071FF64 /* RegisterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegisterView.swift; sourceTree = "<group>"; };
@@ -72,6 +82,18 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		23A4AD472F3CF76C00BA5919 /* ProfileViews */ = {
+			isa = PBXGroup;
+			children = (
+				23A4AD482F3CF77B00BA5919 /* Notfallkontakte.swift */,
+				23A4AD4A2F3CF79100BA5919 /* Datenschutz.swift */,
+				23A4AD4C2F3CF7A300BA5919 /* AccountEinstellungen .swift */,
+				23A4AD5C2F3CF94300BA5919 /* SofortHilfe.swift */,
+				23A4AD4E2F3CF7AE00BA5919 /* Hilfeinfo.swift */,
+			);
+			path = ProfileViews;
+			sourceTree = "<group>";
+		};
 		436C7D482F1BD7720071FF64 = {
 			isa = PBXGroup;
 			children = (
@@ -119,6 +141,7 @@
 			isa = PBXGroup;
 			children = (
 				43FE9CEF2F1D4DE900CAA079 /* Profile.swift */,
+				23A4AD472F3CF76C00BA5919 /* ProfileViews */,
 				43FE9CED2F1D442100CAA079 /* Bewegung.swift */,
 				43FE9CEB2F1D440E00CAA079 /* Home.swift */,
 			);
@@ -240,8 +263,11 @@
 				43FE9CF02F1D4DF400CAA079 /* Profile.swift in Sources */,
 				43FE9CFE2F1DBEB000CAA079 /* Statistiken.swift in Sources */,
 				43FE9CF82F1DBC0300CAA079 /* AudioManager.swift in Sources */,
+				23A4AD492F3CF78E00BA5919 /* Notfallkontakte.swift in Sources */,
+				23A4AD4F2F3CF7AE00BA5919 /* Hilfeinfo.swift in Sources */,
 				43FE9CEE2F1D442500CAA079 /* Bewegung.swift in Sources */,
 				43FE9CEC2F1D441100CAA079 /* Home.swift in Sources */,
+				23A4AD5D2F3CF94D00BA5919 /* SofortHilfe.swift in Sources */,
 				436C7D9A2F1BE9D10071FF64 /* RegisterView.swift in Sources */,
 				43FE9D082F1E203500CAA079 /* SOSStartView.swift in Sources */,
 				43FE9CC12F1CD71E00CAA079 /* ResetPassword.swift in Sources */,
@@ -249,7 +275,9 @@
 				43FE9CFA2F1DBE9900CAA079 /* Beruhigung.swift in Sources */,
 				436C7DA02F1BEC200071FF64 /* ForgotPasswordView.swift in Sources */,
 				43FE9CFC2F1DBEA200CAA079 /* Kalender.swift in Sources */,
+				23A4AD4B2F3CF79F00BA5919 /* Datenschutz.swift in Sources */,
 				43FE9CF62F1DBBF700CAA079 /* SoundModel.swift in Sources */,
+				23A4AD4D2F3CF7A300BA5919 /* AccountEinstellungen .swift in Sources */,
 				43FE9CD22F1D21E300CAA079 /* EmailVerificationView.swift in Sources */,
 				436C7DA52F1BEDCF0071FF64 /* CheckboxStyle.swift in Sources */,
 			);

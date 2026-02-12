@@ -1,10 +1,3 @@
-//
-//  RegisterView.swift
-//  Bloom App
-//
-//  Created by Göktu on 18.01.26.
-//
-
 import SwiftUI
 
 struct RegisterView: View {
@@ -16,6 +9,9 @@ struct RegisterView: View {
     
     @Binding var path: NavigationPath
     
+    @AppStorage("isLoggedIn") private var isLoggedIn: Bool = false
+    @EnvironmentObject var settings: UserSettings
+    
     var isFormValid: Bool {
         let hasAtSymbol = email.contains("@")
         let passwordsMatch = !pass.isEmpty && pass == confirm
@@ -25,17 +21,12 @@ struct RegisterView: View {
     
     var body: some View {
         ZStack {
-            // Bloom Hintergrund
             Color(red: 13/255, green: 22/255, blue: 38/255)
                 .ignoresSafeArea()
             
             VStack(spacing: 0) {
-                // Header
                 HStack {
-                    // DER PFEIL OBEN LINKS
                     Button(action: {
-                        // Leert den gesamten Pfad und schickt dich sofort
-                        // zur allerersten Seite (ContentView/Startseite)
                         path = NavigationPath()
                     }) {
                         Image(systemName: "chevron.left")
@@ -60,7 +51,6 @@ struct RegisterView: View {
                         }
                         .padding(.top, 20)
                         
-                        // Input Fields
                         VStack(spacing: 18) {
                             BloomInputField(label: "VORNAME", placeholder: "Wie heißt du?", text: $name)
                             
@@ -100,10 +90,18 @@ struct RegisterView: View {
                     .padding(.horizontal, 25)
                 }
                 
-                // Buttons unten
                 VStack(spacing: 16) {
+                    // ✅ Hier: Button setzt isLoggedIn auf true
                     Button(action: {
-                        // Nach Erstellung ebenfalls zur Startseite
+                        // Speichere Userdaten
+                        settings.name = name
+                        settings.email = email
+                        settings.passwort = pass
+                        
+                        // Login-Status auf true setzen → Homescreen erscheint
+                        isLoggedIn = true
+                        
+                        // Navigation zurücksetzen
                         path = NavigationPath()
                     }) {
                         Text("Konto erstellen")
@@ -120,7 +118,6 @@ struct RegisterView: View {
                         Text("Bereits ein Konto?")
                             .foregroundColor(.white.opacity(0.6))
                         
-                        // DIREKTER SPRUNG IN DIE LOGIN VIEW
                         Button(action: {
                             path.append("login")
                         }) {
@@ -137,14 +134,5 @@ struct RegisterView: View {
             }
         }
         .navigationBarHidden(true)
-        .navigationDestination(for: String.self) { value in
-            if value == "login" {
-                LoginView(path: $path)
-            }
-        }
     }
-}
-
-#Preview {
-    RegisterView(path: .constant(NavigationPath()))
 }

@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct Bewegung: View {
-    @Environment(\.dismiss) var dismiss
+    // dismiss wurde entfernt, da wir innerhalb des Tabs nicht zurücknavigieren wollen
     
     var body: some View {
         ZStack {
@@ -19,30 +19,17 @@ struct Bewegung: View {
             ScrollView(showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 25) {
                     
-                    // MARK: - Header
-                    HStack(alignment: .top) {
-                        Button(action: { dismiss() }) {
-                            Image(systemName: "chevron.left")
-                                .font(.title3)
-                                .foregroundColor(.white.opacity(0.7))
-                                .padding(12)
-                                .background(Color.white.opacity(0.1))
-                                .clipShape(Circle())
-                        }
-                        
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text("Bewegung")
-                                .font(.system(size: 32, weight: .bold))
-                                .foregroundColor(.white)
-                            Text("Sanfte Beruhigungsübungen")
-                                .font(.subheadline)
-                                .foregroundColor(.blue.opacity(0.6))
-                        }
-                        .padding(.leading, 8)
-                        Spacer()
+                    // MARK: - Header (Ohne Zurück-Button)
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("Bewegung")
+                            .font(.system(size: 32, weight: .bold))
+                            .foregroundColor(.white)
+                        Text("Sanfte Beruhigungsübungen")
+                            .font(.subheadline)
+                            .foregroundColor(.blue.opacity(0.6))
                     }
                     .padding(.horizontal)
-                    .padding(.top, 20)
+                    .padding(.top, 30) // Etwas mehr Platz nach oben
                     
                     // MARK: - Empfohlene Übung (Highlight Card)
                     VStack(spacing: 20) {
@@ -98,25 +85,23 @@ struct Bewegung: View {
                         ExerciseRow(icon: "figure.yoga", title: "Qi Gong Basis", subtitle: "5 Min • Fließend")
                     }
                 }
-                .padding(.bottom, 120)
+                .padding(.bottom, 120) // Platz für die TabBar
             }
         }
     }
 }
 
-// MARK: - Subview: Exercise Row (1zu1 wie auf dem Bild)
+// MARK: - Subview: Exercise Row (Unverändert)
 struct ExerciseRow: View {
     let icon: String
     let title: String
     let subtitle: String
     
-    // Die Farben basierend auf deinem Screenshot
     let darkBlueBg = Color(red: 25/255, green: 35/255, blue: 65/255)
     let playButtonBlue = Color(red: 45/255, green: 70/255, blue: 145/255)
     
     var body: some View {
         HStack(spacing: 15) {
-            // Linkes Icon-Quadrat mit blauem Hintergrund
             ZStack {
                 RoundedRectangle(cornerRadius: 12)
                     .fill(darkBlueBg)
@@ -127,7 +112,6 @@ struct ExerciseRow: View {
                     .foregroundColor(.white)
             }
             
-            // Text-Bereich
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
                     .font(.system(size: 18, weight: .bold))
@@ -139,7 +123,6 @@ struct ExerciseRow: View {
             
             Spacer()
             
-            // Rechter Play-Button (Kreis mit Dreieck)
             ZStack {
                 Circle()
                     .fill(playButtonBlue)
@@ -148,19 +131,17 @@ struct ExerciseRow: View {
                 Image(systemName: "play.fill")
                     .font(.system(size: 12))
                     .foregroundColor(.white)
-                    .offset(x: 1) // Optische Korrektur für das Dreieck
+                    .offset(x: 1)
             }
         }
         .padding(.vertical, 12)
         .padding(.horizontal, 16)
-        .background(Color.white.opacity(0.03)) // Sehr dezente Zeilen-Hintergrund
+        .background(Color.white.opacity(0.03))
         .cornerRadius(20)
         .padding(.horizontal)
     }
 }
 
-struct Bewegung_Previews: PreviewProvider {
-    static var previews: some View {
-        Bewegung().preferredColorScheme(.dark)
-    }
+#Preview {
+    Bewegung().preferredColorScheme(.dark)
 }

@@ -1,43 +1,33 @@
-//
-//  Home.swift
-//  Bloom App
-//
-//  Created by Göktu on 18.01.26.
-//
-
 import SwiftUI
 
 struct Homescreen: View {
     @State private var animateGradient = false
     @State private var selectedTab = "house"
-    // NEU: State für das SOS-Fenster
     @State private var showSOS = false
     
+    @EnvironmentObject var settings: UserSettings
+    @Binding var path: NavigationPath
+    
     var body: some View {
+        // WICHTIG: NavigationStack umschließt alles, damit NavigationLinks funktionieren
         NavigationStack {
             ZStack(alignment: .bottom) {
-                // 1. Hintergrund-Ebene
                 backgroundLayer
                 
-                // 2. Inhalts-Ebene
                 VStack(spacing: 0) {
                     contentSwitcher
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 
-                // 3. UI-Ebene (Tab Bar)
-                // ÄNDERUNG: showSOS Binding übergeben
                 CustomTabBar(selectedTab: $selectedTab, showSOS: $showSOS)
             }
             .ignoresSafeArea(.container, edges: .bottom)
-            // NEU: Das SOS Fenster als Overlay über die gesamte App
-            .fullScreenCover(isPresented: $showSOS) {
-                SOSStartView(isPresented: $showSOS, selectedTab: $selectedTab)
-            }
+            .navigationBarHidden(true)
+        }
+        .fullScreenCover(isPresented: $showSOS) {
+            SOSStartView(isPresented: $showSOS, selectedTab: $selectedTab)
         }
     }
-    
-    // MARK: - Subviews
     
     private var backgroundLayer: some View {
         LinearGradient(
@@ -63,7 +53,7 @@ struct Homescreen: View {
         case "house":
             ScrollView(showsIndicators: false) {
                 mainHomeContent
-                Color.clear.frame(height: 150) // Platzhalter für TabBar
+                Color.clear.frame(height: 150)
             }
         case "movement":
             Bewegung()
@@ -72,7 +62,7 @@ struct Homescreen: View {
             AtemuebungView(selectedTab: $selectedTab)
                 .transition(.opacity)
         case "person":
-            Profil()
+            Profil(path: $path)
                 .transition(.opacity)
         default:
             EmptyView()
@@ -81,10 +71,9 @@ struct Homescreen: View {
     
     private var mainHomeContent: some View {
         VStack(spacing: 30) {
-            // Begrüßung
             HStack {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Hallo Max!")
+                    Text("Hallo \(settings.name)!")
                         .font(.system(size: 36, weight: .bold))
                         .foregroundColor(.white)
                     Text("Schön, dass du da bist.")
@@ -96,23 +85,22 @@ struct Homescreen: View {
             .padding(.horizontal, 25)
             .padding(.top, 10)
             
-            // Zentraler Button
             MainCircleButton()
             
-            // Bereich: Übersicht & Navigation
             VStack(alignment: .leading, spacing: 20) {
                 Text("Übersicht")
                     .font(.system(size: 22, weight: .bold))
                     .foregroundColor(.white)
                     .padding(.horizontal, 25)
                 
-                // Obere zwei Karten (Statistiken & Kalender)
                 HStack(spacing: 15) {
+                    // Verlinkung zu Statistiken
                     NavigationLink(destination: Statistiken()) {
                         FavoriteCard(icon: "chart.bar.fill", title: "Statistiken")
                     }
-                    .buttonStyle(PlainButtonStyle())
+                    .buttonStyle(PlainButtonStyle()) // Verhindert blaues Überlagern
                     
+                    // Verlinkung zu Kalender
                     NavigationLink(destination: Kalender()) {
                         FavoriteCard(icon: "calendar", title: "Kalender")
                     }
@@ -120,48 +108,35 @@ struct Homescreen: View {
                 }
                 .padding(.horizontal, 25)
                 
-                // Untere Karte (Beruhigung)
+                // Verlinkung zu Beruhigung
                 NavigationLink(destination: Beruhigung()) {
                     BeruhigungCard(icon: "moon.stars.fill", title: "Beruhigung")
-                        .padding(.horizontal, 25)
                 }
                 .buttonStyle(PlainButtonStyle())
+                .padding(.horizontal, 25)
             }
         }
     }
 }
 
-// MARK: - UI Komponenten (Karten & Buttons) - Unverändert
+// MARK: - UI Komponenten (Unverändert)
 
 struct BeruhigungCard: View {
     let icon: String
     let title: String
-    
     var body: some View {
         HStack(spacing: 15) {
             ZStack {
                 RoundedRectangle(cornerRadius: 14)
                     .fill(LinearGradient(colors: [Color(red: 65/255, green: 105/255, blue: 225/255), Color(red: 45/255, green: 85/255, blue: 175/255)], startPoint: .top, endPoint: .bottom))
                     .frame(width: 48, height: 48)
-                
-                Image(systemName: icon)
-                    .font(.system(size: 22))
-                    .foregroundColor(.white)
+                Image(systemName: icon).font(.system(size: 22)).foregroundColor(.white)
             }
-            
-            Text(title)
-                .font(.system(size: 18, weight: .bold))
-                .foregroundColor(.white)
-            
+            Text(title).font(.system(size: 18, weight: .bold)).foregroundColor(.white)
             Spacer()
-            
-            Image(systemName: "chevron.right")
-                .font(.system(size: 14, weight: .bold))
-                .foregroundColor(.white.opacity(0.3))
+            Image(systemName: "chevron.right").font(.system(size: 14, weight: .bold)).foregroundColor(.white.opacity(0.3))
         }
-        .padding(20)
-        .background(Color.white.opacity(0.07))
-        .cornerRadius(24)
+        .padding(20).background(Color.white.opacity(0.07)).cornerRadius(24)
         .overlay(RoundedRectangle(cornerRadius: 24).stroke(Color.white.opacity(0.1), lineWidth: 1))
     }
 }
@@ -169,7 +144,6 @@ struct BeruhigungCard: View {
 struct FavoriteCard: View {
     let icon: String
     let title: String
-    
     var body: some View {
         HStack {
             VStack(alignment: .leading, spacing: 15) {
@@ -177,25 +151,14 @@ struct FavoriteCard: View {
                     RoundedRectangle(cornerRadius: 14)
                         .fill(LinearGradient(colors: [Color(red: 65/255, green: 105/255, blue: 225/255), Color(red: 45/255, green: 85/255, blue: 175/255)], startPoint: .top, endPoint: .bottom))
                         .frame(width: 48, height: 48)
-                    
-                    Image(systemName: icon)
-                        .font(.system(size: 22))
-                        .foregroundColor(.white)
+                    Image(systemName: icon).font(.system(size: 22)).foregroundColor(.white)
                 }
-                
-                Text(title)
-                    .font(.system(size: 16, weight: .bold))
-                    .foregroundColor(.white)
+                Text(title).font(.system(size: 16, weight: .bold)).foregroundColor(.white)
             }
             Spacer()
-            Image(systemName: "chevron.right")
-                .font(.system(size: 14, weight: .bold))
-                .foregroundColor(.white.opacity(0.3))
+            Image(systemName: "chevron.right").font(.system(size: 14, weight: .bold)).foregroundColor(.white.opacity(0.3))
         }
-        .padding(20)
-        .frame(maxWidth: .infinity)
-        .background(Color.white.opacity(0.07))
-        .cornerRadius(24)
+        .padding(20).frame(maxWidth: .infinity).background(Color.white.opacity(0.07)).cornerRadius(24)
         .overlay(RoundedRectangle(cornerRadius: 24).stroke(Color.white.opacity(0.1), lineWidth: 1))
     }
 }
@@ -209,61 +172,38 @@ struct MainCircleButton: View {
                 .overlay(Circle().stroke(Color.white.opacity(0.1), lineWidth: 1))
             VStack(spacing: 15) {
                 Image(systemName: "book.fill").font(.system(size: 85))
-                Text("Blühungstagebuch").font(.system(size: 24, weight: .bold))
-            }
-            .foregroundColor(.white)
+                Text("Blühtagebuch").font(.system(size: 24, weight: .bold))
+            }.foregroundColor(.white)
         }
     }
 }
 
-// MARK: - Tab Bar Komponenten
-
 struct CustomTabBar: View {
     @Binding var selectedTab: String
-    // NEU: Binding für SOS Zustand
     @Binding var showSOS: Bool
-    
     var body: some View {
         ZStack(alignment: .bottom) {
             HStack(spacing: 0) {
                 TabBarIcon(icon: selectedTab == "house" ? "house.fill" : "house", isActive: selectedTab == "house")
                     .onTapGesture { withAnimation { selectedTab = "house" } }
-                
                 TabBarIcon(icon: "figure.walk", isActive: selectedTab == "movement")
                     .onTapGesture { withAnimation { selectedTab = "movement" } }
-                
                 Spacer().frame(width: 90)
-                
                 TabBarIcon(icon: "wind", isActive: selectedTab == "wind")
                     .onTapGesture { withAnimation { selectedTab = "wind" } }
-                
                 TabBarIcon(icon: selectedTab == "person" ? "person.fill" : "person", isActive: selectedTab == "person")
                     .onTapGesture { withAnimation { selectedTab = "person" } }
             }
-            .padding(.top, 22)
-            .padding(.bottom, 38)
-            .background(Color(red: 5/255, green: 11/255, blue: 26/255))
+            .padding(.top, 22).padding(.bottom, 38).background(Color(red: 5/255, green: 11/255, blue: 26/255))
             
-            // ÄNDERUNG: Button setzt showSOS auf true
-            Button(action: {
-                withAnimation(.spring()) {
-                    showSOS = true
-                }
-            }) {
+            Button(action: { withAnimation(.spring()) { showSOS = true } }) {
                 ZStack {
-                    Circle()
-                        .fill(Color(red: 5/255, green: 11/255, blue: 26/255))
-                        .frame(width: 98, height: 98)
-                    Circle()
-                        .fill(LinearGradient(colors: [Color(red: 65/255, green: 105/255, blue: 225/255), Color(red: 45/255, green: 85/255, blue: 175/255)], startPoint: .top, endPoint: .bottom))
-                        .frame(width: 84, height: 84)
-                        .shadow(color: .black.opacity(0.3), radius: 10, y: 5)
-                    Image(systemName: "staroflife.fill")
-                        .font(.system(size: 44, weight: .black))
-                        .foregroundColor(.white)
+                    Circle().fill(Color(red: 5/255, green: 11/255, blue: 26/255)).frame(width: 98, height: 98)
+                    Circle().fill(LinearGradient(colors: [Color(red: 65/255, green: 105/255, blue: 225/255), Color(red: 45/255, green: 85/255, blue: 175/255)], startPoint: .top, endPoint: .bottom))
+                        .frame(width: 84, height: 84).shadow(color: .black.opacity(0.3), radius: 10, y: 5)
+                    Image(systemName: "staroflife.fill").font(.system(size: 44, weight: .black)).foregroundColor(.white)
                 }
-            }
-            .offset(y: -48)
+            }.offset(y: -48)
         }
     }
 }
@@ -272,15 +212,8 @@ struct TabBarIcon: View {
     let icon: String
     let isActive: Bool
     var body: some View {
-        Image(systemName: icon)
-            .font(.system(size: 30, weight: .semibold))
+        Image(systemName: icon).font(.system(size: 30, weight: .semibold))
             .foregroundColor(isActive ? Color(red: 65/255, green: 105/255, blue: 225/255) : Color.white.opacity(0.3))
-            .frame(maxWidth: .infinity)
-            .contentShape(Rectangle())
+            .frame(maxWidth: .infinity).contentShape(Rectangle())
     }
-}
-
-#Preview {
-    Homescreen()
-        .preferredColorScheme(.dark)
 }
