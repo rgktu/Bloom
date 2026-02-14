@@ -25,8 +25,6 @@ struct ContentView: View {
         // Sorgt für einen sanften Übergang beim Wechseln der Ansichten
         .animation(.easeInOut(duration: 0.5), value: isLoggedIn)
     }
-    
-    // MARK: - Login Flow Design
     private var loginFlow: some View {
         NavigationStack(path: $path) {
             ZStack {
@@ -155,7 +153,6 @@ struct ContentView: View {
     }
 }
 
-// MARK: - Preview
 struct ContentView_Previews: PreviewProvider {
     static var previews: some View {
         ContentView()
