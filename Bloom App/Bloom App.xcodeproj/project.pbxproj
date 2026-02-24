@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		10E0C7FF2F55BAE5009DC547 /* Daten für Auswerung.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10E0C7FE2F55BAD6009DC547 /* Daten für Auswerung.swift */; };
+		10E0C8012F55BB4A009DC547 /* kalender test.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10E0C8002F55BB42009DC547 /* kalender test.swift */; };
 		236CA6EE2F463D5A00565786 /* DiarySelectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 236CA6EC2F463B8E00565786 /* DiarySelectionView.swift */; };
 		236CA6F02F4646C400565786 /* BluehtagebuchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 236CA6EF2F4646C400565786 /* BluehtagebuchView.swift */; };
 		236CA7022F4E1D2100565786 /* BreathingSpaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 236CA7012F4E1D2100565786 /* BreathingSpaceView.swift */; };
@@ -41,6 +43,8 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		10E0C7FE2F55BAD6009DC547 /* Daten für Auswerung.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Daten für Auswerung.swift"; sourceTree = "<group>"; };
+		10E0C8002F55BB42009DC547 /* kalender test.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "kalender test.swift"; sourceTree = "<group>"; };
 		236CA6EC2F463B8E00565786 /* DiarySelectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiarySelectionView.swift; sourceTree = "<group>"; };
 		236CA6EF2F4646C400565786 /* BluehtagebuchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BluehtagebuchView.swift; sourceTree = "<group>"; };
 		236CA7012F4E1D2100565786 /* BreathingSpaceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreathingSpaceView.swift; sourceTree = "<group>"; };
@@ -76,6 +80,11 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		106E871E2F607B2000754BB7 /* blühungstagebucg */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "blühungstagebucg";
+			sourceTree = "<group>";
+		};
 		436C7D532F1BD7720071FF64 /* Bloom App */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = "Bloom App";
@@ -99,6 +108,7 @@
 			children = (
 				43FE9CED2F1D442100CAA079 /* Bewegung.swift */,
 				236CA7062F4E28B700565786 /* MovementSessionView .swift */,
+				106E871E2F607B2000754BB7 /* blühungstagebucg */,
 			);
 			path = Bewegungsviews;
 			sourceTree = "<group>";
@@ -195,6 +205,8 @@
 			children = (
 				43FE9CFD2F1DBEA600CAA079 /* Statistiken.swift */,
 				43FE9CFB2F1DBE9E00CAA079 /* Kalender.swift */,
+				10E0C8002F55BB42009DC547 /* kalender test.swift */,
+				10E0C7FE2F55BAD6009DC547 /* Daten für Auswerung.swift */,
 				43FE9CF92F1DBE8700CAA079 /* Beruhigung.swift */,
 				43FE9CF72F1DBC0100CAA079 /* AudioManager.swift */,
 				43FE9CF52F1DBBF500CAA079 /* SoundModel.swift */,
@@ -229,6 +241,7 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
+				106E871E2F607B2000754BB7 /* blühungstagebucg */,
 				436C7D532F1BD7720071FF64 /* Bloom App */,
 			);
 			name = "Bloom App";
@@ -312,6 +325,7 @@
 				43FE9CC12F1CD71E00CAA079 /* ResetPassword.swift in Sources */,
 				436C7DA22F1BEC760071FF64 /* BloomInputField.swift in Sources */,
 				43FE9CFA2F1DBE9900CAA079 /* Beruhigung.swift in Sources */,
+				10E0C7FF2F55BAE5009DC547 /* Daten für Auswerung.swift in Sources */,
 				436C7DA02F1BEC200071FF64 /* ForgotPasswordView.swift in Sources */,
 				43FE9CFC2F1DBEA200CAA079 /* Kalender.swift in Sources */,
 				23A4AD4B2F3CF79F00BA5919 /* Datenschutz.swift in Sources */,
@@ -320,6 +334,7 @@
 				43FE9CD22F1D21E300CAA079 /* EmailVerificationView.swift in Sources */,
 				236CA7022F4E1D2100565786 /* BreathingSpaceView.swift in Sources */,
 				436C7DA52F1BEDCF0071FF64 /* CheckboxStyle.swift in Sources */,
+				10E0C8012F55BB4A009DC547 /* kalender test.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
