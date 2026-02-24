@@ -1,10 +1,3 @@
-//
-//  Beruhigung.swift
-//  Bloom App
-//
-//  Created by Göktu on 19.01.26.
-//
-
 import SwiftUI
 import UniformTypeIdentifiers
 import PhotosUI
@@ -134,7 +127,6 @@ struct Beruhigung: View {
                 .zIndex(10)
             }
         }
-        // HIER IST DER FIX: Versteckt den Haupt-Zurück-Button, wenn ein Bild groß ist
         .navigationBarBackButtonHidden(selectedFullScreenImage != nil)
         .fileImporter(isPresented: $showFilePicker, allowedContentTypes: [.mp3], allowsMultipleSelection: false) { result in
             switch result {
@@ -213,9 +205,23 @@ struct Beruhigung: View {
     
     private var exerciseSection: some View {
         VStack(spacing: 16) {
-            ExerciseCard(icon: "wind", title: "4-7-8 Technik", subtitle: "Entspannung • 5 Min")
-            ExerciseCard(icon: "water.waves", title: "Box Breathing", subtitle: "Fokus • 3 Min")
-            ExerciseCard(icon: "heart.fill", title: "Herz-Kohärenz", subtitle: "Balance • 10 Min")
+            // 1. 4-7-8 Technik
+            NavigationLink(destination: BreathingSpaceView(selectedType: "4-7-8")) {
+                ExerciseCard(icon: "wind", title: "4-7-8 Technik", subtitle: "Entspannung • 5 Min")
+            }
+            .buttonStyle(PlainButtonStyle())
+
+            // 2. Box Breathing
+            NavigationLink(destination: BreathingSpaceView(selectedType: "box")) {
+                ExerciseCard(icon: "square.dashed", title: "Box Breathing", subtitle: "Fokus • 3 Min")
+            }
+            .buttonStyle(PlainButtonStyle())
+            
+            // 3. Herz-Kohärenz
+            NavigationLink(destination: BreathingSpaceView(selectedType: "herz")) {
+                ExerciseCard(icon: "heart.fill", title: "Herz-Kohärenz", subtitle: "Balance • 10 Min")
+            }
+            .buttonStyle(PlainButtonStyle())
         }
     }
     
@@ -289,12 +295,5 @@ struct ExerciseCard: View {
             Spacer()
             Circle().fill(Color.blue.opacity(0.2)).frame(width: 42, height: 42).overlay(Image(systemName: "play.fill").foregroundColor(.white).font(.system(size: 14)).offset(x: 1))
         }.padding(15).background(RoundedRectangle(cornerRadius: 24).fill(Color.white.opacity(0.04)))
-    }
-}
-
-struct Beruhigung_Previews: PreviewProvider {
-    static var previews: some View {
-        Beruhigung()
-            .preferredColorScheme(.dark)
     }
 }
