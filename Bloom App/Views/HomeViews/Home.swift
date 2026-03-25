@@ -30,7 +30,7 @@ struct Homescreen: View {
                 case "Diary":
                     DiarySelectionView(path: $path)
                 case "Bluehtagebuch":
-                    BluehtagebuchView()
+                    DiaryView()
                 case "Nachklang":
                     DiaryEntryView()
                 case "Statistiken":
