@@ -36,7 +36,7 @@ struct Homescreen: View {
                 case "Statistiken":
                     Statistiken()
                 case "Kalender":
-                    Kalender()
+                    KalenderAuswertung()
                 case "Beruhigung":
                     Beruhigung()
                 default:
