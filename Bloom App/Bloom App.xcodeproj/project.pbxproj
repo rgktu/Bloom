@@ -34,7 +34,6 @@
 		43FE9CF62F1DBBF700CAA079 /* SoundModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43FE9CF52F1DBBF500CAA079 /* SoundModel.swift */; };
 		43FE9CF82F1DBC0300CAA079 /* AudioManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43FE9CF72F1DBC0100CAA079 /* AudioManager.swift */; };
 		43FE9CFA2F1DBE9900CAA079 /* Beruhigung.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43FE9CF92F1DBE8700CAA079 /* Beruhigung.swift */; };
-		43FE9CFC2F1DBEA200CAA079 /* Kalender.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43FE9CFB2F1DBE9E00CAA079 /* Kalender.swift */; };
 		43FE9CFE2F1DBEB000CAA079 /* Statistiken.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43FE9CFD2F1DBEA600CAA079 /* Statistiken.swift */; };
 		43FE9D002F1DC04B00CAA079 /* bird.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 43FE9CFF2F1DC04B00CAA079 /* bird.mp3 */; };
 		43FE9D032F1DC72D00CAA079 /* rain.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 43FE9D022F1DC72D00CAA079 /* rain.mp3 */; };
@@ -71,7 +70,6 @@
 		43FE9CF52F1DBBF500CAA079 /* SoundModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundModel.swift; sourceTree = "<group>"; };
 		43FE9CF72F1DBC0100CAA079 /* AudioManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioManager.swift; sourceTree = "<group>"; };
 		43FE9CF92F1DBE8700CAA079 /* Beruhigung.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Beruhigung.swift; sourceTree = "<group>"; };
-		43FE9CFB2F1DBE9E00CAA079 /* Kalender.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Kalender.swift; sourceTree = "<group>"; };
 		43FE9CFD2F1DBEA600CAA079 /* Statistiken.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Statistiken.swift; sourceTree = "<group>"; };
 		43FE9CFF2F1DC04B00CAA079 /* bird.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = bird.mp3; sourceTree = "<group>"; };
 		43FE9D012F1DC72D00CAA079 /* ocean.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = ocean.mp3; sourceTree = "<group>"; };
@@ -204,7 +202,6 @@
 			isa = PBXGroup;
 			children = (
 				43FE9CFD2F1DBEA600CAA079 /* Statistiken.swift */,
-				43FE9CFB2F1DBE9E00CAA079 /* Kalender.swift */,
 				10E0C8002F55BB42009DC547 /* kalender test.swift */,
 				10E0C7FE2F55BAD6009DC547 /* Daten für Auswerung.swift */,
 				43FE9CF92F1DBE8700CAA079 /* Beruhigung.swift */,
@@ -327,7 +324,6 @@
 				43FE9CFA2F1DBE9900CAA079 /* Beruhigung.swift in Sources */,
 				10E0C7FF2F55BAE5009DC547 /* Daten für Auswerung.swift in Sources */,
 				436C7DA02F1BEC200071FF64 /* ForgotPasswordView.swift in Sources */,
-				43FE9CFC2F1DBEA200CAA079 /* Kalender.swift in Sources */,
 				23A4AD4B2F3CF79F00BA5919 /* Datenschutz.swift in Sources */,
 				43FE9CF62F1DBBF700CAA079 /* SoundModel.swift in Sources */,
 				23A4AD4D2F3CF7A300BA5919 /* AccountEinstellungen .swift in Sources */,
