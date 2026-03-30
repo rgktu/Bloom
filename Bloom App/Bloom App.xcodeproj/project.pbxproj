@@ -78,11 +78,6 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		106E871E2F607B2000754BB7 /* blühungstagebucg */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = "blühungstagebucg";
-			sourceTree = "<group>";
-		};
 		436C7D532F1BD7720071FF64 /* Bloom App */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = "Bloom App";
@@ -106,7 +101,6 @@
 			children = (
 				43FE9CED2F1D442100CAA079 /* Bewegung.swift */,
 				236CA7062F4E28B700565786 /* MovementSessionView .swift */,
-				106E871E2F607B2000754BB7 /* blühungstagebucg */,
 			);
 			path = Bewegungsviews;
 			sourceTree = "<group>";
@@ -238,7 +232,6 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				106E871E2F607B2000754BB7 /* blühungstagebucg */,
 				436C7D532F1BD7720071FF64 /* Bloom App */,
 			);
 			name = "Bloom App";
