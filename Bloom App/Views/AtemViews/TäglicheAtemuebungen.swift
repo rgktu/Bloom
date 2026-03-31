@@ -138,22 +138,50 @@ struct AtemuebungView: View {
                         .padding(.horizontal, 30).padding(.bottom, 160)
 
                 case .finished:
-                    VStack(spacing: 0) {
-                        Spacer().frame(height: 40)
-                        Image("bloom").resizable().scaledToFit().frame(width: 270, height: 270).shadow(color: Color.blue.opacity(0.4), radius: 30).padding(.bottom, 30)
-                        VStack(spacing: 8) { Text("Gut gemacht,"); Text("Max.") }.font(.system(size: 42, weight: .bold)).foregroundColor(.white).multilineTextAlignment(.center).padding(.bottom, 15)
-                        Text("Wie fühlst du dich jetzt?").font(.system(size: 20)).foregroundColor(.white.opacity(0.6)).padding(.bottom, 70)
-                        VStack(spacing: 20) {
-                            Button(action: { withAnimation { selectedTab = "house" } }) {
-                                Text("Viel besser").font(.system(size: 18, weight: .medium)).foregroundColor(.white).frame(maxWidth: .infinity).frame(height: 65).background(RoundedRectangle(cornerRadius: 35).stroke(Color.white.opacity(0.2), lineWidth: 1.5))
-                            }
-                            Button(action: { restart() }) {
-                                Text("Noch etwas unruhig").font(.system(size: 18, weight: .medium)).foregroundColor(.white).frame(maxWidth: .infinity).frame(height: 65).background(RoundedRectangle(cornerRadius: 35).stroke(Color.white.opacity(0.2), lineWidth: 1.5))
-                            }
-                        }
-                        .padding(.horizontal, 40)
-                        Spacer().frame(height: 230)
-                    }
+                                    VStack(spacing: 0) {
+                                        Spacer().frame(height: 40)
+                                        Image("bloom")
+                                            .resizable()
+                                            .scaledToFit()
+                                            .frame(width: 270, height: 270)
+                                            .shadow(color: Color.blue.opacity(0.4), radius: 30)
+                                            .padding(.bottom, 30)
+                                        
+                                        // Hier wurde "Max" entfernt und alles in eine Zeile gepackt
+                                        Text("Gut gemacht!")
+                                            .font(.system(size: 42, weight: .bold))
+                                            .foregroundColor(.white)
+                                            .multilineTextAlignment(.center)
+                                            .padding(.bottom, 15)
+                                        
+                                        Text("Wie fühlst du dich jetzt?")
+                                            .font(.system(size: 20))
+                                            .foregroundColor(.white.opacity(0.6))
+                                            .padding(.bottom, 70)
+                                        
+                                        VStack(spacing: 20) {
+                                            Button(action: { withAnimation { selectedTab = "house" } }) {
+                                                Text("Viel besser")
+                                                    .font(.system(size: 18, weight: .medium))
+                                                    .foregroundColor(.white)
+                                                    .frame(maxWidth: .infinity)
+                                                    .frame(height: 65)
+                                                    .background(RoundedRectangle(cornerRadius: 35).stroke(Color.white.opacity(0.2), lineWidth: 1.5))
+                                            }
+                                            Button(action: { restart() }) {
+                                                Text("Noch etwas unruhig")
+                                                    .font(.system(size: 18, weight: .medium))
+                                                    .foregroundColor(.white)
+                                                    .frame(maxWidth: .infinity)
+                                                    .frame(height: 65)
+                                                    .background(RoundedRectangle(cornerRadius: 35).stroke(Color.white.opacity(0.2), lineWidth: 1.5))
+                                            }
+                                        }
+                                        .padding(.horizontal, 40)
+                                        
+                                        // Der flexible Spacer verhindert, dass das Layout über den Bildschirm hinausragt
+                                        Spacer()
+                                    }
                 }
             }
         }
