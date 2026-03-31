@@ -15,7 +15,7 @@ class AudioManager: ObservableObject {
     @Published var isPlaying = false
     @Published var currentTime: TimeInterval = 0
     @Published var duration: TimeInterval = 0
-    @Published var currentSound: Sound? // Speichert den aktiven Sound
+    @Published var currentSound: Sound?
     
     private var timer: Timer?
 
@@ -26,6 +26,7 @@ class AudioManager: ObservableObject {
             return
         }
         
+        stopAndReset()
         currentSound = sound
         let finalURL: URL?
         
@@ -33,14 +34,28 @@ class AudioManager: ObservableObject {
             let _ = url.startAccessingSecurityScopedResource()
             finalURL = url
         } else {
-            finalURL = Bundle.main.url(forResource: sound.fileName, withExtension: "mp3")
+            // PRÜFUNG: Sucht erst nach .mp3, falls nicht gefunden nach .wav
+            if let mp3Url = Bundle.main.url(forResource: sound.fileName, withExtension: "mp3") {
+                finalURL = mp3Url
+            } else if let wavUrl = Bundle.main.url(forResource: sound.fileName, withExtension: "wav") {
+                finalURL = wavUrl
+            } else {
+                finalURL = nil
+                print("Datei \(sound.fileName) wurde weder als mp3 noch als wav gefunden!")
+            }
         }
 
         guard let url = finalURL else { return }
 
         do {
             player = try AVAudioPlayer(contentsOf: url)
+            
+            // BONUS: Unendliche Wiedergabe aktivieren (ideal für Lagerfeuer/Regen)
+            player?.numberOfLoops = -1
+            
+            player?.prepareToPlay()
             duration = player?.duration ?? 0
+            currentTime = 0
             player?.play()
             isPlaying = true
             startTimer()
@@ -66,17 +81,27 @@ class AudioManager: ObservableObject {
               let currentIndex = allTracks.firstIndex(where: { $0.id == current.id }) else { return }
         
         let nextIndex = (currentIndex + direction + allTracks.count) % allTracks.count
+        self.currentTime = 0
         startPlayer(sound: allTracks[nextIndex])
+    }
+    
+    private func stopAndReset() {
+        player?.stop()
+        player = nil
+        currentTime = 0
+        timer?.invalidate()
     }
 
     private func startTimer() {
         timer?.invalidate()
-        timer = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: true) { [weak self] _ in
-            self?.currentTime = self?.player?.currentTime ?? 0
+        timer = Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) { [weak self] _ in
+            guard let self = self, let player = self.player else { return }
+            self.currentTime = player.currentTime
         }
     }
     
     func seek(to time: TimeInterval) {
         player?.currentTime = time
+        currentTime = time
     }
 }

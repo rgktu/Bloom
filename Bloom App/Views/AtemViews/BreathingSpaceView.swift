@@ -47,29 +47,45 @@ struct BreathingSpaceView: View {
     var body: some View {
         ZStack {
             darkBG.ignoresSafeArea()
-
             // MARK: - Dynamischer Navigations-/Pause-Button
             if exerciseState != .finished {
                 VStack {
                     HStack {
+                        // Linker Button: Zurück (im Start) ODER Pause/Play (während Übung)
                         Button(action: {
                             if exerciseState == .active {
-                                isPaused.toggle() // Pause/Play während der Übung
+                                isPaused.toggle()
                             } else {
-                                dismiss() // Zurück zum Menü im Start/Countdown
+                                dismiss()
                             }
                         }) {
-                            // Wichtig: Zeigt Chevron nur im Start/Countdown, sonst Pause/Play
                             Image(systemName: exerciseState == .active ? (isPaused ? "play.fill" : "pause.fill") : "chevron.left")
                                 .font(.system(size: 18, weight: .bold))
                                 .foregroundColor(.white.opacity(0.8))
                                 .padding(12)
                                 .background(Circle().fill(Color.white.opacity(0.08)))
                         }
-                        .padding(.leading, 20)
-                        .padding(.top, 10)
+                        
                         Spacer()
+
+                        // RECHTER BUTTON: Abbrechen (Nur sichtbar wenn die Übung aktiv ist)
+                        if exerciseState == .active {
+                            Button(action: {
+                                exerciseState = .ready // Setzt den State zurück
+                                dismiss() // Schließt die View
+                            }) {
+                                Image(systemName: "xmark")
+                                    .font(.system(size: 18, weight: .bold))
+                                    .foregroundColor(.white.opacity(0.8))
+                                    .padding(12)
+                                    .background(Circle().fill(Color.red.opacity(0.15))) // Leicht rötlich zur Warnung
+                            }
+                            .transition(.move(edge: .trailing).combined(with: .opacity))
+                        }
                     }
+                    .padding(.horizontal, 20)
+                    .padding(.top, 10)
+                    
                     Spacer()
                 }
                 .zIndex(10)

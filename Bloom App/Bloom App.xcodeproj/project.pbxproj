@@ -9,6 +9,9 @@
 /* Begin PBXBuildFile section */
 		10E0C7FF2F55BAE5009DC547 /* Daten für Auswerung.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10E0C7FE2F55BAD6009DC547 /* Daten für Auswerung.swift */; };
 		10E0C8012F55BB4A009DC547 /* kalender test.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10E0C8002F55BB42009DC547 /* kalender test.swift */; };
+		2306CEBC2F7AE3AF008549FC /* chimes.wav in Resources */ = {isa = PBXBuildFile; fileRef = 2306CEBB2F7AE3AF008549FC /* chimes.wav */; };
+		2306CEBE2F7AE3B7008549FC /* fire.wav in Resources */ = {isa = PBXBuildFile; fileRef = 2306CEBD2F7AE3B7008549FC /* fire.wav */; };
+		2306CEDA2F7AEAB7008549FC /* GalleryModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2306CED92F7AEAB3008549FC /* GalleryModel.swift */; };
 		236CA6EE2F463D5A00565786 /* DiarySelectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 236CA6EC2F463B8E00565786 /* DiarySelectionView.swift */; };
 		236CA6F02F4646C400565786 /* BluehtagebuchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 236CA6EF2F4646C400565786 /* BluehtagebuchView.swift */; };
 		236CA7022F4E1D2100565786 /* BreathingSpaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 236CA7012F4E1D2100565786 /* BreathingSpaceView.swift */; };
@@ -44,6 +47,9 @@
 /* Begin PBXFileReference section */
 		10E0C7FE2F55BAD6009DC547 /* Daten für Auswerung.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Daten für Auswerung.swift"; sourceTree = "<group>"; };
 		10E0C8002F55BB42009DC547 /* kalender test.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "kalender test.swift"; sourceTree = "<group>"; };
+		2306CEBB2F7AE3AF008549FC /* chimes.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = chimes.wav; sourceTree = "<group>"; };
+		2306CEBD2F7AE3B7008549FC /* fire.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = fire.wav; sourceTree = "<group>"; };
+		2306CED92F7AEAB3008549FC /* GalleryModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GalleryModel.swift; sourceTree = "<group>"; };
 		236CA6EC2F463B8E00565786 /* DiarySelectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiarySelectionView.swift; sourceTree = "<group>"; };
 		236CA6EF2F4646C400565786 /* BluehtagebuchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BluehtagebuchView.swift; sourceTree = "<group>"; };
 		236CA7012F4E1D2100565786 /* BreathingSpaceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreathingSpaceView.swift; sourceTree = "<group>"; };
@@ -96,6 +102,18 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		2306CEBF2F7AE5EF008549FC /* Sounds */ = {
+			isa = PBXGroup;
+			children = (
+				43FE9CFF2F1DC04B00CAA079 /* bird.mp3 */,
+				2306CEBB2F7AE3AF008549FC /* chimes.wav */,
+				2306CEBD2F7AE3B7008549FC /* fire.wav */,
+				43FE9D012F1DC72D00CAA079 /* ocean.mp3 */,
+				43FE9D022F1DC72D00CAA079 /* rain.mp3 */,
+			);
+			path = Sounds;
+			sourceTree = "<group>";
+		};
 		236CA7032F4E25F300565786 /* Bewegungsviews */ = {
 			isa = PBXGroup;
 			children = (
@@ -195,15 +213,14 @@
 		43FE9CF42F1DBBE600CAA079 /* BeruhigungViews */ = {
 			isa = PBXGroup;
 			children = (
+				2306CED92F7AEAB3008549FC /* GalleryModel.swift */,
 				43FE9CFD2F1DBEA600CAA079 /* Statistiken.swift */,
 				10E0C8002F55BB42009DC547 /* kalender test.swift */,
 				10E0C7FE2F55BAD6009DC547 /* Daten für Auswerung.swift */,
 				43FE9CF92F1DBE8700CAA079 /* Beruhigung.swift */,
 				43FE9CF72F1DBC0100CAA079 /* AudioManager.swift */,
 				43FE9CF52F1DBBF500CAA079 /* SoundModel.swift */,
-				43FE9CFF2F1DC04B00CAA079 /* bird.mp3 */,
-				43FE9D012F1DC72D00CAA079 /* ocean.mp3 */,
-				43FE9D022F1DC72D00CAA079 /* rain.mp3 */,
+				2306CEBF2F7AE5EF008549FC /* Sounds */,
 			);
 			path = BeruhigungViews;
 			sourceTree = "<group>";
@@ -284,6 +301,8 @@
 			files = (
 				43FE9D002F1DC04B00CAA079 /* bird.mp3 in Resources */,
 				43FE9D032F1DC72D00CAA079 /* rain.mp3 in Resources */,
+				2306CEBC2F7AE3AF008549FC /* chimes.wav in Resources */,
+				2306CEBE2F7AE3B7008549FC /* fire.wav in Resources */,
 				43FE9D042F1DC72D00CAA079 /* ocean.mp3 in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -310,6 +329,7 @@
 				43FE9CEC2F1D441100CAA079 /* Home.swift in Sources */,
 				2384BAAB2F4381AE00EA57B4 /* Nachklang.swift in Sources */,
 				23A4AD5D2F3CF94D00BA5919 /* SofortHilfe.swift in Sources */,
+				2306CEDA2F7AEAB7008549FC /* GalleryModel.swift in Sources */,
 				436C7D9A2F1BE9D10071FF64 /* RegisterView.swift in Sources */,
 				43FE9D082F1E203500CAA079 /* SOSStartView.swift in Sources */,
 				43FE9CC12F1CD71E00CAA079 /* ResetPassword.swift in Sources */,

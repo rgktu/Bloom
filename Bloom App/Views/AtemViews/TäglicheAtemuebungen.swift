@@ -22,30 +22,68 @@ struct AtemuebungView: View {
     @State private var circleScale: CGFloat = 1.0
     @State private var countdownValue: Int = 5
     @State private var roundScale: CGFloat = 1.0
+    
+    // NEU: States für Pause und Abbruch-Kontrolle
+    @State private var isPaused: Bool = false
+    @State private var isExerciseRunning: Bool = false
 
     var body: some View {
         ZStack {
-            // Hintergrund
             Color(red: 10/255, green: 17/255, blue: 33/255).ignoresSafeArea()
 
-            // MARK: - Navigation
-            if exerciseState != .countdown && exerciseState != .finished {
+            // MARK: - Navigation & Controls
+            if exerciseState != .finished {
                 VStack {
                     HStack {
-                        Button(action: { withAnimation { selectedTab = "house" } }) {
-                            HStack(spacing: 6) {
-                                Image(systemName: "chevron.left")
-                                Text("Abbrechen")
+                        if exerciseState == .active {
+                            // PAUSE / PLAY BUTTON (Links)
+                            Button(action: { isPaused.toggle() }) {
+                                Image(systemName: isPaused ? "play.fill" : "pause.fill")
+                                    .font(.system(size: 18, weight: .bold))
+                                    .foregroundColor(.white.opacity(0.8))
+                                    .padding(12)
+                                    .background(Circle().fill(Color.white.opacity(0.1)))
                             }
-                            .font(.system(size: 18, weight: .medium))
-                            .foregroundColor(.white.opacity(0.6))
+                            .transition(.move(edge: .leading).combined(with: .opacity))
+                            
+                            Spacer()
+                            
+                            // ABBRECHEN BUTTON (Rechts)
+                            Button(action: { cancelExercise() }) {
+                                HStack(spacing: 6) {
+                                    Text("Abbrechen")
+                                    Image(systemName: "xmark.circle.fill")
+                                }
+                                .font(.system(size: 15, weight: .bold))
+                                .foregroundColor(.white.opacity(0.5))
+                                .padding(.vertical, 8)
+                                .padding(.horizontal, 15)
+                                .background(Capsule().fill(Color.white.opacity(0.1)))
+                            }
+                            .transition(.move(edge: .trailing).combined(with: .opacity))
+                            
+                        } else if exerciseState == .ready {
+                            // ZURÜCK BUTTON (Nur im Start-Screen)
+                            Button(action: { withAnimation { selectedTab = "house" } }) {
+                                HStack(spacing: 6) {
+                                    // Image(systemName: "chevron.left")
+                                    // Text("Zurück")
+                                    
+                                    // Das ist der Zurück button ist aber unnötig
+                                    
+                                }
+                                .font(.system(size: 18, weight: .medium))
+                                .foregroundColor(.white.opacity(0.6))
+                            }
+                            .padding(.top, 15)
+                            Spacer()
                         }
-                        .padding(.top, 15)
-                        Spacer()
                     }
                     .padding(.horizontal, 25)
+                    .padding(.top, 10)
                     Spacer()
                 }
+                .zIndex(10)
             }
 
             VStack(spacing: 0) {
@@ -82,9 +120,17 @@ struct AtemuebungView: View {
                     Text("Tägliche Atemübungen")
                         .font(.title).fontWeight(.bold).foregroundStyle(.white).padding(.top, 85)
                     VStack(spacing: 15) {
-                        Text(statusText.uppercased()).font(.system(size: 20, weight: .bold)).foregroundStyle(Color(red: 47/255, green: 138/255, blue: 177/255)).tracking(2)
+                        Text(isPaused ? "PAUSIERT" : statusText.uppercased())
+                            .font(.system(size: 20, weight: .bold))
+                            .foregroundStyle(isPaused ? Color.white.opacity(0.3) : Color(red: 47/255, green: 138/255, blue: 177/255))
+                            .tracking(2)
+                        
                         BreathingCircleView(arcAngle: arcAngle, showTopGlow: showTopGlow, counterText: secondsLeft != nil ? "\(secondsLeft!)" : "", circleScale: circleScale)
-                        Text("Runde \(min(11 - remainingRounds, 10)) von 10").font(.title3).fontWeight(.medium).foregroundColor(.white.opacity(0.8)).scaleEffect(roundScale).padding(.top, 5)
+                            .opacity(isPaused ? 0.5 : 1.0)
+                        
+                        Text("Runde \(min(11 - remainingRounds, 10)) von 10")
+                            .font(.title3).fontWeight(.medium).foregroundColor(.white.opacity(0.8))
+                            .scaleEffect(roundScale).padding(.top, 5)
                     }
                     .padding(.top, 30)
                     Spacer()
@@ -111,18 +157,11 @@ struct AtemuebungView: View {
                 }
             }
         }
-        // MARK: - Sofort-Start Logik
         .onAppear {
             if selectedTab == "wind_instant" {
-                // Wir schalten direkt auf "active" um
                 exerciseState = .active
                 statusText = "Bereit?"
-                secondsLeft = nil
-                
-                // Wir setzen den Tab-Namen im Hintergrund auf "wind" zurück
                 selectedTab = "wind"
-                
-                // Kurze Pause für das Auge, dann startet die Animation
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
                     Task { await runExercise() }
                 }
@@ -133,7 +172,7 @@ struct AtemuebungView: View {
     // MARK: - Logik
     private func startCountdownSequence() {
         withAnimation { exerciseState = .countdown }
-        countdownValue = 5
+        countdownValue = 3
         Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { timer in
             if countdownValue > 1 {
                 withAnimation(.spring()) { countdownValue -= 1 }
@@ -151,47 +190,101 @@ struct AtemuebungView: View {
 
     private func restart() {
         remainingRounds = 10
+        isPaused = false
         withAnimation { exerciseState = .ready }
+    }
+    
+    private func cancelExercise() {
+        isExerciseRunning = false
+        isPaused = false
+        withAnimation {
+            exerciseState = .ready
+            arcAngle = 0
+            circleScale = 1.0
+        }
     }
 
     @MainActor
     private func runExercise() async {
+        isExerciseRunning = true
         remainingRounds = 10
-        while remainingRounds > 0 {
-            withAnimation(.easeInOut(duration: 0.8)) { roundScale = 1.2 }
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
+        while remainingRounds > 0 && isExerciseRunning {
+            if !isPaused {
+                withAnimation(.easeInOut(duration: 0.8)) { roundScale = 1.2 }
+                try? await Task.sleep(nanoseconds: 800_000_000)
                 withAnimation(.easeInOut(duration: 0.8)) { roundScale = 1.0 }
+                
+                await inhale()
+                await pause(1, text: "Halten", glow: true)
+                await exhale()
+                
+                remainingRounds -= 1
+                if remainingRounds == 0 { break }
+                await pause(2, text: "Pause", glow: false)
+            } else {
+                try? await Task.sleep(nanoseconds: 200_000_000) // Warten bei Pause
             }
-            await inhale()
-            await pause(1, text: "Halten", glow: true)
-            await exhale()
-            remainingRounds -= 1
-            if remainingRounds == 0 { break } else { await pause(2, text: "Pause", glow: false) }
         }
-        withAnimation { exerciseState = .finished }
-        UINotificationFeedbackGenerator().notificationOccurred(.success)
+        
+        if isExerciseRunning {
+            withAnimation { exerciseState = .finished }
+            UINotificationFeedbackGenerator().notificationOccurred(.success)
+        }
     }
 
     @MainActor private func inhale() async {
+        guard isExerciseRunning else { return }
         statusText = "Einatmen"; secondsLeft = 3
         withAnimation(.easeInOut(duration: 3.0)) { circleScale = 1.1; arcAngle = 360 }
-        for s in stride(from: 3, through: 1, by: -1) { secondsLeft = s; try? await Task.sleep(nanoseconds: 1_000_000_000) }
+        
+        var elapsed = 0
+        while elapsed < 3 && isExerciseRunning {
+            if !isPaused {
+                secondsLeft = 3 - elapsed
+                try? await Task.sleep(nanoseconds: 1_000_000_000)
+                elapsed += 1
+            } else {
+                try? await Task.sleep(nanoseconds: 100_000_000)
+            }
+        }
     }
 
     @MainActor private func exhale() async {
+        guard isExerciseRunning else { return }
         statusText = "Ausatmen"; secondsLeft = 3
         withAnimation(.easeInOut(duration: 3.0)) { circleScale = 0.9; arcAngle = -360 }
-        for s in stride(from: 3, through: 1, by: -1) { secondsLeft = s; try? await Task.sleep(nanoseconds: 1_000_000_000) }
+        
+        var elapsed = 0
+        while elapsed < 3 && isExerciseRunning {
+            if !isPaused {
+                secondsLeft = 3 - elapsed
+                try? await Task.sleep(nanoseconds: 1_000_000_000)
+                elapsed += 1
+            } else {
+                try? await Task.sleep(nanoseconds: 100_000_000)
+            }
+        }
     }
 
     @MainActor private func pause(_ seconds: Int, text: String, glow: Bool) async {
+        guard isExerciseRunning else { return }
         statusText = text; secondsLeft = seconds; showTopGlow = glow; arcAngle = 0
-        for s in stride(from: seconds, through: 1, by: -1) { secondsLeft = s; try? await Task.sleep(nanoseconds: 1_000_000_000) }
+        
+        var elapsed = 0
+        while elapsed < seconds && isExerciseRunning {
+            if !isPaused {
+                secondsLeft = seconds - elapsed
+                try? await Task.sleep(nanoseconds: 1_000_000_000)
+                elapsed += 1
+            } else {
+                try? await Task.sleep(nanoseconds: 100_000_000)
+            }
+        }
         showTopGlow = false
     }
 }
 
-// Subviews (BreathingCircleView, PracticeSequenceCard, OrbitDotsRing) bleiben identisch wie zuvor...
+// MARK: - Subviews (Unverändert)
 struct BreathingCircleView: View {
     let arcAngle: Double; let showTopGlow: Bool; let counterText: String; let circleScale: CGFloat
     let lightBlue = Color(red: 47/255, green: 138/255, blue: 177/255)
