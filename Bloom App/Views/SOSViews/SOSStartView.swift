@@ -2,8 +2,6 @@
 //  SOSStartView.swift
 //  Bloom App
 //
-//  Created by TA611 on 19.01.26.
-//
 
 import SwiftUI
 
@@ -11,6 +9,9 @@ struct SOSStartView: View {
     @Binding var isPresented: Bool
     @Binding var selectedTab: String
     @State private var animateCircles = false
+    
+    // 1. Zugriff auf die gespeicherten Notfallkontakte
+    @AppStorage("emergency_contacts") private var contactsData: Data = Data()
     
     var body: some View {
         ZStack {
@@ -46,8 +47,9 @@ struct SOSStartView: View {
                     
                     // 1. Nachricht mit Standort (Blau pulsierend)
                     Button(action: {
-                        // Hier käme die Logik für Standort-SMS
                         UIImpactFeedbackGenerator(style: .heavy).impactOccurred()
+                        // 2. Hier rufen wir unsere neue SMS-Funktion auf
+                        sendSOSMessage()
                     }) {
                         ZStack {
                             Circle()
@@ -73,8 +75,16 @@ struct SOSStartView: View {
                     
                     // 2. Notruf 112
                     Button(action: {
-                        // Hier Telefon-Anruf auslösen
+                        UIImpactFeedbackGenerator(style: .heavy).impactOccurred()
+                        
+                        // Wir bauen die URL direkt. Wichtig: Keine Leerzeichen!
+                        if let url = URL(string: "tel://112") {
+                            // Wir nutzen .open direkt, da der Simulator tel:// oft blockiert,
+                            // ein echtes iPhone es aber ausführt.
+                            UIApplication.shared.open(url, options: [:], completionHandler: nil)
+                        }
                     }) {
+                        // ... Dein Design bleibt EXAKT gleich ...
                         ZStack {
                             Circle()
                                 .fill(Color.white.opacity(0.05))
@@ -93,7 +103,9 @@ struct SOSStartView: View {
                             .foregroundColor(.white.opacity(0.9))
                         }
                     }
-                }
+                       
+                            
+                                         }
                 
                 Spacer()
                 
@@ -123,8 +135,10 @@ struct SOSStartView: View {
                                     .font(.system(size: 10, weight: .bold))
                                     .foregroundColor(.white.opacity(0.4))
                                 Text("Mit den Atemübungen starten?")
-                                    .font(.system(size: 16, weight: .semibold))
-                                    .foregroundColor(.white)
+                                            .font(.system(size: 16, weight: .semibold))
+                                            .foregroundColor(.white)
+                                            .lineLimit(1) // <--- Erzwingt eine einzige Zeile
+                                            .fixedSize(horizontal: true, vertical: false)
                             }
                             
                             Spacer()
@@ -156,4 +170,37 @@ struct SOSStartView: View {
             }
         }
     }
+    
+    private func sendSOSMessage() {
+            // 1. Kontakte laden
+            var savedContacts: [EmergencyContact] = []
+            if let decoded = try? JSONDecoder().decode([EmergencyContact].self, from: contactsData) {
+                savedContacts = decoded
+            }
+            
+            // 2. Nummern extrem sauber bereinigen (nur Ziffern und +)
+            let charset = CharacterSet.decimalDigits.inverted.subtracting(CharacterSet(charactersIn: "+"))
+            let cleanedNumbers = savedContacts.map {
+                $0.phoneNumber.components(separatedBy: charset).joined()
+            }
+            
+            // Falls keine Kontakte da sind, abbrechen
+            guard !cleanedNumbers.isEmpty else { return }
+            
+            // 3. Empfänger-String bauen
+            // Apple nutzt manchmal ',' und manchmal ';' – wir nehmen hier das Standard-Komma
+            let recipients = cleanedNumbers.joined(separator: ",")
+            
+            // 4. Nachrichtentext
+            let message = "Ich benötige Hilfe! Hier ist mein Standort: [Standort folgt]"
+            guard let encodedMessage = message.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) else { return }
+            
+            // 5. Den URL-String bauen
+            // Wir nutzen hier das Format für Gruppen-SMS
+            let urlString = "sms:\(recipients)&body=\(encodedMessage)"
+            
+            if let url = URL(string: urlString) {
+                UIApplication.shared.open(url)
+            }
+        }
 }

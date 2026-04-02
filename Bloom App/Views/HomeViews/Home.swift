@@ -260,7 +260,7 @@ struct CustomTabBar: View {
                 ZStack {
                     Circle().fill(Color(red: 5/255, green: 11/255, blue: 26/255)).frame(width: 90, height: 90)
                     Circle().fill(LinearGradient(colors: [Color(red: 65/255, green: 105/255, blue: 225/255), Color(red: 45/255, green: 85/255, blue: 175/255)], startPoint: .top, endPoint: .bottom)).frame(width: 78, height: 78)
-                    Image(systemName: "staroflife.fill").font(.system(size: 40, weight: .black)).foregroundColor(.white)
+                    Image(systemName: "sos").font(.system(size: 30, weight: .black)).foregroundColor(.white)
                 }
             }.offset(y: -40)
         }

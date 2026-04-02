@@ -195,8 +195,9 @@ struct ContactRow: View {
         let charset = CharacterSet.decimalDigits.inverted.subtracting(CharacterSet(charactersIn: "+"))
         let cleanedNumber = number.components(separatedBy: charset).joined()
         
-        if let url = URL(string: "tel://\(cleanedNumber)"), UIApplication.shared.canOpenURL(url) {
-            UIApplication.shared.open(url)
+        // Wir umgehen canOpenURL und öffnen die URL direkt, damit iOS den Anruf nicht blockiert
+        if let url = URL(string: "tel://\(cleanedNumber)") {
+            UIApplication.shared.open(url, options: [:], completionHandler: nil)
         }
     }
 }
