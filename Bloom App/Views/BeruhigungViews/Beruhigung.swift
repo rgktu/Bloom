@@ -78,7 +78,7 @@ struct Beruhigung: View {
                 fullScreenImageView()
             }
         }
-        // HIER IST DIE ÄNDERUNG: Versteckt den System-Zurück-Button auch, wenn ein Album geöffnet ist
+        // Versteckt den System-Zurück-Button auch, wenn ein Album geöffnet ist
         .navigationBarBackButtonHidden(isFullScreen || selectedAlbum != nil)
         .fileImporter(isPresented: $showFilePicker, allowedContentTypes: [.mp3], allowsMultipleSelection: false) { result in
             if case .success(let urls) = result, let url = urls.first {
@@ -201,7 +201,7 @@ struct Beruhigung: View {
                                 selectedCategory = cat
                                 selectedAlbum = nil // Setzt Album zurück, wenn man Tab wechselt
                                 
-                                // NEU: Schließt den Player automatisch, wenn man "Sounds" verlässt
+                                // Schließt den Player automatisch, wenn man "Sounds" verlässt
                                 if cat != "Sounds" {
                                     if audioManager.isPlaying {
                                         audioManager.playPause() // Pausiert den Sound, falls er noch läuft
@@ -215,16 +215,35 @@ struct Beruhigung: View {
         }
     }
 
+    // MARK: - Atemübungen Section (HIER ERWEITERT)
     private var exerciseSection: some View {
         VStack(spacing: 16) {
             NavigationLink(destination: BreathingSpaceView(selectedType: "4-7-8")) {
                 ExerciseCard(icon: "wind", title: "4-7-8 Technik", subtitle: "Entspannung • 5 Min")
             }.buttonStyle(PlainButtonStyle())
+            
             NavigationLink(destination: BreathingSpaceView(selectedType: "box")) {
                 ExerciseCard(icon: "square.dashed", title: "Box Breathing", subtitle: "Fokus • 3 Min")
             }.buttonStyle(PlainButtonStyle())
+            
             NavigationLink(destination: BreathingSpaceView(selectedType: "herz")) {
                 ExerciseCard(icon: "heart.fill", title: "Herz-Kohärenz", subtitle: "Balance • 10 Min")
+            }.buttonStyle(PlainButtonStyle())
+            
+            NavigationLink(destination: BreathingSpaceView(selectedType: "bauch")) {
+                ExerciseCard(icon: "lungs.fill", title: "Bauchatmung", subtitle: "Beruhigung • 5 Min")
+            }.buttonStyle(PlainButtonStyle())
+            
+            NavigationLink(destination: BreathingSpaceView(selectedType: "cyclic")) {
+                ExerciseCard(icon: "arrow.triangle.2.circlepath", title: "Cyclic Sighing", subtitle: "Stressabbau • 3 Min")
+            }.buttonStyle(PlainButtonStyle())
+            
+            NavigationLink(destination: BreathingSpaceView(selectedType: "4-2-4")) {
+                ExerciseCard(icon: "timer", title: "4-2-4 Atmung", subtitle: "Ruhe • 4 Min")
+            }.buttonStyle(PlainButtonStyle())
+            
+            NavigationLink(destination: BreathingSpaceView(selectedType: "5-5")) {
+                ExerciseCard(icon: "arrow.up.and.down", title: "5-5 Atmung", subtitle: "Ausgleich • 5 Min")
             }.buttonStyle(PlainButtonStyle())
         }
     }
@@ -250,7 +269,7 @@ struct Beruhigung: View {
         }
     }
 
-    // MARK: - NEUE BILDER SECTION (ALBEN)
+    // MARK: - BILDER SECTION (ALBEN)
     private var bilderSection: some View {
         VStack(spacing: 20) {
             if let album = selectedAlbum {
@@ -277,9 +296,9 @@ struct Beruhigung: View {
                         ForEach(Array(userImages.enumerated()), id: \.element.id) { index, uImg in
                             uImg.image
                                 .resizable()
-                                .scaledToFill() // .aspectRatio(contentMode: .fill) Alternative
-                                .frame(minWidth: 0, maxWidth: .infinity, minHeight: 180, maxHeight: 180) // Zwingt Bilder in ihre Spaltenbreite
-                                .clipShape(RoundedRectangle(cornerRadius: 18)) // Schneidet sauber ab
+                                .scaledToFill()
+                                .frame(minWidth: 0, maxWidth: .infinity, minHeight: 180, maxHeight: 180)
+                                .clipShape(RoundedRectangle(cornerRadius: 18))
                                 .onTapGesture {
                                     fullScreenImages = userImages.map { $0.image }
                                     fullScreenIndex = index
@@ -388,7 +407,7 @@ struct Beruhigung: View {
         selectedItems = []
     }
     
-    // MARK: - NEUER VOLLBILDMODUS (MIT SWIPE)
+    // MARK: - VOLLBILDMODUS (MIT SWIPE)
     private func fullScreenImageView() -> some View {
         ZStack {
             Color.black.ignoresSafeArea()

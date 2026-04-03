@@ -23,6 +23,17 @@ struct BreathingSpaceView: View {
             return BreathingTechnique(title: "Box Breathing", inhale: 4, hold1: 4, exhale: 4, hold2: 4, totalRounds: 8, description: "Ein (4s) • Halt (4s) • Aus (4s) • Halt (4s)")
         case "herz":
             return BreathingTechnique(title: "Herz-Kohärenz", inhale: 5, hold1: 0, exhale: 5, hold2: 0, totalRounds: 10, description: "Ein (5s) • Aus (5s)")
+            
+        // MARK: NEUE ÜBUNGEN
+        case "bauch":
+            return BreathingTechnique(title: "Bauchatmung", inhale: 4, hold1: 0, exhale: 6, hold2: 0, totalRounds: 10, description: "Ein (4s) • Aus (6s)")
+        case "cyclic":
+            return BreathingTechnique(title: "Cyclic Sighing", inhale: 4, hold1: 1, exhale: 6, hold2: 0, totalRounds: 10, description: "Ein (4s) • Halt (1s) • Aus (6s)")
+        case "4-2-4":
+            return BreathingTechnique(title: "4-2-4 Atmung", inhale: 4, hold1: 2, exhale: 4, hold2: 0, totalRounds: 8, description: "Ein (4s) • Halt (2s) • Aus (4s)")
+        case "5-5":
+            return BreathingTechnique(title: "5-5 Atmung", inhale: 5, hold1: 0, exhale: 5, hold2: 0, totalRounds: 10, description: "Ein (5s) • Aus (5s)")
+            
         default:
             return BreathingTechnique(title: "4-7-8 Methode", inhale: 4, hold1: 7, exhale: 8, hold2: 0, totalRounds: 5, description: "Ein (4s) • Halt (7s) • Aus (8s)")
         }
