@@ -8,7 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		10E0C7FF2F55BAE5009DC547 /* Daten für Auswerung.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10E0C7FE2F55BAD6009DC547 /* Daten für Auswerung.swift */; };
-		10E0C8012F55BB4A009DC547 /* kalender test.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10E0C8002F55BB42009DC547 /* kalender test.swift */; };
+		10E0C8012F55BB4A009DC547 /* kalender.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10E0C8002F55BB42009DC547 /* kalender.swift */; };
 		2306CEBC2F7AE3AF008549FC /* chimes.wav in Resources */ = {isa = PBXBuildFile; fileRef = 2306CEBB2F7AE3AF008549FC /* chimes.wav */; };
 		2306CEBE2F7AE3B7008549FC /* fire.wav in Resources */ = {isa = PBXBuildFile; fileRef = 2306CEBD2F7AE3B7008549FC /* fire.wav */; };
 		2306CEDA2F7AEAB7008549FC /* GalleryModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2306CED92F7AEAB3008549FC /* GalleryModel.swift */; };
@@ -46,7 +46,7 @@
 
 /* Begin PBXFileReference section */
 		10E0C7FE2F55BAD6009DC547 /* Daten für Auswerung.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Daten für Auswerung.swift"; sourceTree = "<group>"; };
-		10E0C8002F55BB42009DC547 /* kalender test.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "kalender test.swift"; sourceTree = "<group>"; };
+		10E0C8002F55BB42009DC547 /* kalender.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = kalender.swift; sourceTree = "<group>"; };
 		2306CEBB2F7AE3AF008549FC /* chimes.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = chimes.wav; sourceTree = "<group>"; };
 		2306CEBD2F7AE3B7008549FC /* fire.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = fire.wav; sourceTree = "<group>"; };
 		2306CED92F7AEAB3008549FC /* GalleryModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GalleryModel.swift; sourceTree = "<group>"; };
@@ -215,7 +215,7 @@
 			children = (
 				2306CED92F7AEAB3008549FC /* GalleryModel.swift */,
 				43FE9CFD2F1DBEA600CAA079 /* Statistiken.swift */,
-				10E0C8002F55BB42009DC547 /* kalender test.swift */,
+				10E0C8002F55BB42009DC547 /* kalender.swift */,
 				10E0C7FE2F55BAD6009DC547 /* Daten für Auswerung.swift */,
 				43FE9CF92F1DBE8700CAA079 /* Beruhigung.swift */,
 				43FE9CF72F1DBC0100CAA079 /* AudioManager.swift */,
@@ -343,7 +343,7 @@
 				43FE9CD22F1D21E300CAA079 /* EmailVerificationView.swift in Sources */,
 				236CA7022F4E1D2100565786 /* BreathingSpaceView.swift in Sources */,
 				436C7DA52F1BEDCF0071FF64 /* CheckboxStyle.swift in Sources */,
-				10E0C8012F55BB4A009DC547 /* kalender test.swift in Sources */,
+				10E0C8012F55BB4A009DC547 /* kalender.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
