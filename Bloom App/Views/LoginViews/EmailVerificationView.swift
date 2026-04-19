@@ -4,7 +4,7 @@
 //  Bloom App
 //
 //  Created by TA611 on 18.01.26.
-//
+// Am 14.04.2026 von Joshua Verändert
 
 import SwiftUI
 
@@ -69,4 +69,10 @@ struct EmailVerificationView: View {
         }
         .navigationBarHidden(true)
     }
+}
+#Preview {
+    EmailVerificationView(
+        path: .constant(NavigationPath()),
+        email: "test@example.com"
+    )
 }

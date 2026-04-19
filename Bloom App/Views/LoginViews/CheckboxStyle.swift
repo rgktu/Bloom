@@ -3,7 +3,7 @@
 //  Bloom App
 //
 //  Created by Göktu on 17.01.26.
-//
+// Am 14.04.2026 von Joshua Verändert
 
 import SwiftUI
 
@@ -20,5 +20,15 @@ struct CheckboxStyle: ToggleStyle {
             
             configuration.label
         }
+    }
+}
+#Preview {
+    ZStack {
+        Color.black.ignoresSafeArea()
+        
+        Toggle("AGB akzeptieren", isOn: .constant(true))
+            .toggleStyle(CheckboxStyle())
+            .padding()
+            .foregroundColor(.white)
     }
 }

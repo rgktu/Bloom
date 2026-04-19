@@ -1,19 +1,25 @@
 import SwiftUI
+import FirebaseAuth
 
 struct LoginView: View {
     // MARK: - States
     @State private var email = ""
     @State private var passwort = ""
     
+    @State private var errorMessage = "" // Für Firebase-Fehler
+    @State private var isLoading = false // Zeigt Ladezustand an
+    
+    
     @Binding var path: NavigationPath
     
-    // Zugriff auf den globalen Login-Status (identisch zu RegisterView)
+    // Zugriff auf den globalen Login-Status
     @AppStorage("isLoggedIn") private var isLoggedIn: Bool = false
     @EnvironmentObject var settings: UserSettings
+    @EnvironmentObject var mediaManager: MediaManager // Diese Zeile hinzufügen
     
-    // Validierung: Einfacher Check, ob Felder gefüllt sind
+    // Validierung: Check, ob Felder gefüllt sind und nicht gerade geladen wird
     var isFormValid: Bool {
-        return email.contains("@") && passwort.count >= 6
+        return email.contains("@") && passwort.count >= 6 && !isLoading
     }
     
     var body: some View {
@@ -26,7 +32,9 @@ struct LoginView: View {
                 // Zurück-Button (oben links)
                 HStack {
                     Button(action: {
-                        path.removeLast() // Geht eine Ebene zurück zum Start
+                        if !path.isEmpty {
+                            path.removeLast()
+                        }
                     }) {
                         Image(systemName: "chevron.left")
                             .foregroundColor(.white)
@@ -62,11 +70,26 @@ struct LoginView: View {
                                 BloomInputField(label: "PASSWORT", placeholder: "********", text: $passwort, isSecure: true)
                                 
                                 Button("Passwort vergessen?") {
-                                    // Aktion hier einfügen
+                                    path.append("forgotPassword") // Stellt sicher, dass "forgotPassword" in deinem NavigationStack registriert ist
                                 }
                                 .font(.caption)
                                 .foregroundColor(.blue)
                             }
+                        }
+                        
+                        // Fehlermeldung Anzeige
+                        if !errorMessage.isEmpty {
+                            HStack(alignment: .top, spacing: 8) {
+                                Image(systemName: "exclamationmark.circle.fill")
+                                Text(errorMessage)
+                            }
+                            .font(.system(size: 14, weight: .medium))
+                            .foregroundColor(Color(red: 255/255, green: 80/255, blue: 80/255))
+                            .padding(.vertical, 8)
+                            .padding(.horizontal, 12)
+                            .background(Color.red.opacity(0.1))
+                            .cornerRadius(8)
+                            .transition(.move(edge: .top).combined(with: .opacity))
                         }
                     }
                     .padding(.horizontal, 25)
@@ -75,19 +98,22 @@ struct LoginView: View {
                 // Button Bereich unten
                 VStack(spacing: 16) {
                     Button(action: {
-                        // Hier setzen wir den Status auf true -> App springt zum Home
-                        isLoggedIn = true
-                        
-                        // Pfad leeren für sauberen Start
-                        path = NavigationPath()
+                        login()
                     }) {
-                        Text("Anmelden")
-                            .font(.headline)
-                            .foregroundColor(.white)
-                            .frame(maxWidth: .infinity)
-                            .frame(height: 56)
-                            .background(isFormValid ? Color.blue : Color.white.opacity(0.1))
-                            .cornerRadius(28)
+                        HStack {
+                            if isLoading {
+                                ProgressView()
+                                    .progressViewStyle(CircularProgressViewStyle(tint: .white))
+                                    .padding(.trailing, 10)
+                            }
+                            Text(isLoading ? "Anmeldung..." : "Anmelden")
+                        }
+                        .font(.headline)
+                        .foregroundColor(.white)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 56)
+                        .background(isFormValid ? Color.blue : Color.white.opacity(0.1))
+                        .cornerRadius(28)
                     }
                     .disabled(!isFormValid)
                     
@@ -112,12 +138,77 @@ struct LoginView: View {
         }
         .navigationBarHidden(true)
     }
-}
+    // MARK: - Login Logik
+    private func login() {
+        withAnimation { errorMessage = "" }
+        isLoading = true
+        
+        AuthManager.shared.loginUser(email: email, password: passwort) { success, error in
+            if success {
+                // Nutzer-ID sicher abrufen
+                guard let uid = AuthManager.shared.currentUser?.uid else {
+                    self.isLoading = false
+                    self.isLoggedIn = true
+                    self.path = NavigationPath()
+                    return
+                }
 
-// Preview für Xcode
-struct LoginView_Previews: PreviewProvider {
-    static var previews: some View {
-        LoginView(path: .constant(NavigationPath()))
-            .environmentObject(UserSettings())
+                // Alle Daten laden (Name, Profilbild-URL, Sounds etc.)
+                AuthManager.shared.fetchFullUserData(uid: uid) { userData in
+                    DispatchQueue.main.async {
+                        // ... innerhalb von AuthManager.shared.fetchFullUserData ...
+                        if let data = userData {
+                            settings.name = data["name"] as? String ?? "Benutzer"
+                            settings.email = email
+                            settings.profileImageURL = data["profileImageURL"] as? String ?? ""
+                            
+                            // JETZT AKTIVIEREN:
+                            mediaManager.loadAllMedia()
+                        }
+
+                        self.isLoading = false
+                        self.isLoggedIn = true // Erst hier umschalten, wenn Daten da sind
+                        self.path = NavigationPath() // Navigation zurücksetzen
+                    }
+                }
+            } else {
+                // Fehlerbehandlung
+                DispatchQueue.main.async {
+                    self.isLoading = false
+                    
+                    // Unterstützt sowohl Error als auch String als Fehlertyp
+                    let message: String? = {
+                        if let err = error as? Error { return err.localizedDescription }
+                        if let str = error as? String { return str }
+                        return nil
+                    }()
+                    
+                    if let nsError = message?.lowercased() {
+                        if nsError.contains("password") ||
+                            nsError.contains("user-not-found") ||
+                            nsError.contains("invalid-credential") ||
+                            nsError.contains("wrong-password") {
+                            errorMessage = "E-Mail oder Passwort ist nicht korrekt."
+                        } else if nsError.contains("network") {
+                            errorMessage = "Keine Internetverbindung verfügbar."
+                        } else if nsError.contains("too-many-requests") {
+                            errorMessage = "Zu viele Versuche. Bitte warte kurz."
+                        } else {
+                            errorMessage = "Login fehlgeschlagen. Bitte prüfe deine Eingaben."
+                        }
+                    } else {
+                        errorMessage = "Ein unbekannter Fehler ist aufgetreten."
+                    }
+                }
+            }
+        }
+    }
+    // Preview für Xcode
+    struct LoginView_Previews: PreviewProvider {
+        static var previews: some View {
+            LoginView(path: .constant(NavigationPath()))
+                .environmentObject(UserSettings())
+        }
     }
 }
+

@@ -38,3 +38,15 @@ struct BloomInputField: View {
         }
     }
 }
+#Preview {
+    ZStack {
+        Color.black.ignoresSafeArea()
+        
+        BloomInputField(
+            label: "E-MAIL",
+            placeholder: "Deine Mail",
+            text: .constant("")
+        )
+        .padding()
+    }
+}

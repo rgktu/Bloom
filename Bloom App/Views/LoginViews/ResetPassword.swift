@@ -3,7 +3,7 @@
 //  Bloom App
 //
 //  Created by Göktu on 17.01.26.
-//
+// Am 14.04.2026 von Joshua Verändert
 
 import SwiftUI
 

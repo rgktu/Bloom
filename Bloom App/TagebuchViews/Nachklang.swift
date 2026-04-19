@@ -2,7 +2,8 @@ import SwiftUI
 
 struct DiaryEntryView: View {
     @Environment(\.dismiss) var dismiss
-    @StateObject var manager = DiaryManager() // Erlaubt das Speichern der Daten
+    // GEÄNDERT: Nutzt jetzt den globalen Manager anstatt ein lokales StateObject
+    @EnvironmentObject var manager: DiaryManager
     
     @State private var currentStep = 1
     @State private var animateGradient = false
@@ -153,6 +154,7 @@ struct DiaryEntryView: View {
             duration: duration,
             realityCheck: realityCheck
         )
+        // Nutzt den globalen Manager zum Speichern
         manager.addEntry(entry)
         dismiss()
     }
@@ -210,8 +212,7 @@ struct DiaryEntryView: View {
     }
 }
 
-// MARK: - Hilfskomponenten
-
+// MARK: - Hilfskomponenten (unverändert)
 struct StepContent<Content: View>: View {
     let title: String
     let content: Content
@@ -309,4 +310,7 @@ struct CustomTransparentEditor: View {
     }
 }
 
-#Preview { DiaryEntryView() }
+#Preview {
+    DiaryEntryView()
+        .environmentObject(DiaryManager())
+}

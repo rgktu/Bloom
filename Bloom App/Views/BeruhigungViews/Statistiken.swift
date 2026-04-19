@@ -1,7 +1,9 @@
 import SwiftUI
 
 struct Statistiken: View {
-    @StateObject var manager = DiaryManager()
+    // Greift jetzt auf den globalen Manager aus Bloom_AppApp zu
+    @EnvironmentObject var manager: DiaryManager
+    
     let darkBG = Color(red: 0.03, green: 0.05, blue: 0.12)
     
     var body: some View {

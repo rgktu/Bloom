@@ -1,15 +1,41 @@
 import SwiftUI
+import FirebaseAuth
+import FirebaseFirestore
+import Combine
 
 struct Profil: View {
     @Binding var path: NavigationPath
-    @State private var sofortHilfe = false
     
+    // NEU: Status für die Abmelde-Warnung
+    @State private var showLogoutAlert = false
+    
+    @EnvironmentObject var manager: DiaryManager
     @EnvironmentObject var settings: UserSettings
-    @AppStorage("user_profile_image") private var profileImageData: Data?
+    @EnvironmentObject var mediaManager: MediaManager
     
-    // Die Verbindung zur ContentView (Zentrale Steuerung)
     @AppStorage("isLoggedIn") private var isLoggedIn: Bool = false
-
+    
+    private var currentUserID: String {
+        Auth.auth().currentUser?.uid ?? "Guest"
+    }
+    
+    // Diese Variable sorgt dafür, dass SwiftUI das Bild immer neu lädt,
+    // indem sie einen Zeitstempel an die URL anhängt.
+    private var cacheBustingURL: URL? {
+        guard !settings.profileImageURL.isEmpty, let url = URL(string: settings.profileImageURL) else { return nil }
+        
+        var components = URLComponents(url: url, resolvingAgainstBaseURL: true)
+        var queryItems = components?.queryItems ?? []
+        
+        // Verhindert, dass das alte Bild aus dem Cache geladen wird
+        queryItems.removeAll(where: { $0.name == "t" })
+        queryItems.append(URLQueryItem(name: "t", value: String(settings.lastImageUpdate)))
+        
+        components?.queryItems = queryItems
+        return components?.url
+    }
+    
+    
     var body: some View {
         ZStack {
             // Hintergrund
@@ -19,29 +45,46 @@ struct Profil: View {
                 VStack(spacing: 30) {
                     
                     // --- 1. PROFIL HEADER ---
+                    // --- 1. PROFIL HEADER ---
                     VStack(spacing: 15) {
-                        if let data = profileImageData, let uiImage = UIImage(data: data) {
-                            Image(uiImage: uiImage)
-                                .resizable()
-                                .scaledToFill()
+                        if let url = cacheBustingURL {
+                            AsyncImage(url: url, transaction: Transaction(animation: .default)) { phase in
+                                switch phase {
+                                case .success(let image):
+                                    image
+                                        .resizable()
+                                        .scaledToFill()
+                                case .failure(_):
+                                    backupImageView
+                                case .empty:
+                                    ProgressView().tint(.white)
+                                @unknown default:
+                                    EmptyView()
+                                }
+                            }
+                            .frame(width: 100, height: 100)
+                            .clipShape(Circle())
+                            .overlay(Circle().stroke(Color.white.opacity(0.1), lineWidth: 1))
+                            .id(settings.lastImageUpdate) // Zwingt die View zum Refresh
+                            
+                        } else {
+                            backupImageView
                                 .frame(width: 100, height: 100)
                                 .clipShape(Circle())
-                        } else {
-                            Image(systemName: "person.crop.circle.fill")
-                                .resizable()
-                                .frame(width: 100, height: 100)
-                                .foregroundColor(.white.opacity(0.2))
+                                .overlay(Circle().stroke(Color.white.opacity(0.1), lineWidth: 1))
                         }
                         
-                        Text(settings.name.isEmpty ? "Benutzer" : settings.name)
+                        Text(settings.name.isEmpty || settings.isGuest ? "Benutzer" : settings.name)
                             .font(.system(size: 28, weight: .bold))
                             .foregroundColor(.white)
                     }
+                    
                     .padding(.top, 40)
+                    
                     
                     // --- 2. SEKTION: BEI PANIKATTACKEN ---
                     VStack(alignment: .leading, spacing: 12) {
-                        Text("BEI PANIKATTACKEN")
+                        Text("BEI Notfällen")
                             .font(.caption).fontWeight(.bold)
                             .foregroundColor(.white.opacity(0.5)).padding(.horizontal)
                         
@@ -49,14 +92,6 @@ struct Profil: View {
                             NavigationLink(destination: Notfallkontakte()) {
                                 ProfileRow(icon: "person.2.wave.2.fill", title: "Notfallkontakte", iconColor: .orange)
                             }
-                            
-                            Divider().background(Color.white.opacity(0.1)).padding(.leading, 60)
-                            
-                            Toggle(isOn: $sofortHilfe) {
-                                Label("Sofort-Hilfe", systemImage: "bell.badge.fill").foregroundColor(.blue)
-                            }
-                            .padding()
-                            .foregroundColor(.white)
                         }
                         .background(Color.white.opacity(0.05))
                         .cornerRadius(20)
@@ -74,28 +109,20 @@ struct Profil: View {
                                 ProfileRow(icon: "person.fill", title: "Account Einstellungen", iconColor: .gray)
                             }
                             Divider().background(Color.white.opacity(0.1)).padding(.leading, 60)
-                            ProfileRow(icon: "lock.fill", title: "Datenschutz", iconColor: .gray)
+                            
+                            
+                            NavigationLink(destination: KontaktView()) {
+                                ProfileRow(icon: "envelope.fill", title: "Kontakt", iconColor: .gray)
+                            }
                         }
                         .background(Color.white.opacity(0.05))
                         .cornerRadius(20)
                     }
                     .padding(.horizontal)
                     
-                    // --- 4. ABMELDEN BUTTON (RESET LOGIK) ---
+                    // --- 4. ABMELDEN BUTTON ---
                     Button(action: {
-                        // A) Daten in UserSettings komplett leeren
-                        settings.name = ""
-                        settings.email = ""
-                        settings.passwort = ""
-                        
-                        // B) Profilbild-Daten löschen
-                        profileImageData = nil
-                        
-                        // C) Navigations-Pfad leeren
-                        path = NavigationPath()
-                        
-                        // D) Login-Status auf false -> Schickt User zur ContentView-Weiche
-                        isLoggedIn = false
+                        showLogoutAlert = true
                     }) {
                         Text("Abmelden")
                             .fontWeight(.semibold)
@@ -106,16 +133,66 @@ struct Profil: View {
                             .cornerRadius(15)
                     }
                     .padding(.horizontal)
-                    .padding(.bottom, 30)
+                    .padding(.bottom, 20)
                 }
             }
         }
-        // Versteckt die Standard-Back-Buttons, falls nötig
-        .navigationBarHidden(true)
+        .onAppear {
+            setupProfileSync()
+            if mediaManager.savedImages.isEmpty && mediaManager.savedSounds.isEmpty {
+                mediaManager.loadAllMedia()
+            }
+        }
+        .alert(settings.isGuest ? "Achtung: Kein Account" : "Abmelden", isPresented: $showLogoutAlert) {
+            Button("Abbrechen", role: .cancel) { }
+            Button("Wirklich abmelden", role: .destructive) {
+                mediaManager.clearData()
+                AuthManager.shared.logout(settings: settings)
+                settings.reset()
+                
+                manager.fetchEntriesFromFirestore()
+                
+                path = NavigationPath()
+                isLoggedIn = false
+                UserDefaults.standard.set(false, forKey: "isGuest")
+            }
+        } message: {
+            if settings.isGuest {
+                Text("Da du keinen Account hast, werden alle deine Einträge und Daten komplett gelöscht, sobald du dich abmeldest. Möchtest du wirklich fortfahren?")
+            } else {
+                Text("Bist du sicher, dass du dich abmelden möchtest?")
+            }
+        }
+    }
+    
+    private var backupImageView: some View {
+        Image(systemName: "person.crop.circle.fill")
+            .resizable()
+            .foregroundColor(.white.opacity(0.2))
+    }
+    
+    private func setupProfileSync() {
+        guard let uid = Auth.auth().currentUser?.uid else { return }
+        let db = Firestore.firestore()
+        
+        db.collection("users").document(uid).addSnapshotListener { snapshot, error in
+            if let data = snapshot?.data(), let urlString = data["profileImageURL"] as? String {
+                DispatchQueue.main.async {
+                    // Wir aktualisieren die URL und den Zeitstempel JEDES MAL,
+                    // wenn Firebase eine Änderung meldet.
+                    self.settings.profileImageURL = urlString
+                    self.settings.lastImageUpdate = Date().timeIntervalSince1970
+                }
+            }
+        }
     }
 }
-
-// MARK: - Hilfs-Views
+    
+    
+    
+    
+    
+// MARK: - ProfileRow
 struct ProfileRow: View {
     let icon: String
     let title: String
@@ -126,16 +203,28 @@ struct ProfileRow: View {
             Image(systemName: icon)
                 .foregroundColor(iconColor)
                 .frame(width: 35)
-            
             Text(title)
                 .foregroundColor(.white)
-            
             Spacer()
-            
             Image(systemName: "chevron.right")
                 .font(.caption)
                 .foregroundColor(.white.opacity(0.3))
         }
         .padding()
     }
+}
+#Preview {
+    struct PreviewWrapper: View {
+        @State private var path = NavigationPath()
+        @StateObject private var manager = DiaryManager()
+        @StateObject private var settings = UserSettings()
+        @StateObject private var mediaManager = MediaManager()
+        var body: some View {
+            Profil(path: $path)
+                .environmentObject(manager)
+                .environmentObject(settings)
+                .environmentObject(mediaManager)
+        }
+    }
+    return PreviewWrapper()
 }

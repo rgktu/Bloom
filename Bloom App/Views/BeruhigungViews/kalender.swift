@@ -1,7 +1,7 @@
 import SwiftUI
 import Charts
 
-// 1. DER NEUE SAUBERE KALENDER (Mit Punkten)
+// 1. DER SAUBERE KALENDER (Mit roten Punkten bei Attacken)
 struct CleanCalendarView: View {
     @Binding var selectedDate: Date
     var entries: [DiaryEntry]
@@ -12,7 +12,6 @@ struct CleanCalendarView: View {
     var body: some View {
         VStack(spacing: 15) {
             HStack {
-                // HIER WURDE DAS LOCALE AUF DEUTSCH GEÄNDERT
                 Text(selectedDate.formatted(.dateTime.month(.wide).year().locale(Locale(identifier: "de_DE"))))
                     .font(.headline)
                     .foregroundColor(.white)
@@ -53,6 +52,7 @@ struct CleanCalendarView: View {
                                         .fill(isSameDay(date, selectedDate) ? Color.blue : Color.clear)
                                 )
                             
+                            // Der rote Punkt unter dem Datum
                             if hasAttack(on: date) {
                                 Circle()
                                     .fill(Color.red)
@@ -95,6 +95,7 @@ struct CleanCalendarView: View {
               let firstOfMonth = calendar.date(from: calendar.dateComponents([.year, .month], from: date)) else { return [] }
         
         let weekday = calendar.component(.weekday, from: firstOfMonth)
+        // Anpassung für deutschen Wochenstart (Montag)
         let offset = (weekday + 5) % 7
         
         var days: [Date?] = Array(repeating: nil, count: offset)
@@ -107,9 +108,10 @@ struct CleanCalendarView: View {
     }
 }
 
-// 2. DIE HAUPTVIEW
+// 2. DIE HAUPTVIEW (KalenderAuswertung)
 struct KalenderAuswertung: View {
-    @StateObject var manager = DiaryManager()
+    // GEÄNDERT: Nutzt das globale EnvironmentObject
+    @EnvironmentObject var manager: DiaryManager
     @State private var selectedDate = Date()
     
     func entries(for date: Date) -> [DiaryEntry] {
@@ -118,7 +120,7 @@ struct KalenderAuswertung: View {
 
     var body: some View {
         ZStack {
-            Color(red: 10/255, green: 20/255, blue: 40/255).ignoresSafeArea()
+            Color(red: 0.03, green: 0.05, blue: 0.12).ignoresSafeArea()
             
             ScrollView {
                 VStack(spacing: 25) {
@@ -133,11 +135,11 @@ struct KalenderAuswertung: View {
                     .padding(.horizontal)
                     .padding(.top, 20)
 
-                    // Kalender
+                    // Kalender Komponente
                     CleanCalendarView(selectedDate: $selectedDate, entries: manager.entries)
                         .padding(.horizontal)
 
-                    // INFO BOX
+                    // INFO BOX für den gewählten Tag
                     let tagesEintraege = entries(for: selectedDate)
                     VStack(alignment: .leading, spacing: 12) {
                         Text(selectedDate.formatted(Date.FormatStyle().day().month(.wide).year().locale(Locale(identifier: "de_DE"))))
@@ -154,7 +156,8 @@ struct KalenderAuswertung: View {
                                     .fontWeight(.bold)
                                     .foregroundColor(.white)
                             }
-                            Text("Durchschn. Stress: \(String(format: "%.1f", tagesEintraege.reduce(0){$0 + $1.stressLevel} / Double(tagesEintraege.count)))")
+                            let avgStress = tagesEintraege.reduce(0){$0 + $1.stressLevel} / Double(tagesEintraege.count)
+                            Text("Durchschn. Stress: \(String(format: "%.1f", avgStress))")
                                 .font(.subheadline)
                                 .foregroundColor(.white.opacity(0.6))
                         }
@@ -164,9 +167,9 @@ struct KalenderAuswertung: View {
                     .background(RoundedRectangle(cornerRadius: 20).fill(Color.white.opacity(0.08)))
                     .padding(.horizontal)
 
-                    // MONATSÜBERSICHT
-                    VStack(alignment: .leading) {
-                        Text("MONATSÜBERSICHT")
+                    // MONATSÜBERSICHT CHART
+                    VStack(alignment: .leading, spacing: 15) {
+                        Text("STRESSVERLAUF")
                             .font(.caption.bold())
                             .foregroundColor(.gray)
                             .padding(.leading, 10)
@@ -195,39 +198,25 @@ struct KalenderAuswertung: View {
                                     x: .value("Tag", item.date, unit: .day),
                                     y: .value("Stress", item.stress)
                                 )
-                                .foregroundStyle(
-                                    LinearGradient(
-                                        colors: [.blue, .cyan],
-                                        startPoint: .leading,
-                                        endPoint: .trailing
-                                    )
-                                )
+                                .foregroundStyle(LinearGradient(colors: [.blue, .cyan], startPoint: .leading, endPoint: .trailing))
                                 .interpolationMethod(.catmullRom)
-                            }
-                            
-                            ForEach(dailyData.filter { $0.stress > 0 }, id: \.date) { item in
-                                PointMark(
-                                    x: .value("Tag", item.date, unit: .day),
-                                    y: .value("Stress", item.stress)
-                                )
-                                .foregroundStyle(.red)
-                                .symbolSize(40)
+                                
+                                if item.stress > 0 {
+                                    PointMark(
+                                        x: .value("Tag", item.date, unit: .day),
+                                        y: .value("Stress", item.stress)
+                                    )
+                                    .foregroundStyle(.red)
+                                    .symbolSize(40)
+                                }
                             }
                         }
                         .frame(height: 180)
                         .chartYScale(domain: 0...10)
-                        .chartYAxis(.hidden)
                         .chartXAxis {
                             AxisMarks(values: .stride(by: .day, count: 5)) {
                                 AxisValueLabel(format: .dateTime.day())
                                     .foregroundStyle(.gray.opacity(0.4))
-                                    .font(.system(size: 10))
-                            }
-                            
-                            AxisMarks(values: dailyData.filter { $0.stress > 0 }.map { $0.date }) {
-                                AxisValueLabel(format: .dateTime.day())
-                                    .foregroundStyle(.gray.opacity(0.7))
-                                    .font(.system(size: 10))
                             }
                         }
                     }
@@ -243,4 +232,5 @@ struct KalenderAuswertung: View {
 
 #Preview {
     KalenderAuswertung()
+        .environmentObject(DiaryManager())
 }

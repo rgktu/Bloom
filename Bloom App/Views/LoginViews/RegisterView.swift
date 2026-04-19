@@ -1,30 +1,37 @@
 import SwiftUI
 
 struct RegisterView: View {
+    // MARK: - States
     @State private var name = ""
     @State private var email = ""
     @State private var pass = ""
     @State private var confirm = ""
     @State private var agb = false
     
+    @State private var errorMessage = "" // Für Firebase-Fehler
+    @State private var isLoading = false // Zeigt Ladezustand an
+    
     @Binding var path: NavigationPath
     
     @AppStorage("isLoggedIn") private var isLoggedIn: Bool = false
     @EnvironmentObject var settings: UserSettings
     
+    // Validierung
     var isFormValid: Bool {
         let hasAtSymbol = email.contains("@")
         let passwordsMatch = !pass.isEmpty && pass == confirm
         let nameNotEmpty = !name.isEmpty
-        return agb && hasAtSymbol && passwordsMatch && nameNotEmpty
+        return agb && hasAtSymbol && passwordsMatch && nameNotEmpty && !isLoading
     }
     
     var body: some View {
         ZStack {
+            // Hintergrund
             Color(red: 13/255, green: 22/255, blue: 38/255)
                 .ignoresSafeArea()
             
             VStack(spacing: 0) {
+                // Header & Zurück-Button
                 HStack {
                     Button(action: {
                         path = NavigationPath()
@@ -51,6 +58,7 @@ struct RegisterView: View {
                         }
                         .padding(.top, 20)
                         
+                        // Eingabefelder
                         VStack(spacing: 18) {
                             BloomInputField(label: "VORNAME", placeholder: "Wie heißt du?", text: $name)
                             
@@ -80,37 +88,44 @@ struct RegisterView: View {
                             }
                         }
                         
+                        // AGB Checkbox
                         Toggle(isOn: $agb) {
                             Text("Ich akzeptiere die AGB & Datenschutzbestimmungen")
                                 .font(.system(size: 13))
                                 .foregroundColor(.white.opacity(0.7))
                         }
                         .toggleStyle(CheckboxStyle())
+                        
+                        // Fehlermeldung Anzeige
+                        if !errorMessage.isEmpty {
+                            Text(errorMessage)
+                                .font(.caption)
+                                .foregroundColor(.red)
+                                .transition(.opacity)
+                        }
                     }
                     .padding(.horizontal, 25)
                 }
                 
+                // Button Bereich
                 VStack(spacing: 16) {
-                    // ✅ Hier: Button setzt isLoggedIn auf true
                     Button(action: {
-                        // Speichere Userdaten
-                        settings.name = name
-                        settings.email = email
-                        settings.passwort = pass
-                        
-                        // Login-Status auf true setzen → Homescreen erscheint
-                        isLoggedIn = true
-                        
-                        // Navigation zurücksetzen
-                        path = NavigationPath()
+                        register()
                     }) {
-                        Text("Konto erstellen")
-                            .font(.headline)
-                            .foregroundColor(.white)
-                            .frame(maxWidth: .infinity)
-                            .frame(height: 56)
-                            .background(isFormValid ? Color.blue : Color.white.opacity(0.1))
-                            .cornerRadius(28)
+                        HStack {
+                            if isLoading {
+                                ProgressView()
+                                    .progressViewStyle(CircularProgressViewStyle(tint: .white))
+                                    .padding(.trailing, 10)
+                            }
+                            Text(isLoading ? "Wird erstellt..." : "Konto erstellen")
+                        }
+                        .font(.headline)
+                        .foregroundColor(.white)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 56)
+                        .background(isFormValid ? Color.blue : Color.white.opacity(0.1))
+                        .cornerRadius(28)
                     }
                     .disabled(!isFormValid)
                     
@@ -135,4 +150,30 @@ struct RegisterView: View {
         }
         .navigationBarHidden(true)
     }
+    
+    // MARK: - Funktionen
+    private func register() {
+        errorMessage = ""
+        isLoading = true
+        
+        AuthManager.shared.registerUser(email: email, password: pass, name: name) { success, error in
+            isLoading = false
+            
+            if success {
+                // Lokale Settings aktualisieren
+                settings.name = name
+                settings.email = email
+                
+                // Login-Status triggert den View-Wechsel zum Home
+                isLoggedIn = true
+                path = NavigationPath()
+            } else {
+                // Fehler von Firebase anzeigen
+                errorMessage = error ?? "Ein unbekannter Fehler ist aufgetreten."
+            }
+        }
+    }
+}
+#Preview {
+    RegisterView(path: .constant(NavigationPath()))
 }

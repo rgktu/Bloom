@@ -3,7 +3,7 @@
 //  Bloom App
 //
 //  Created by Göktu on 19.01.26.
-//
+// von Joshua bearbeitet 
 
 import Foundation
 import AVFoundation
@@ -20,50 +20,66 @@ class AudioManager: ObservableObject {
     private var timer: Timer?
 
     func startPlayer(sound: Sound) {
-        // Falls bereits dieser Sound spielt, nur Play/Pause
-        if currentSound?.id == sound.id && player != nil {
-            playPause()
-            return
-        }
-        
-        stopAndReset()
-        currentSound = sound
-        let finalURL: URL?
-        
-        if let url = sound.fileURL {
-            let _ = url.startAccessingSecurityScopedResource()
-            finalURL = url
-        } else {
-            // PRÜFUNG: Sucht erst nach .mp3, falls nicht gefunden nach .wav
-            if let mp3Url = Bundle.main.url(forResource: sound.fileName, withExtension: "mp3") {
-                finalURL = mp3Url
-            } else if let wavUrl = Bundle.main.url(forResource: sound.fileName, withExtension: "wav") {
-                finalURL = wavUrl
+            // Falls der Sound schon spielt -> Play/Pause
+            if currentSound?.id == sound.id && player != nil {
+                playPause()
+                return
+            }
+            
+            stopAndReset()
+            currentSound = sound
+            
+            // Wir prüfen: Hat der Sound eine URL?
+            guard let url = sound.fileURL else {
+                // Falls keine URL da ist, suchen wir in den App-internen Dateien (Vögel, Regen etc.)
+                if let bundleUrl = Bundle.main.url(forResource: sound.fileName, withExtension: "mp3") ??
+                                   Bundle.main.url(forResource: sound.fileName, withExtension: "wav") {
+                    loadAudio(from: bundleUrl)
+                }
+                return
+            }
+
+            // --- ENTSCHEIDUNG: STREAMING ODER LOKAL ---
+            if url.absoluteString.hasPrefix("http") {
+                // Szenario: Anderes Gerät oder App neu installiert -> STREAMING
+                print("Streaming von Cloudinary...")
+                DispatchQueue.global(qos: .userInitiated).async {
+                    if let data = try? Data(contentsOf: url) {
+                        DispatchQueue.main.async {
+                            do {
+                                self.player = try AVAudioPlayer(data: data)
+                                self.setupAndPlay()
+                            } catch { print("Streaming Fehler: \(error)") }
+                        }
+                    }
+                }
             } else {
-                finalURL = nil
-                print("Datei \(sound.fileName) wurde weder als mp3 noch als wav gefunden!")
+                // Szenario: Lied ist auf diesem Handy gespeichert -> LOKAL
+                loadAudio(from: url)
             }
         }
 
-        guard let url = finalURL else { return }
+        // Hilfsfunktion zum Laden lokaler Dateien
+        private func loadAudio(from url: URL) {
+            do {
+                let isAccessing = url.startAccessingSecurityScopedResource()
+                player = try AVAudioPlayer(contentsOf: url)
+                if isAccessing { url.stopAccessingSecurityScopedResource() }
+                setupAndPlay()
+            } catch {
+                print("Ladefehler: \(error)")
+            }
+        }
 
-        do {
-            player = try AVAudioPlayer(contentsOf: url)
-            
-            // BONUS: Unendliche Wiedergabe aktivieren (ideal für Lagerfeuer/Regen)
+        // Hilfsfunktion zum Starten der Wiedergabe
+        private func setupAndPlay() {
             player?.numberOfLoops = -1
-            
             player?.prepareToPlay()
             duration = player?.duration ?? 0
-            currentTime = 0
             player?.play()
             isPlaying = true
             startTimer()
-        } catch {
-            print("Fehler beim Abspielen: \(error)")
         }
-    }
-
     func playPause() {
         guard let player = player else { return }
         if player.isPlaying {

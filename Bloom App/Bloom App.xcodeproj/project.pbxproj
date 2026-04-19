@@ -12,14 +12,20 @@
 		2306CEBC2F7AE3AF008549FC /* chimes.wav in Resources */ = {isa = PBXBuildFile; fileRef = 2306CEBB2F7AE3AF008549FC /* chimes.wav */; };
 		2306CEBE2F7AE3B7008549FC /* fire.wav in Resources */ = {isa = PBXBuildFile; fileRef = 2306CEBD2F7AE3B7008549FC /* fire.wav */; };
 		2306CEDA2F7AEAB7008549FC /* GalleryModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2306CED92F7AEAB3008549FC /* GalleryModel.swift */; };
+		2306CEF62F8C0D67008549FC /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 2306CEF52F8C0D67008549FC /* FirebaseCore */; };
+		2306CEF82F8C0D71008549FC /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 2306CEF72F8C0D71008549FC /* FirebaseAuth */; };
+		2306CEFA2F8C0EC1008549FC /* AuthManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2306CEF92F8C0EC1008549FC /* AuthManager.swift */; };
+		2306CEFC2F8C0F7C008549FC /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 2306CEFB2F8C0F7C008549FC /* FirebaseFirestore */; };
+		2306CF2E2F8FE84A008549FC /* FirebaseStorage in Frameworks */ = {isa = PBXBuildFile; productRef = 2306CF2D2F8FE84A008549FC /* FirebaseStorage */; };
+		230BD31F2F9148BD007D004F /* BluehEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 230BD31E2F9148BD007D004F /* BluehEntry.swift */; };
+		230BD3352F9400B3007D004F /* KontaktFormular.swift in Sources */ = {isa = PBXBuildFile; fileRef = 230BD3342F9400B3007D004F /* KontaktFormular.swift */; };
 		236CA6EE2F463D5A00565786 /* DiarySelectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 236CA6EC2F463B8E00565786 /* DiarySelectionView.swift */; };
 		236CA6F02F4646C400565786 /* BluehtagebuchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 236CA6EF2F4646C400565786 /* BluehtagebuchView.swift */; };
 		236CA7022F4E1D2100565786 /* BreathingSpaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 236CA7012F4E1D2100565786 /* BreathingSpaceView.swift */; };
 		236CA7072F4E28B700565786 /* MovementSessionView .swift in Sources */ = {isa = PBXBuildFile; fileRef = 236CA7062F4E28B700565786 /* MovementSessionView .swift */; };
 		2384BAAB2F4381AE00EA57B4 /* Nachklang.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2384BAAA2F4381AE00EA57B4 /* Nachklang.swift */; };
-		2384BAC52F44B4E300EA57B4 /* DiaryModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2384BAA52F437FBF00EA57B4 /* DiaryModel.swift */; };
+		2384BAC52F44B4E300EA57B4 /* DiaryManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2384BAA52F437FBF00EA57B4 /* DiaryManager.swift */; };
 		23A4AD492F3CF78E00BA5919 /* Notfallkontakte.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23A4AD482F3CF77B00BA5919 /* Notfallkontakte.swift */; };
-		23A4AD4B2F3CF79F00BA5919 /* Datenschutz.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23A4AD4A2F3CF79100BA5919 /* Datenschutz.swift */; };
 		23A4AD4D2F3CF7A300BA5919 /* AccountEinstellungen .swift in Sources */ = {isa = PBXBuildFile; fileRef = 23A4AD4C2F3CF7A300BA5919 /* AccountEinstellungen .swift */; };
 		23A4AD4F2F3CF7AE00BA5919 /* Hilfeinfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23A4AD4E2F3CF7AE00BA5919 /* Hilfeinfo.swift */; };
 		23A4AD5D2F3CF94D00BA5919 /* SofortHilfe.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23A4AD5C2F3CF94300BA5919 /* SofortHilfe.swift */; };
@@ -50,14 +56,16 @@
 		2306CEBB2F7AE3AF008549FC /* chimes.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = chimes.wav; sourceTree = "<group>"; };
 		2306CEBD2F7AE3B7008549FC /* fire.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = fire.wav; sourceTree = "<group>"; };
 		2306CED92F7AEAB3008549FC /* GalleryModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GalleryModel.swift; sourceTree = "<group>"; };
+		2306CEF92F8C0EC1008549FC /* AuthManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthManager.swift; sourceTree = "<group>"; };
+		230BD31E2F9148BD007D004F /* BluehEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BluehEntry.swift; sourceTree = "<group>"; };
+		230BD3342F9400B3007D004F /* KontaktFormular.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KontaktFormular.swift; sourceTree = "<group>"; };
 		236CA6EC2F463B8E00565786 /* DiarySelectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiarySelectionView.swift; sourceTree = "<group>"; };
 		236CA6EF2F4646C400565786 /* BluehtagebuchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BluehtagebuchView.swift; sourceTree = "<group>"; };
 		236CA7012F4E1D2100565786 /* BreathingSpaceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreathingSpaceView.swift; sourceTree = "<group>"; };
 		236CA7062F4E28B700565786 /* MovementSessionView .swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MovementSessionView .swift"; sourceTree = "<group>"; };
-		2384BAA52F437FBF00EA57B4 /* DiaryModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiaryModel.swift; sourceTree = "<group>"; };
+		2384BAA52F437FBF00EA57B4 /* DiaryManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiaryManager.swift; sourceTree = "<group>"; };
 		2384BAAA2F4381AE00EA57B4 /* Nachklang.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Nachklang.swift; sourceTree = "<group>"; };
 		23A4AD482F3CF77B00BA5919 /* Notfallkontakte.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notfallkontakte.swift; sourceTree = "<group>"; };
-		23A4AD4A2F3CF79100BA5919 /* Datenschutz.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Datenschutz.swift; sourceTree = "<group>"; };
 		23A4AD4C2F3CF7A300BA5919 /* AccountEinstellungen .swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AccountEinstellungen .swift"; sourceTree = "<group>"; };
 		23A4AD4E2F3CF7AE00BA5919 /* Hilfeinfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Hilfeinfo.swift; sourceTree = "<group>"; };
 		23A4AD5C2F3CF94300BA5919 /* SofortHilfe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SofortHilfe.swift; sourceTree = "<group>"; };
@@ -96,6 +104,10 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				2306CEF62F8C0D67008549FC /* FirebaseCore in Frameworks */,
+				2306CF2E2F8FE84A008549FC /* FirebaseStorage in Frameworks */,
+				2306CEF82F8C0D71008549FC /* FirebaseAuth in Frameworks */,
+				2306CEFC2F8C0F7C008549FC /* FirebaseFirestore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -114,6 +126,13 @@
 			path = Sounds;
 			sourceTree = "<group>";
 		};
+		2306CEF42F8C0D67008549FC /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		236CA7032F4E25F300565786 /* Bewegungsviews */ = {
 			isa = PBXGroup;
 			children = (
@@ -126,9 +145,11 @@
 		2384BAA42F437FB400EA57B4 /* TagebuchViews */ = {
 			isa = PBXGroup;
 			children = (
+				236CA6EF2F4646C400565786 /* BluehtagebuchView.swift */,
 				236CA6EC2F463B8E00565786 /* DiarySelectionView.swift */,
 				2384BAAA2F4381AE00EA57B4 /* Nachklang.swift */,
-				2384BAA52F437FBF00EA57B4 /* DiaryModel.swift */,
+				2384BAA52F437FBF00EA57B4 /* DiaryManager.swift */,
+				230BD31E2F9148BD007D004F /* BluehEntry.swift */,
 			);
 			path = TagebuchViews;
 			sourceTree = "<group>";
@@ -136,8 +157,8 @@
 		23A4AD472F3CF76C00BA5919 /* ProfileViews */ = {
 			isa = PBXGroup;
 			children = (
+				230BD3342F9400B3007D004F /* KontaktFormular.swift */,
 				23A4AD482F3CF77B00BA5919 /* Notfallkontakte.swift */,
-				23A4AD4A2F3CF79100BA5919 /* Datenschutz.swift */,
 				23A4AD4C2F3CF7A300BA5919 /* AccountEinstellungen .swift */,
 				23A4AD5C2F3CF94300BA5919 /* SofortHilfe.swift */,
 				23A4AD4E2F3CF7AE00BA5919 /* Hilfeinfo.swift */,
@@ -153,6 +174,7 @@
 				436C7D942F1BE5D70071FF64 /* Views */,
 				2384BAA42F437FB400EA57B4 /* TagebuchViews */,
 				236CA7032F4E25F300565786 /* Bewegungsviews */,
+				2306CEF42F8C0D67008549FC /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
@@ -179,13 +201,14 @@
 		436C7DA62F1BFF9F0071FF64 /* LoginViews */ = {
 			isa = PBXGroup;
 			children = (
+				436C7D952F1BE5ED0071FF64 /* LoginView.swift */,
+				2306CEF92F8C0EC1008549FC /* AuthManager.swift */,
 				436C7DA32F1BEDA60071FF64 /* CheckboxStyle.swift */,
 				436C7DA12F1BEC740071FF64 /* BloomInputField.swift */,
 				436C7D9F2F1BEC0E0071FF64 /* ForgotPasswordView.swift */,
 				43FE9CC02F1CD71E00CAA079 /* ResetPassword.swift */,
 				436C7D962F1BE5FE0071FF64 /* RegisterView.swift */,
 				43FE9CD12F1D21CE00CAA079 /* EmailVerificationView.swift */,
-				436C7D952F1BE5ED0071FF64 /* LoginView.swift */,
 			);
 			path = LoginViews;
 			sourceTree = "<group>";
@@ -196,7 +219,6 @@
 				23A4AD472F3CF76C00BA5919 /* ProfileViews */,
 				43FE9CEB2F1D440E00CAA079 /* Home.swift */,
 				43FE9CEF2F1D4DE900CAA079 /* Profile.swift */,
-				236CA6EF2F4646C400565786 /* BluehtagebuchView.swift */,
 			);
 			path = HomeViews;
 			sourceTree = "<group>";
@@ -253,6 +275,10 @@
 			);
 			name = "Bloom App";
 			packageProductDependencies = (
+				2306CEF52F8C0D67008549FC /* FirebaseCore */,
+				2306CEF72F8C0D71008549FC /* FirebaseAuth */,
+				2306CEFB2F8C0F7C008549FC /* FirebaseFirestore */,
+				2306CF2D2F8FE84A008549FC /* FirebaseStorage */,
 			);
 			productName = "Bloom App";
 			productReference = 436C7D512F1BD7720071FF64 /* Bloom App.app */;
@@ -283,6 +309,7 @@
 			mainGroup = 436C7D482F1BD7720071FF64;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
+				2306CEF32F8C0058008549FC /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 436C7D522F1BD7720071FF64 /* Products */;
@@ -321,9 +348,11 @@
 				43FE9CF02F1D4DF400CAA079 /* Profile.swift in Sources */,
 				43FE9CFE2F1DBEB000CAA079 /* Statistiken.swift in Sources */,
 				43FE9CF82F1DBC0300CAA079 /* AudioManager.swift in Sources */,
+				2306CEFA2F8C0EC1008549FC /* AuthManager.swift in Sources */,
+				230BD3352F9400B3007D004F /* KontaktFormular.swift in Sources */,
 				23A4AD492F3CF78E00BA5919 /* Notfallkontakte.swift in Sources */,
 				236CA6EE2F463D5A00565786 /* DiarySelectionView.swift in Sources */,
-				2384BAC52F44B4E300EA57B4 /* DiaryModel.swift in Sources */,
+				2384BAC52F44B4E300EA57B4 /* DiaryManager.swift in Sources */,
 				23A4AD4F2F3CF7AE00BA5919 /* Hilfeinfo.swift in Sources */,
 				43FE9CEE2F1D442500CAA079 /* Bewegung.swift in Sources */,
 				43FE9CEC2F1D441100CAA079 /* Home.swift in Sources */,
@@ -337,9 +366,9 @@
 				43FE9CFA2F1DBE9900CAA079 /* Beruhigung.swift in Sources */,
 				10E0C7FF2F55BAE5009DC547 /* Daten für Auswerung.swift in Sources */,
 				436C7DA02F1BEC200071FF64 /* ForgotPasswordView.swift in Sources */,
-				23A4AD4B2F3CF79F00BA5919 /* Datenschutz.swift in Sources */,
 				43FE9CF62F1DBBF700CAA079 /* SoundModel.swift in Sources */,
 				23A4AD4D2F3CF7A300BA5919 /* AccountEinstellungen .swift in Sources */,
+				230BD31F2F9148BD007D004F /* BluehEntry.swift in Sources */,
 				43FE9CD22F1D21E300CAA079 /* EmailVerificationView.swift in Sources */,
 				236CA7022F4E1D2100565786 /* BreathingSpaceView.swift in Sources */,
 				436C7DA52F1BEDCF0071FF64 /* CheckboxStyle.swift in Sources */,
@@ -487,6 +516,7 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -519,6 +549,7 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -558,6 +589,40 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		2306CEF32F8C0058008549FC /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.12.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		2306CEF52F8C0D67008549FC /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2306CEF32F8C0058008549FC /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+		2306CEF72F8C0D71008549FC /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2306CEF32F8C0058008549FC /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		2306CEFB2F8C0F7C008549FC /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2306CEF32F8C0058008549FC /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+		2306CF2D2F8FE84A008549FC /* FirebaseStorage */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2306CEF32F8C0058008549FC /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseStorage;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 436C7D492F1BD7720071FF64 /* Project object */;
 }

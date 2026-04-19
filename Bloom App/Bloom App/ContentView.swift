@@ -1,34 +1,38 @@
 import SwiftUI
+import FirebaseAuth
 
 struct ContentView: View {
-    // MARK: - States & Settings
+    
     @State private var animateGradient = false
     @State private var path = NavigationPath()
+    @State private var showGuestAlert = false
     
-    // Dieser Schalter steuert, ob Login oder Home angezeigt wird
     @AppStorage("isLoggedIn") private var isLoggedIn: Bool = false
-    
     @EnvironmentObject var settings: UserSettings
+    @EnvironmentObject var manager: DiaryManager
+    
     
     var body: some View {
         Group {
             if isLoggedIn {
-                // ZEIGE HOMESCREEN, WENN EINGELOGGT
                 NavigationStack(path: $path) {
                     Homescreen(path: $path)
                 }
             } else {
-                // ZEIGE START-DESIGN, WENN NICHT EINGELOGGT
                 loginFlow
             }
         }
-        // Sorgt für einen sanften Übergang beim Wechseln der Ansichten
+        .onAppear {
+            loadUserDataIfAuthenticated()
+        }
         .animation(.easeInOut(duration: 0.5), value: isLoggedIn)
     }
+    
+   
     private var loginFlow: some View {
         NavigationStack(path: $path) {
             ZStack {
-                // Hintergrund-Ebene mit Animation
+                // Hintergrund
                 LinearGradient(
                     colors: [
                         Color(red: 10/255, green: 20/255, blue: 40/255),
@@ -50,11 +54,29 @@ struct ContentView: View {
                     HStack {
                         Spacer()
                         Button("Überspringen") {
-                            // FIX: Setzt den Status auf eingeloggt, ContentView springt sofort zum Home
-                            isLoggedIn = true
+                            showGuestAlert = true
                         }
                         .foregroundColor(.white.opacity(0.6))
                         .font(.system(size: 16))
+                        .alert("Ohne Account fortfahren?", isPresented: $showGuestAlert) {
+                            Button("Abbrechen", role: .cancel) { }
+                            Button("Verstanden & Weiter") {
+                                // 1. Markiere den User als Gast
+                                UserDefaults.standard.set(true, forKey: "isGuest")
+                                
+                                // 2. Bereite den Manager vor (Daten leeren & Lokales laden)
+                                manager.switchToGuestMode()
+                                
+                                // 3. UI-Wechsel mit kleiner Verzögerung für sauberen Übergang
+                                DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+                                    withAnimation {
+                                        isLoggedIn = true
+                                    }
+                                }
+                            }
+                        } message: {
+                            Text("Deine Daten werden nur lokal gespeichert und gehen verloren, wenn du die App löschst.")
+                        }
                     }
                     .padding(.horizontal, 30)
                     .padding(.top, 5)
@@ -64,7 +86,7 @@ struct ContentView: View {
                     // Logo Bereich
                     VStack(spacing: 0) {
                         HStack(spacing: 0) {
-                            Image("bloom") // Stelle sicher, dass das Bild in Assets ist
+                            Image("bloom")
                                 .resizable()
                                 .scaledToFit()
                                 .frame(width: 250, height: 250)
@@ -81,12 +103,11 @@ struct ContentView: View {
                             .font(.system(size: 22))
                             .foregroundColor(.white.opacity(0.8))
                             .padding(.top, -40)
-                            .padding(.leading, -20)
                     }
                     
                     Spacer(minLength: 20)
                     
-                    // Button Bereich
+                    // Buttons
                     VStack(spacing: 14) {
                         Button(action: { path.append("login") }) {
                             Text("Kostenlos anmelden")
@@ -109,53 +130,49 @@ struct ContentView: View {
                                         .stroke(Color.white.opacity(0.3), lineWidth: 1)
                                 )
                         }
-                        
-                        // "Oder" Trenner
-                        HStack(spacing: 15) {
-                            Rectangle().frame(height: 0.5).foregroundColor(.white.opacity(0.3))
-                            Text("Oder").font(.footnote).foregroundColor(.white.opacity(0.6))
-                            Rectangle().frame(height: 0.5).foregroundColor(.white.opacity(0.3))
-                        }
+                        .padding(.bottom, 90)
                         .padding(.vertical, 8)
                         
-                        // Social Login Icons
                         HStack(spacing: 40) {
                             Button(action: {}) {
-                                Image(systemName: "g.circle.fill")
-                                    .resizable()
-                                    .frame(width: 34, height: 34)
-                                    .foregroundColor(.white)
+                                
                             }
                             
-                            Button(action: {}) {
-                                Image(systemName: "applelogo")
-                                    .resizable()
-                                    .scaledToFit()
-                                    .frame(width: 30, height: 30)
-                                    .foregroundColor(.white)
-                            }
                         }
+                        .foregroundColor(.white)
                     }
                     .padding(.horizontal, 35)
                     
                     Spacer(minLength: 120)
                 }
             }
-            // Navigations-Ziele innerhalb des Login-Flows
             .navigationDestination(for: String.self) { viewName in
-                if viewName == "login" {
-                    LoginView(path: $path)
-                } else if viewName == "register" {
-                    RegisterView(path: $path)
+                switch viewName {
+                case "login": LoginView(path: $path)
+                case "register": RegisterView(path: $path)
+                case "forgotPassword": ForgotPasswordView(path: $path)
+                default: EmptyView()
+                }
+            }
+        }
+    }
+    
+    // MARK: - Helper Functions (Muss AUẞERHALB von body stehen)
+    private func loadUserDataIfAuthenticated() {
+        if let user = Auth.auth().currentUser {
+            AuthManager.shared.fetchFullUserData(uid: user.uid) { data in
+                if let data = data {
+                    DispatchQueue.main.async {
+                        settings.name = data["name"] as? String ?? "Benutzer"
+                        settings.profileImageURL = data["profileImageURL"] as? String ?? ""
+                    }
                 }
             }
         }
     }
 }
-
-struct ContentView_Previews: PreviewProvider {
-    static var previews: some View {
-        ContentView()
-            .environmentObject(UserSettings())
-    }
+#Preview {
+    ContentView()
+        .environmentObject(UserSettings())
+        .environmentObject(DiaryManager())
 }
