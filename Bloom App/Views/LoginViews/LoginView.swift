@@ -178,9 +178,10 @@ struct LoginView: View {
                     
                     // Unterstützt sowohl Error als auch String als Fehlertyp
                     let message: String? = {
-                        if let err = error as? Error { return err.localizedDescription }
-                        if let str = error as? String { return str }
-                        return nil
+                        if let err = error as? Error {
+                            return err.localizedDescription
+                        }
+                        return error   
                     }()
                     
                     if let nsError = message?.lowercased() {

@@ -68,13 +68,11 @@ struct AccountEinstellungen: View {
         }
         .navigationBarHidden(true)
         // WICHTIG: Diese Logik hat gefehlt! Sie verarbeitet das ausgewählte Bild.
-        .onChange(of: selectedItem) { newItem in
+        .onChange(of: selectedItem) { oldValue, newItem in
             Task {
                 if let data = try? await newItem?.loadTransferable(type: Data.self),
                    let uiImage = UIImage(data: data) {
-                    // 1. Lokale Anzeige aktualisieren
                     self.profileImage = uiImage
-                    // 2. Direkt hochladen
                     uploadProfileImage(uiImage: uiImage)
                 }
             }
