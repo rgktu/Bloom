@@ -1,0 +1,12 @@
+// MARK: - Daten in Firestore aktualisieren (Upload)
+func updateUserData(uid: String, data: [String: Any], completion: @escaping (Bool) -> Void) {
+    db.collection("users").document(uid).setData(data, merge: true) { error in
+        if let error = error {
+            print("Fehler beim Speichern in Firestore: \(error.localizedDescription)")
+            completion(false)
+        } else {
+            print("Daten erfolgreich in Firestore gesichert!")
+            completion(true)
+        }
+    }
+}

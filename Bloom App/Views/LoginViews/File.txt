@@ -1,0 +1,6 @@
+#Preview {
+    EmailVerificationView(
+        path: .constant(NavigationPath()),
+        email: "test@example.com"
+    )
+}
