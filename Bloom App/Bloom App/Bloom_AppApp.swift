@@ -28,7 +28,7 @@ struct Bloom_AppApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            SplashView() // <-- Hier starten wir jetzt mit dem Splash Screen
                 .environmentObject(settings)
                 .environmentObject(diaryManager)
                 .environmentObject(mediaManager)

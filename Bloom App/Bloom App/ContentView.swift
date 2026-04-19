@@ -3,14 +3,18 @@ import FirebaseAuth
 
 struct ContentView: View {
     
+    // UI & Navigation States
     @State private var animateGradient = false
     @State private var path = NavigationPath()
     @State private var showGuestAlert = false
     
+    // Persistente States
     @AppStorage("isLoggedIn") private var isLoggedIn: Bool = false
+    // Wir behalten die Variable, nutzen sie aber aktuell nicht aktiv für das UI
+    @AppStorage("hasSeenOnboarding") private var hasSeenOnboarding: Bool = false
+    
     @EnvironmentObject var settings: UserSettings
     @EnvironmentObject var manager: DiaryManager
-    
     
     var body: some View {
         Group {
@@ -22,13 +26,13 @@ struct ContentView: View {
                 loginFlow
             }
         }
+        // Die .sheet Funktion ist hier entfernt, damit nichts aufpoppt.
         .onAppear {
             loadUserDataIfAuthenticated()
         }
         .animation(.easeInOut(duration: 0.5), value: isLoggedIn)
     }
     
-   
     private var loginFlow: some View {
         NavigationStack(path: $path) {
             ZStack {
@@ -61,13 +65,9 @@ struct ContentView: View {
                         .alert("Ohne Account fortfahren?", isPresented: $showGuestAlert) {
                             Button("Abbrechen", role: .cancel) { }
                             Button("Verstanden & Weiter") {
-                                // 1. Markiere den User als Gast
                                 UserDefaults.standard.set(true, forKey: "isGuest")
-                                
-                                // 2. Bereite den Manager vor (Daten leeren & Lokales laden)
                                 manager.switchToGuestMode()
                                 
-                                // 3. UI-Wechsel mit kleiner Verzögerung für sauberen Übergang
                                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
                                     withAnimation {
                                         isLoggedIn = true
@@ -132,14 +132,6 @@ struct ContentView: View {
                         }
                         .padding(.bottom, 90)
                         .padding(.vertical, 8)
-                        
-                        HStack(spacing: 40) {
-                            Button(action: {}) {
-                                
-                            }
-                            
-                        }
-                        .foregroundColor(.white)
                     }
                     .padding(.horizontal, 35)
                     
@@ -157,7 +149,8 @@ struct ContentView: View {
         }
     }
     
-    // MARK: - Helper Functions (Muss AUẞERHALB von body stehen)
+    // MARK: - Helper Functions
+    
     private func loadUserDataIfAuthenticated() {
         if let user = Auth.auth().currentUser {
             AuthManager.shared.fetchFullUserData(uid: user.uid) { data in
@@ -170,9 +163,4 @@ struct ContentView: View {
             }
         }
     }
-}
-#Preview {
-    ContentView()
-        .environmentObject(UserSettings())
-        .environmentObject(DiaryManager())
 }
