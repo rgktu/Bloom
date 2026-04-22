@@ -28,8 +28,9 @@ struct AccountEinstellungen: View {
             bgDark.ignoresSafeArea()
             
             VStack(spacing: 0) {
-                header
+                customHeader
                 
+            
                 ScrollView(showsIndicators: false) {
                     VStack(spacing: 30) {
                         profileSection
@@ -84,24 +85,30 @@ struct AccountEinstellungen: View {
         }
     }
     
-    // MARK: - Header
-    private var header: some View {
+    
+    
+
+    private var customHeader: some View {
         ZStack {
             HStack {
                 Button(action: { dismiss() }) {
                     Image(systemName: "chevron.left")
                         .foregroundColor(.white)
                         .font(.system(size: 18, weight: .semibold))
+                        .padding(12) // Vergrößert den Klickbereich
+                        .background(Circle().fill(Color.white.opacity(0.08)))
                 }
                 Spacer()
             }
-            Text("Account")
+            
+            Text("Notfallkontakte")
                 .font(.system(size: 18, weight: .bold))
                 .foregroundColor(.white)
         }
         .padding(.horizontal, 20)
         .padding(.vertical, 15)
     }
+    
     
     // MARK: - Profile Image Section
     private var profileSection: some View {

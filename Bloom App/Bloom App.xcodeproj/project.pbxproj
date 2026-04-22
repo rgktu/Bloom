@@ -9,92 +9,89 @@
 /* Begin PBXBuildFile section */
 		10E0C7FF2F55BAE5009DC547 /* Daten für Auswerung.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10E0C7FE2F55BAD6009DC547 /* Daten für Auswerung.swift */; };
 		10E0C8012F55BB4A009DC547 /* kalender.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10E0C8002F55BB42009DC547 /* kalender.swift */; };
-		2306CEBC2F7AE3AF008549FC /* chimes.wav in Resources */ = {isa = PBXBuildFile; fileRef = 2306CEBB2F7AE3AF008549FC /* chimes.wav */; };
-		2306CEBE2F7AE3B7008549FC /* fire.wav in Resources */ = {isa = PBXBuildFile; fileRef = 2306CEBD2F7AE3B7008549FC /* fire.wav */; };
 		2306CEDA2F7AEAB7008549FC /* GalleryModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2306CED92F7AEAB3008549FC /* GalleryModel.swift */; };
 		2306CEF62F8C0D67008549FC /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 2306CEF52F8C0D67008549FC /* FirebaseCore */; };
 		2306CEF82F8C0D71008549FC /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 2306CEF72F8C0D71008549FC /* FirebaseAuth */; };
 		2306CEFA2F8C0EC1008549FC /* AuthManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2306CEF92F8C0EC1008549FC /* AuthManager.swift */; };
 		2306CEFC2F8C0F7C008549FC /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 2306CEFB2F8C0F7C008549FC /* FirebaseFirestore */; };
 		2306CF2E2F8FE84A008549FC /* FirebaseStorage in Frameworks */ = {isa = PBXBuildFile; productRef = 2306CF2D2F8FE84A008549FC /* FirebaseStorage */; };
-		230BD31F2F9148BD007D004F /* BluehEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 230BD31E2F9148BD007D004F /* BluehEntry.swift */; };
 		230BD3352F9400B3007D004F /* KontaktFormular.swift in Sources */ = {isa = PBXBuildFile; fileRef = 230BD3342F9400B3007D004F /* KontaktFormular.swift */; };
-		236CA6EE2F463D5A00565786 /* DiarySelectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 236CA6EC2F463B8E00565786 /* DiarySelectionView.swift */; };
-		236CA6F02F4646C400565786 /* BluehtagebuchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 236CA6EF2F4646C400565786 /* BluehtagebuchView.swift */; };
-		236CA7022F4E1D2100565786 /* BreathingSpaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 236CA7012F4E1D2100565786 /* BreathingSpaceView.swift */; };
-		236CA7072F4E28B700565786 /* MovementSessionView .swift in Sources */ = {isa = PBXBuildFile; fileRef = 236CA7062F4E28B700565786 /* MovementSessionView .swift */; };
-		2384BAAB2F4381AE00EA57B4 /* Nachklang.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2384BAAA2F4381AE00EA57B4 /* Nachklang.swift */; };
 		2384BAC52F44B4E300EA57B4 /* DiaryManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2384BAA52F437FBF00EA57B4 /* DiaryManager.swift */; };
-		23A4AD492F3CF78E00BA5919 /* Notfallkontakte.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23A4AD482F3CF77B00BA5919 /* Notfallkontakte.swift */; };
-		23A4AD4D2F3CF7A300BA5919 /* AccountEinstellungen .swift in Sources */ = {isa = PBXBuildFile; fileRef = 23A4AD4C2F3CF7A300BA5919 /* AccountEinstellungen .swift */; };
-		23A4AD4F2F3CF7AE00BA5919 /* Hilfeinfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23A4AD4E2F3CF7AE00BA5919 /* Hilfeinfo.swift */; };
-		23A4AD5D2F3CF94D00BA5919 /* SofortHilfe.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23A4AD5C2F3CF94300BA5919 /* SofortHilfe.swift */; };
-		436C7D992F1BE9C70071FF64 /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 436C7D952F1BE5ED0071FF64 /* LoginView.swift */; };
-		436C7D9A2F1BE9D10071FF64 /* RegisterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 436C7D962F1BE5FE0071FF64 /* RegisterView.swift */; };
-		436C7DA02F1BEC200071FF64 /* ForgotPasswordView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 436C7D9F2F1BEC0E0071FF64 /* ForgotPasswordView.swift */; };
+		23A4537A2F99492A0014A33A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 23A453712F99492A0014A33A /* Assets.xcassets */; };
+		23A4537B2F99492A0014A33A /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 23A453742F99492A0014A33A /* GoogleService-Info.plist */; };
+		23A4537C2F99492A0014A33A /* Bloom_AppApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23A453722F99492A0014A33A /* Bloom_AppApp.swift */; };
+		23A4537D2F99492A0014A33A /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23A453732F99492A0014A33A /* ContentView.swift */; };
+		23A4537E2F99492A0014A33A /* MediaManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23A453752F99492A0014A33A /* MediaManager.swift */; };
+		23A453822F99492A0014A33A /* UserSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23A453792F99492A0014A33A /* UserSettings.swift */; };
+		23A453842F994E990014A33A /* BluehHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23A453832F994E990014A33A /* BluehHistoryView.swift */; };
 		436C7DA22F1BEC760071FF64 /* BloomInputField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 436C7DA12F1BEC740071FF64 /* BloomInputField.swift */; };
 		436C7DA52F1BEDCF0071FF64 /* CheckboxStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 436C7DA32F1BEDA60071FF64 /* CheckboxStyle.swift */; };
-		43FE9CC12F1CD71E00CAA079 /* ResetPassword.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43FE9CC02F1CD71E00CAA079 /* ResetPassword.swift */; };
-		43FE9CD22F1D21E300CAA079 /* EmailVerificationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43FE9CD12F1D21CE00CAA079 /* EmailVerificationView.swift */; };
-		43FE9CEC2F1D441100CAA079 /* Home.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43FE9CEB2F1D440E00CAA079 /* Home.swift */; };
-		43FE9CEE2F1D442500CAA079 /* Bewegung.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43FE9CED2F1D442100CAA079 /* Bewegung.swift */; };
-		43FE9CF02F1D4DF400CAA079 /* Profile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43FE9CEF2F1D4DE900CAA079 /* Profile.swift */; };
-		43FE9CF32F1D4F9700CAA079 /* TäglicheAtemuebungen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43FE9CF22F1D4F8F00CAA079 /* TäglicheAtemuebungen.swift */; };
 		43FE9CF62F1DBBF700CAA079 /* SoundModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43FE9CF52F1DBBF500CAA079 /* SoundModel.swift */; };
 		43FE9CF82F1DBC0300CAA079 /* AudioManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43FE9CF72F1DBC0100CAA079 /* AudioManager.swift */; };
-		43FE9CFA2F1DBE9900CAA079 /* Beruhigung.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43FE9CF92F1DBE8700CAA079 /* Beruhigung.swift */; };
 		43FE9CFE2F1DBEB000CAA079 /* Statistiken.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43FE9CFD2F1DBEA600CAA079 /* Statistiken.swift */; };
-		43FE9D002F1DC04B00CAA079 /* bird.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 43FE9CFF2F1DC04B00CAA079 /* bird.mp3 */; };
-		43FE9D032F1DC72D00CAA079 /* rain.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 43FE9D022F1DC72D00CAA079 /* rain.mp3 */; };
-		43FE9D042F1DC72D00CAA079 /* ocean.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 43FE9D012F1DC72D00CAA079 /* ocean.mp3 */; };
-		43FE9D082F1E203500CAA079 /* SOSStartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43FE9D072F1E203300CAA079 /* SOSStartView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		10E0C7FE2F55BAD6009DC547 /* Daten für Auswerung.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Daten für Auswerung.swift"; sourceTree = "<group>"; };
 		10E0C8002F55BB42009DC547 /* kalender.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = kalender.swift; sourceTree = "<group>"; };
-		2306CEBB2F7AE3AF008549FC /* chimes.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = chimes.wav; sourceTree = "<group>"; };
-		2306CEBD2F7AE3B7008549FC /* fire.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = fire.wav; sourceTree = "<group>"; };
 		2306CED92F7AEAB3008549FC /* GalleryModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GalleryModel.swift; sourceTree = "<group>"; };
 		2306CEF92F8C0EC1008549FC /* AuthManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthManager.swift; sourceTree = "<group>"; };
-		230BD31E2F9148BD007D004F /* BluehEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BluehEntry.swift; sourceTree = "<group>"; };
 		230BD3342F9400B3007D004F /* KontaktFormular.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KontaktFormular.swift; sourceTree = "<group>"; };
-		236CA6EC2F463B8E00565786 /* DiarySelectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiarySelectionView.swift; sourceTree = "<group>"; };
-		236CA6EF2F4646C400565786 /* BluehtagebuchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BluehtagebuchView.swift; sourceTree = "<group>"; };
-		236CA7012F4E1D2100565786 /* BreathingSpaceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreathingSpaceView.swift; sourceTree = "<group>"; };
-		236CA7062F4E28B700565786 /* MovementSessionView .swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MovementSessionView .swift"; sourceTree = "<group>"; };
 		2384BAA52F437FBF00EA57B4 /* DiaryManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiaryManager.swift; sourceTree = "<group>"; };
-		2384BAAA2F4381AE00EA57B4 /* Nachklang.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Nachklang.swift; sourceTree = "<group>"; };
-		23A4AD482F3CF77B00BA5919 /* Notfallkontakte.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notfallkontakte.swift; sourceTree = "<group>"; };
-		23A4AD4C2F3CF7A300BA5919 /* AccountEinstellungen .swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AccountEinstellungen .swift"; sourceTree = "<group>"; };
-		23A4AD4E2F3CF7AE00BA5919 /* Hilfeinfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Hilfeinfo.swift; sourceTree = "<group>"; };
-		23A4AD5C2F3CF94300BA5919 /* SofortHilfe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SofortHilfe.swift; sourceTree = "<group>"; };
+		23A453712F99492A0014A33A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		23A453722F99492A0014A33A /* Bloom_AppApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Bloom_AppApp.swift; sourceTree = "<group>"; };
+		23A453732F99492A0014A33A /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		23A453742F99492A0014A33A /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		23A453752F99492A0014A33A /* MediaManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaManager.swift; sourceTree = "<group>"; };
+		23A453792F99492A0014A33A /* UserSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserSettings.swift; sourceTree = "<group>"; };
+		23A453832F994E990014A33A /* BluehHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BluehHistoryView.swift; sourceTree = "<group>"; };
 		436C7D512F1BD7720071FF64 /* Bloom App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Bloom App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
-		436C7D952F1BE5ED0071FF64 /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
-		436C7D962F1BE5FE0071FF64 /* RegisterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegisterView.swift; sourceTree = "<group>"; };
-		436C7D9F2F1BEC0E0071FF64 /* ForgotPasswordView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForgotPasswordView.swift; sourceTree = "<group>"; };
 		436C7DA12F1BEC740071FF64 /* BloomInputField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BloomInputField.swift; sourceTree = "<group>"; };
 		436C7DA32F1BEDA60071FF64 /* CheckboxStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckboxStyle.swift; sourceTree = "<group>"; };
-		43FE9CC02F1CD71E00CAA079 /* ResetPassword.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResetPassword.swift; sourceTree = "<group>"; };
-		43FE9CD12F1D21CE00CAA079 /* EmailVerificationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmailVerificationView.swift; sourceTree = "<group>"; };
-		43FE9CEB2F1D440E00CAA079 /* Home.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Home.swift; sourceTree = "<group>"; };
-		43FE9CED2F1D442100CAA079 /* Bewegung.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Bewegung.swift; sourceTree = "<group>"; };
-		43FE9CEF2F1D4DE900CAA079 /* Profile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Profile.swift; sourceTree = "<group>"; };
-		43FE9CF22F1D4F8F00CAA079 /* TäglicheAtemuebungen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TäglicheAtemuebungen.swift"; sourceTree = "<group>"; };
 		43FE9CF52F1DBBF500CAA079 /* SoundModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundModel.swift; sourceTree = "<group>"; };
 		43FE9CF72F1DBC0100CAA079 /* AudioManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioManager.swift; sourceTree = "<group>"; };
-		43FE9CF92F1DBE8700CAA079 /* Beruhigung.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Beruhigung.swift; sourceTree = "<group>"; };
 		43FE9CFD2F1DBEA600CAA079 /* Statistiken.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Statistiken.swift; sourceTree = "<group>"; };
-		43FE9CFF2F1DC04B00CAA079 /* bird.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = bird.mp3; sourceTree = "<group>"; };
-		43FE9D012F1DC72D00CAA079 /* ocean.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = ocean.mp3; sourceTree = "<group>"; };
-		43FE9D022F1DC72D00CAA079 /* rain.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = rain.mp3; sourceTree = "<group>"; };
-		43FE9D072F1E203300CAA079 /* SOSStartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SOSStartView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		436C7D532F1BD7720071FF64 /* Bloom App */ = {
+		23A4538A2F9956CA0014A33A /* Login */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = "Bloom App";
+			path = Login;
+			sourceTree = "<group>";
+		};
+		23A453902F9956F70014A33A /* Tagebuch */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Tagebuch;
+			sourceTree = "<group>";
+		};
+		23A453922F9956FE0014A33A /* Notfall & Hilfe */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "Notfall & Hilfe";
+			sourceTree = "<group>";
+		};
+		23A453932F9957020014A33A /* Wellness */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Wellness;
+			sourceTree = "<group>";
+		};
+		23A453942F9957E80014A33A /* Profil */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Profil;
+			sourceTree = "<group>";
+		};
+		23A4539C2F9958770014A33A /* Sounds */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Sounds;
+			sourceTree = "<group>";
+		};
+		23A453A92F995BAF0014A33A /* Home */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Home;
+			sourceTree = "<group>";
+		};
+		23A453AA2F995C1A0014A33A /* Onboarding */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Onboarding;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -114,18 +111,6 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		2306CEBF2F7AE5EF008549FC /* Sounds */ = {
-			isa = PBXGroup;
-			children = (
-				43FE9CFF2F1DC04B00CAA079 /* bird.mp3 */,
-				2306CEBB2F7AE3AF008549FC /* chimes.wav */,
-				2306CEBD2F7AE3B7008549FC /* fire.wav */,
-				43FE9D012F1DC72D00CAA079 /* ocean.mp3 */,
-				43FE9D022F1DC72D00CAA079 /* rain.mp3 */,
-			);
-			path = Sounds;
-			sourceTree = "<group>";
-		};
 		2306CEF42F8C0D67008549FC /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
@@ -133,48 +118,71 @@
 			name = Frameworks;
 			sourceTree = "<group>";
 		};
-		236CA7032F4E25F300565786 /* Bewegungsviews */ = {
+		23A453872F99561D0014A33A /* App & Core */ = {
 			isa = PBXGroup;
 			children = (
-				43FE9CED2F1D442100CAA079 /* Bewegung.swift */,
-				236CA7062F4E28B700565786 /* MovementSessionView .swift */,
-			);
-			path = Bewegungsviews;
-			sourceTree = "<group>";
-		};
-		2384BAA42F437FB400EA57B4 /* TagebuchViews */ = {
-			isa = PBXGroup;
-			children = (
-				236CA6EF2F4646C400565786 /* BluehtagebuchView.swift */,
-				236CA6EC2F463B8E00565786 /* DiarySelectionView.swift */,
-				2384BAAA2F4381AE00EA57B4 /* Nachklang.swift */,
+				2306CEF92F8C0EC1008549FC /* AuthManager.swift */,
+				23A453722F99492A0014A33A /* Bloom_AppApp.swift */,
 				2384BAA52F437FBF00EA57B4 /* DiaryManager.swift */,
-				230BD31E2F9148BD007D004F /* BluehEntry.swift */,
+				230BD3342F9400B3007D004F /* KontaktFormular.swift */,
+				23A453732F99492A0014A33A /* ContentView.swift */,
+				23A453742F99492A0014A33A /* GoogleService-Info.plist */,
+				23A453752F99492A0014A33A /* MediaManager.swift */,
+				23A453792F99492A0014A33A /* UserSettings.swift */,
 			);
-			path = TagebuchViews;
+			path = "App & Core";
 			sourceTree = "<group>";
 		};
-		23A4AD472F3CF76C00BA5919 /* ProfileViews */ = {
+		23A453882F99568D0014A33A /* Components */ = {
 			isa = PBXGroup;
 			children = (
-				230BD3342F9400B3007D004F /* KontaktFormular.swift */,
-				23A4AD482F3CF77B00BA5919 /* Notfallkontakte.swift */,
-				23A4AD4C2F3CF7A300BA5919 /* AccountEinstellungen .swift */,
-				23A4AD5C2F3CF94300BA5919 /* SofortHilfe.swift */,
-				23A4AD4E2F3CF7AE00BA5919 /* Hilfeinfo.swift */,
+				436C7DA32F1BEDA60071FF64 /* CheckboxStyle.swift */,
+				436C7DA12F1BEC740071FF64 /* BloomInputField.swift */,
 			);
-			path = ProfileViews;
+			path = Components;
+			sourceTree = "<group>";
+		};
+		23A453892F9956B20014A33A /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				23A453AA2F995C1A0014A33A /* Onboarding */,
+				23A453A92F995BAF0014A33A /* Home */,
+				23A453942F9957E80014A33A /* Profil */,
+				23A453932F9957020014A33A /* Wellness */,
+				23A453922F9956FE0014A33A /* Notfall & Hilfe */,
+				23A453902F9956F70014A33A /* Tagebuch */,
+				23A4538A2F9956CA0014A33A /* Login */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		23A453952F9958130014A33A /* Data & Models */ = {
+			isa = PBXGroup;
+			children = (
+				10E0C8002F55BB42009DC547 /* kalender.swift */,
+				10E0C7FE2F55BAD6009DC547 /* Daten für Auswerung.swift */,
+				43FE9CFD2F1DBEA600CAA079 /* Statistiken.swift */,
+				2306CED92F7AEAB3008549FC /* GalleryModel.swift */,
+				43FE9CF52F1DBBF500CAA079 /* SoundModel.swift */,
+				43FE9CF72F1DBC0100CAA079 /* AudioManager.swift */,
+				23A453832F994E990014A33A /* BluehHistoryView.swift */,
+			);
+			path = "Data & Models";
+			sourceTree = "<group>";
+		};
+		23A453962F9958690014A33A /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				23A4539C2F9958770014A33A /* Sounds */,
+			);
+			path = Resources;
 			sourceTree = "<group>";
 		};
 		436C7D482F1BD7720071FF64 = {
 			isa = PBXGroup;
 			children = (
 				436C7D522F1BD7720071FF64 /* Products */,
-				436C7D532F1BD7720071FF64 /* Bloom App */,
-				436C7D942F1BE5D70071FF64 /* Views */,
-				2384BAA42F437FB400EA57B4 /* TagebuchViews */,
-				236CA7032F4E25F300565786 /* Bewegungsviews */,
-				2306CEF42F8C0D67008549FC /* Frameworks */,
+				436C7D942F1BE5D70071FF64 /* Bloom App */,
 			);
 			sourceTree = "<group>";
 		};
@@ -186,73 +194,18 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
-		436C7D942F1BE5D70071FF64 /* Views */ = {
+		436C7D942F1BE5D70071FF64 /* Bloom App */ = {
 			isa = PBXGroup;
 			children = (
-				43FE9D062F1E202500CAA079 /* SOSViews */,
-				43FE9CF42F1DBBE600CAA079 /* BeruhigungViews */,
-				43FE9CF12F1D4F7F00CAA079 /* AtemViews */,
-				43FE9CEA2F1D440200CAA079 /* HomeViews */,
-				436C7DA62F1BFF9F0071FF64 /* LoginViews */,
+				23A453712F99492A0014A33A /* Assets.xcassets */,
+				23A453872F99561D0014A33A /* App & Core */,
+				23A453892F9956B20014A33A /* Features */,
+				23A453882F99568D0014A33A /* Components */,
+				23A453952F9958130014A33A /* Data & Models */,
+				23A453962F9958690014A33A /* Resources */,
+				2306CEF42F8C0D67008549FC /* Frameworks */,
 			);
-			path = Views;
-			sourceTree = "<group>";
-		};
-		436C7DA62F1BFF9F0071FF64 /* LoginViews */ = {
-			isa = PBXGroup;
-			children = (
-				436C7D952F1BE5ED0071FF64 /* LoginView.swift */,
-				2306CEF92F8C0EC1008549FC /* AuthManager.swift */,
-				436C7DA32F1BEDA60071FF64 /* CheckboxStyle.swift */,
-				436C7DA12F1BEC740071FF64 /* BloomInputField.swift */,
-				436C7D9F2F1BEC0E0071FF64 /* ForgotPasswordView.swift */,
-				43FE9CC02F1CD71E00CAA079 /* ResetPassword.swift */,
-				436C7D962F1BE5FE0071FF64 /* RegisterView.swift */,
-				43FE9CD12F1D21CE00CAA079 /* EmailVerificationView.swift */,
-			);
-			path = LoginViews;
-			sourceTree = "<group>";
-		};
-		43FE9CEA2F1D440200CAA079 /* HomeViews */ = {
-			isa = PBXGroup;
-			children = (
-				23A4AD472F3CF76C00BA5919 /* ProfileViews */,
-				43FE9CEB2F1D440E00CAA079 /* Home.swift */,
-				43FE9CEF2F1D4DE900CAA079 /* Profile.swift */,
-			);
-			path = HomeViews;
-			sourceTree = "<group>";
-		};
-		43FE9CF12F1D4F7F00CAA079 /* AtemViews */ = {
-			isa = PBXGroup;
-			children = (
-				236CA7012F4E1D2100565786 /* BreathingSpaceView.swift */,
-				43FE9CF22F1D4F8F00CAA079 /* TäglicheAtemuebungen.swift */,
-			);
-			path = AtemViews;
-			sourceTree = "<group>";
-		};
-		43FE9CF42F1DBBE600CAA079 /* BeruhigungViews */ = {
-			isa = PBXGroup;
-			children = (
-				2306CED92F7AEAB3008549FC /* GalleryModel.swift */,
-				43FE9CFD2F1DBEA600CAA079 /* Statistiken.swift */,
-				10E0C8002F55BB42009DC547 /* kalender.swift */,
-				10E0C7FE2F55BAD6009DC547 /* Daten für Auswerung.swift */,
-				43FE9CF92F1DBE8700CAA079 /* Beruhigung.swift */,
-				43FE9CF72F1DBC0100CAA079 /* AudioManager.swift */,
-				43FE9CF52F1DBBF500CAA079 /* SoundModel.swift */,
-				2306CEBF2F7AE5EF008549FC /* Sounds */,
-			);
-			path = BeruhigungViews;
-			sourceTree = "<group>";
-		};
-		43FE9D062F1E202500CAA079 /* SOSViews */ = {
-			isa = PBXGroup;
-			children = (
-				43FE9D072F1E203300CAA079 /* SOSStartView.swift */,
-			);
-			path = SOSViews;
+			path = "Bloom App";
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -271,7 +224,14 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				436C7D532F1BD7720071FF64 /* Bloom App */,
+				23A4538A2F9956CA0014A33A /* Login */,
+				23A453902F9956F70014A33A /* Tagebuch */,
+				23A453922F9956FE0014A33A /* Notfall & Hilfe */,
+				23A453932F9957020014A33A /* Wellness */,
+				23A453942F9957E80014A33A /* Profil */,
+				23A4539C2F9958770014A33A /* Sounds */,
+				23A453A92F995BAF0014A33A /* Home */,
+				23A453AA2F995C1A0014A33A /* Onboarding */,
 			);
 			name = "Bloom App";
 			packageProductDependencies = (
@@ -326,11 +286,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				43FE9D002F1DC04B00CAA079 /* bird.mp3 in Resources */,
-				43FE9D032F1DC72D00CAA079 /* rain.mp3 in Resources */,
-				2306CEBC2F7AE3AF008549FC /* chimes.wav in Resources */,
-				2306CEBE2F7AE3B7008549FC /* fire.wav in Resources */,
-				43FE9D042F1DC72D00CAA079 /* ocean.mp3 in Resources */,
+				23A4537A2F99492A0014A33A /* Assets.xcassets in Resources */,
+				23A4537B2F99492A0014A33A /* GoogleService-Info.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -341,36 +298,20 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				436C7D992F1BE9C70071FF64 /* LoginView.swift in Sources */,
-				236CA6F02F4646C400565786 /* BluehtagebuchView.swift in Sources */,
-				43FE9CF32F1D4F9700CAA079 /* TäglicheAtemuebungen.swift in Sources */,
-				236CA7072F4E28B700565786 /* MovementSessionView .swift in Sources */,
-				43FE9CF02F1D4DF400CAA079 /* Profile.swift in Sources */,
 				43FE9CFE2F1DBEB000CAA079 /* Statistiken.swift in Sources */,
+				23A4537C2F99492A0014A33A /* Bloom_AppApp.swift in Sources */,
+				23A4537D2F99492A0014A33A /* ContentView.swift in Sources */,
+				23A4537E2F99492A0014A33A /* MediaManager.swift in Sources */,
+				23A453822F99492A0014A33A /* UserSettings.swift in Sources */,
 				43FE9CF82F1DBC0300CAA079 /* AudioManager.swift in Sources */,
 				2306CEFA2F8C0EC1008549FC /* AuthManager.swift in Sources */,
 				230BD3352F9400B3007D004F /* KontaktFormular.swift in Sources */,
-				23A4AD492F3CF78E00BA5919 /* Notfallkontakte.swift in Sources */,
-				236CA6EE2F463D5A00565786 /* DiarySelectionView.swift in Sources */,
 				2384BAC52F44B4E300EA57B4 /* DiaryManager.swift in Sources */,
-				23A4AD4F2F3CF7AE00BA5919 /* Hilfeinfo.swift in Sources */,
-				43FE9CEE2F1D442500CAA079 /* Bewegung.swift in Sources */,
-				43FE9CEC2F1D441100CAA079 /* Home.swift in Sources */,
-				2384BAAB2F4381AE00EA57B4 /* Nachklang.swift in Sources */,
-				23A4AD5D2F3CF94D00BA5919 /* SofortHilfe.swift in Sources */,
 				2306CEDA2F7AEAB7008549FC /* GalleryModel.swift in Sources */,
-				436C7D9A2F1BE9D10071FF64 /* RegisterView.swift in Sources */,
-				43FE9D082F1E203500CAA079 /* SOSStartView.swift in Sources */,
-				43FE9CC12F1CD71E00CAA079 /* ResetPassword.swift in Sources */,
 				436C7DA22F1BEC760071FF64 /* BloomInputField.swift in Sources */,
-				43FE9CFA2F1DBE9900CAA079 /* Beruhigung.swift in Sources */,
 				10E0C7FF2F55BAE5009DC547 /* Daten für Auswerung.swift in Sources */,
-				436C7DA02F1BEC200071FF64 /* ForgotPasswordView.swift in Sources */,
 				43FE9CF62F1DBBF700CAA079 /* SoundModel.swift in Sources */,
-				23A4AD4D2F3CF7A300BA5919 /* AccountEinstellungen .swift in Sources */,
-				230BD31F2F9148BD007D004F /* BluehEntry.swift in Sources */,
-				43FE9CD22F1D21E300CAA079 /* EmailVerificationView.swift in Sources */,
-				236CA7022F4E1D2100565786 /* BreathingSpaceView.swift in Sources */,
+				23A453842F994E990014A33A /* BluehHistoryView.swift in Sources */,
 				436C7DA52F1BEDCF0071FF64 /* CheckboxStyle.swift in Sources */,
 				10E0C8012F55BB4A009DC547 /* kalender.swift in Sources */,
 			);

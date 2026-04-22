@@ -87,19 +87,29 @@ class DiaryManager: ObservableObject {
         }
     }
     
-    func addBluehEntry(mood: Double, text: String) {
-        let newEntry = BluehEntry(date: Date(), mood: mood, text: text)
-        
-        self.bluehEntries.append(newEntry)
-        saveBluehLocally()
-        
-        if let uid = Auth.auth().currentUser?.uid {
-            do {
-                try db.collection("users").document(uid).collection("blueh_entries")
-                    .document(newEntry.id).setData(from: newEntry)
-            } catch { print("Cloud-Fehler beim Speichern: \(error)") }
+    func addBluehEntry(mood: Double, promptQuestion: String, promptAnswer: String, freeText: String) {
+            // Neues, aufgeteiltes Objekt erstellen
+            let newEntry = BluehEntry(
+                id: UUID().uuidString,
+                date: Date(),
+                mood: mood,
+                promptQuestion: promptQuestion,
+                promptAnswer: promptAnswer,
+                freeText: freeText
+            )
+            
+            // Lokal speichern
+            self.bluehEntries.append(newEntry)
+            saveBluehLocally()
+            
+            // In die Cloud speichern (wenn eingeloggt)
+            if let uid = Auth.auth().currentUser?.uid {
+                do {
+                    try db.collection("users").document(uid).collection("blueh_entries")
+                        .document(newEntry.id).setData(from: newEntry)
+                } catch { print("Cloud-Fehler beim Speichern: \(error)") }
+            }
         }
-    }
     
     func addEmergencyContact(name: String, phone: String, relation: String) {
         let newContact = EmergencyContact(name: name, phoneNumber: phone, relation: relation)
@@ -158,16 +168,59 @@ class DiaryManager: ObservableObject {
                 }
             }
     }
+    
+    
+    
     func fetchBluehEntriesFromFirestore() {
-        guard let uid = Auth.auth().currentUser?.uid else { return }
-        db.collection("users").document(uid).collection("blueh_entries")
-            .order(by: "date", descending: true)
-            .addSnapshotListener { querySnapshot, _ in
-                guard let documents = querySnapshot?.documents else { return }
-                self.bluehEntries = documents.compactMap { try? $0.data(as: BluehEntry.self) }
-                self.saveBluehLocally()
-            }
-    }
+            guard let currentUser = Auth.auth().currentUser else { return }
+            let uid = currentUser.uid
+            
+            db.collection("users").document(uid).collection("blueh_entries")
+                .order(by: "date", descending: true)
+                .addSnapshotListener { [weak self] querySnapshot, _ in
+                    guard let self = self, let documents = querySnapshot?.documents else { return }
+                    
+                    // 1. Cloud Daten laden
+                    var cloudEntries = documents.compactMap { try? $0.data(as: BluehEntry.self) }
+                    
+                    // 2. Demo-Daten für Team-Account injizieren
+                    if currentUser.email == "bloomstart22@gmail.com" {
+                        print("💎 Team-Account erkannt: Blüh-Demo-Daten werden hinzugefügt.")
+                        cloudEntries.append(contentsOf: self.getDemoBluehEntries())
+                        cloudEntries.sort { $0.date > $1.date }
+                    }
+                    
+                    // 3. Speichern
+                    DispatchQueue.main.async {
+                        self.bluehEntries = cloudEntries
+                        self.saveBluehLocally()
+                    }
+                }
+        }
+
+        // MARK: - BLUEH DEMO DATA
+        private func getDemoBluehEntries() -> [BluehEntry] {
+            let calendar = Calendar.current
+            let now = Date()
+            
+            return [
+                BluehEntry(id: "blueh1", date: calendar.date(byAdding: .day, value: -1, to: now)!,
+                           mood: 0.0, promptQuestion: "Was hat dich heute zum Lächeln gebracht?",
+                           promptAnswer: "Ein kleiner Hund im Park, der mit seinen Ohren gewackelt hat.",
+                           freeText: "Insgesamt ein sehr friedlicher Tag."),
+                
+                BluehEntry(id: "blueh2", date: calendar.date(byAdding: .day, value: -2, to: now)!,
+                           mood: 0.0, promptQuestion: "Wofür bist du heute dankbar?",
+                           promptAnswer: "Für den heißen Kaffee am Morgen und das gute Gespräch mit meiner Schwester.",
+                           freeText: "Ich merke, wie mir Routine gut tut."),
+                
+                BluehEntry(id: "blueh3", date: calendar.date(byAdding: .day, value: -4, to: now)!,
+                           mood: 0.0, promptQuestion: "Was war dein kleinster Erfolg heute?",
+                           promptAnswer: "Trotz Regen bin ich 20 Minuten spazieren gegangen.",
+                           freeText: "")
+            ]
+        }
+    
     
     func fetchEmergencyContacts() {
         guard let uid = Auth.auth().currentUser?.uid else { return }

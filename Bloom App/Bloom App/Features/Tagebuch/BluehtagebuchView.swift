@@ -15,20 +15,26 @@ struct DiaryView: View {
     
     
     let allQuestions = [
-        "Wie fühlst du dich heute insgesamt?",
-        "Gab es heute etwas Neues oder Ungewöhnliches?",
-        "Was war der Höhepunkt deines Tages?",
-        "Gab es heute Momente der Unruhe?",
-        "Mit wem hast du heute gesprochen?",
-        "Was hast du heute gegessen?",
-        "Wie war dein Schlaf letzte Nacht?",
-        "Gab es heute Stress auf der Arbeit/Uni/Schule?",
-        "Hast du dich heute körperlich bewegt?",
-        "Momente, in denen du dich wohlgefühlt hast?",
-        "Hast du heute Zeit draußen verbracht?",
-        "Situationen, die dich überrascht haben?",
-        "Was beschäftigt dich momentan?"
-    ]
+            // Fokus: Dankbarkeit & Positives
+            "Wofür bist du heute besonders dankbar?",
+            "Was war der schönste Moment deines Tages?",
+            "Was hat dich heute zum Lächeln gebracht?",
+            
+            // Fokus: Self-Care & Achtsamkeit
+            "Was hast du heute nur für dich selbst getan?",
+            "Wie hast du heute für deinen Körper gesorgt?",
+            "Welche Begegnung oder welches Gespräch tat dir heute gut?",
+            
+            // Fokus: Reflexion & Wachstum
+            "Worauf bist du heute stolz (auch wenn es eine Kleinigkeit ist)?",
+            "Was hat dir heute Energie gegeben?",
+            "Gibt es etwas, das du heute gerne loslassen möchtest?",
+            "Welcher Gedanke hat dich heute am meisten begleitet?",
+            
+            // Fokus: Kreativ / Abschluss
+            "Wenn der heutige Tag ein Buchkapitel wäre, wie hieße es?",
+            "Was nimmst du als Erkenntnis aus dem heutigen Tag mit?"
+        ]
 
     var body: some View {
         ZStack {
@@ -212,10 +218,15 @@ struct DiaryView: View {
             Spacer()
             
             Button("Fertig") {
-                // Hier die Daten speichern!
-                manager.addBluehEntry(mood: 5.0, text: selectedPrompt + ": " + promptAnswer + "\n\n" + freeJournalText)
-                dismiss()
-            }
+                            // Hier werden die Daten jetzt SAUBER getrennt an den Manager übergeben!
+                            manager.addBluehEntry(
+                                mood: 5.0, // Falls du später einen Stimmungsslider hast, kannst du den hier einbauen
+                                promptQuestion: selectedPrompt,
+                                promptAnswer: promptAnswer,
+                                freeText: freeJournalText
+                            )
+                            dismiss()
+                        }
                 .font(.headline)
                 .foregroundColor(.white)
                 .frame(maxWidth: .infinity)

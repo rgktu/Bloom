@@ -8,7 +8,6 @@ struct EmergencyContact: Identifiable, Codable {
     var relation: String
 }
 
-
 struct Notfallkontakte: View {
     @Environment(\.dismiss) var dismiss
     @EnvironmentObject var manager: DiaryManager
@@ -28,6 +27,10 @@ struct Notfallkontakte: View {
             
             VStack(spacing: 0) {
                 
+                // --- CUSTOM HEADER (Zentriert wie im Account-Screen) ---
+                customHeader
+                
+                // --- TITEL BEREICH ---
                 VStack(spacing: 15) {
                     Image(systemName: "phone.circle.fill")
                         .font(.system(size: 70))
@@ -44,9 +47,8 @@ struct Notfallkontakte: View {
                         .multilineTextAlignment(.center)
                         .padding(.horizontal, 40)
                 }
-                .padding(.top, 40)
-                .padding(.bottom, 25) // Etwas mehr Platz zum Scrollbereich
-                .background(bgDark) // Verhindert, dass Kontakte hinter dem Text durchscheinen
+                .padding(.top, 10)
+                .padding(.bottom, 25)
                 
                 // MARK: - SCROLLBARER BEREICH
                 ScrollView(.vertical, showsIndicators: false) {
@@ -76,7 +78,7 @@ struct Notfallkontakte: View {
                             }
                         }
                         
-                        // Hinzufügen Button am Ende der Liste
+                        // Hinzufügen Button
                         Button(action: { showAddSheet.toggle() }) {
                             HStack {
                                 Image(systemName: "plus.circle")
@@ -94,14 +96,13 @@ struct Notfallkontakte: View {
                         }
                         .padding(.top, 10)
                         
-                        // Kleiner Puffer am Ende, damit die Info-Box nichts verdeckt
-                        Color.clear.frame(height: 100)
+                        Color.clear.frame(height: 120)
                     }
                     .padding(.horizontal, 25)
                 }
             }
             
-            // MARK: - FIXIERTE INFO-BOX (Overlay)
+            // MARK: - FIXIERTE INFO-BOX
             VStack {
                 Spacer()
                 HStack(alignment: .top, spacing: 15) {
@@ -112,11 +113,8 @@ struct Notfallkontakte: View {
                         .font(.system(size: 13))
                         .foregroundColor(.white.opacity(0.7))
                 }
-                
-                
-                
                 .padding(20)
-                .background(BlurView(style: .systemThinMaterialDark).cornerRadius(20)) // Schicker Blur-Effekt
+                .background(BlurView(style: .systemThinMaterialDark).cornerRadius(20))
                 .overlay(
                     RoundedRectangle(cornerRadius: 20)
                         .stroke(Color.white.opacity(0.1), lineWidth: 1)
@@ -125,6 +123,8 @@ struct Notfallkontakte: View {
                 .padding(.bottom, 20)
             }
         }
+        // Das hier entfernt den zweiten, automatischen Pfeil:
+        .navigationBarBackButtonHidden(true)
         .id(currentUserID)
         .onAppear {
             manager.loadLocalContacts()
@@ -139,6 +139,28 @@ struct Notfallkontakte: View {
                 )
             }
         }
+    }
+    
+    // --- Korrigierte Header Komponente (Zentriert) ---
+    private var customHeader: some View {
+        ZStack {
+            HStack {
+                Button(action: { dismiss() }) {
+                    Image(systemName: "chevron.left")
+                        .foregroundColor(.white)
+                        .font(.system(size: 18, weight: .semibold))
+                        .padding(12)
+                        .background(Circle().fill(Color.white.opacity(0.08)))
+                }
+                Spacer()
+            }
+            
+            Text("Notfallkontakte")
+                .font(.system(size: 18, weight: .bold))
+                .foregroundColor(.white)
+        }
+        .padding(.horizontal, 20)
+        .padding(.vertical, 15)
     }
     
     // MARK: - Kontakt Zeile
@@ -248,7 +270,6 @@ struct Notfallkontakte: View {
         }
     }
     
-    
     struct BlurView: UIViewRepresentable {
         var style: UIBlurEffect.Style
         func makeUIView(context: Context) -> UIVisualEffectView {
@@ -256,6 +277,4 @@ struct Notfallkontakte: View {
         }
         func updateUIView(_ uiView: UIVisualEffectView, context: Context) {}
     }
-    
-    
 }

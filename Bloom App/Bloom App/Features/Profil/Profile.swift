@@ -81,22 +81,37 @@ struct Profil: View {
                     
                     .padding(.top, 40)
                     
-                    
-                    // --- 2. SEKTION: BEI PANIKATTACKEN ---
-                    VStack(alignment: .leading, spacing: 12) {
-                        Text("BEI Notfällen")
-                            .font(.caption).fontWeight(.bold)
-                            .foregroundColor(.white.opacity(0.5)).padding(.horizontal)
-                        
-                        VStack(spacing: 0) {
-                            NavigationLink(destination: Notfallkontakte()) {
-                                ProfileRow(icon: "person.2.wave.2.fill", title: "Notfallkontakte", iconColor: .orange)
-                            }
-                        }
-                        .background(Color.white.opacity(0.05))
-                        .cornerRadius(20)
-                    }
-                    .padding(.horizontal)
+                    // --- 2. SEKTION: BEI NOTFÄLLEN ---
+                                        VStack(alignment: .leading, spacing: 12) {
+                                            Text("BEI NOTFÄLLEN")
+                                                .font(.caption).fontWeight(.bold)
+                                                .foregroundColor(.white.opacity(0.5)).padding(.horizontal)
+                                            
+                                            VStack(spacing: 0) {
+                                                NavigationLink(destination: Notfallkontakte()) {
+                                                    ProfileRow(icon: "person.2.wave.2.fill", title: "Notfallkontakte", iconColor: .orange)
+                                                }
+                                            }
+                                            .background(Color.white.opacity(0.05))
+                                            .cornerRadius(20)
+                                        }
+                                        .padding(.horizontal)
+
+                                        // NEU: --- SEKTION: MEINE EINTRÄGE ---
+                                        VStack(alignment: .leading, spacing: 12) {
+                                            Text("MEIN TAGEBUCH")
+                                                .font(.caption).fontWeight(.bold)
+                                                .foregroundColor(.white.opacity(0.5)).padding(.horizontal)
+                                            
+                                            VStack(spacing: 0) {
+                                                NavigationLink(destination: BluehHistoryView()) {
+                                                    ProfileRow(icon: "book.closed.fill", title: "Blüh-Einträge ansehen", iconColor: .blue)
+                                                }
+                                            }
+                                            .background(Color.white.opacity(0.05))
+                                            .cornerRadius(20)
+                                        }
+                                        .padding(.horizontal)
                     
                     // --- 3. SEKTION: ALLGEMEIN ---
                     VStack(alignment: .leading, spacing: 12) {

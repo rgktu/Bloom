@@ -74,3 +74,8 @@ struct InfoLinkRow: View {
         .foregroundColor(.white)
     }
 }
+#Preview {
+    NavigationView {
+        HilfeInfo()
+    }
+}
