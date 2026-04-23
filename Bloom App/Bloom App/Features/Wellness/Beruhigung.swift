@@ -526,18 +526,7 @@ struct Beruhigung: View {
             
             // Close Button
             VStack {
-                HStack {
-                    Button(action: { withAnimation { isFullScreen = false } }) {
-                        Image(systemName: "xmark")
-                            .font(.title2.bold())
-                            .foregroundColor(.white)
-                            .padding(12)
-                            .background(Circle().fill(Color.black.opacity(0.5)))
-                    }
-                    .padding(.leading, 20)
-                    .padding(.top, 50)
-                    Spacer()
-                }
+                
                 Spacer()
             }
         }

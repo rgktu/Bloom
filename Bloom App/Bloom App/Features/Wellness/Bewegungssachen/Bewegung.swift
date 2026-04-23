@@ -1,116 +1,61 @@
 import SwiftUI
 
 struct Bewegung: View {
-    @State private var showingExercise = false
-    @State private var selectedExerciseTitle = ""
+    @State private var exerciseState: ExerciseState = .ready
+    enum ExerciseState { case ready, active }
     
     var body: some View {
         ZStack {
             Color(red: 10/255, green: 20/255, blue: 40/255)
                 .ignoresSafeArea()
             
-            ScrollView(showsIndicators: false) {
-                VStack(alignment: .leading, spacing: 25) {
+            switch exerciseState {
+            case .ready:
+                VStack(spacing: 0) {
+                    // Benutze einen Spacer statt festem Padding für oben
+                    Spacer().frame(height: 30)
                     
-                    // MARK: - Header
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text("Bewegung")
-                            .font(.system(size: 32, weight: .bold))
-                            .foregroundColor(.white)
-                        Text("Sanfte Beruhigungsübungen")
-                            .font(.subheadline)
-                            .foregroundColor(.blue.opacity(0.6))
-                    }
-                    .padding(.horizontal)
-                    .padding(.top, 30)
+                    Text("Tägliche Bewegung")
+                        .font(.system(size: 32, weight: .bold))
+                        .foregroundColor(.white)
                     
-                    // MARK: - Highlight Übung
-                    VStack(spacing: 20) {
-                        HStack {
-                            Text("EMPFOHLEN")
-                                .font(.caption2).fontWeight(.bold).foregroundColor(.white)
-                                .padding(.horizontal, 10).padding(.vertical, 6)
-                                .background(Color.blue.opacity(0.4)).cornerRadius(8)
-                            Spacer()
-                        }
-                        
-                        Image(systemName: "figure.stand")
-                            .resizable().aspectRatio(contentMode: .fit)
-                            .frame(width: 80, height: 80).foregroundColor(.blue)
-                        
-                        Text("Erdung & Stand")
-                            .font(.title2).fontWeight(.bold).foregroundColor(.white)
-                        
-                        Button(action: { startExercise("Erdung (Stehen)") }) {
-                            Text("Starten")
-                                .font(.headline).foregroundColor(.white)
-                                .frame(maxWidth: .infinity).padding()
-                                .background(Color.blue).cornerRadius(15)
+                    Text("Sanfte Mobilisierung für den ganzen Körper")
+                        .font(.subheadline)
+                        .foregroundColor(.white.opacity(0.6))
+                        .padding(.top, 10)
+                    
+                    Spacer()
+                    
+                    Button(action: {
+                        withAnimation(.easeInOut) { exerciseState = .active }
+                    }) {
+                        VStack(spacing: 25) {
+                            ZStack {
+                                Circle().fill(Color.blue.opacity(0.15)).frame(width: 150, height: 150).blur(radius: 12)
+                                Circle().fill(LinearGradient(colors: [.blue, .blue.opacity(0.7)], startPoint: .top, endPoint: .bottom)).frame(width: 110, height: 110)
+                                Image(systemName: "figure.walk").font(.system(size: 50)).foregroundColor(.white)
+                            }
+                            Text("ÜBUNG STARTEN").font(.headline).fontWeight(.bold).foregroundColor(.white).tracking(3)
                         }
                     }
-                    .padding(25)
-                    .background(RoundedRectangle(cornerRadius: 35).fill(Color.white.opacity(0.05)))
-                    .padding(.horizontal)
+                    .padding(.bottom, 80)
                     
-                    // MARK: - Kategorien Liste
-                    VStack(alignment: .leading, spacing: 15) {
-                        Text("Kategorien").font(.title3).fontWeight(.bold).foregroundColor(.white).padding(.horizontal)
-                        
-                        ExerciseRow(icon: "figure.stand", title: "Erdung (Stehen)", subtitle: "Stabilisierung & Fokus")
-                            .onTapGesture { startExercise("Erdung (Stehen)") }
-                        
-                        ExerciseRow(icon: "figure.arms.open", title: "Schultern & Oberkörper", subtitle: "Lockerung & Atmung")
-                            .onTapGesture { startExercise("Schultern & Oberkörper") }
-                        
-                        ExerciseRow(icon: "figure.strengthtraining.traditional", title: "Muskel-Anspannung kurz", subtitle: "Gezieltes Loslassen")
-                            .onTapGesture { startExercise("Muskel-Anspannung kurz") }
-                        
-                        ExerciseRow(icon: "figure.mindful.movement", title: "Kurze Selbstberührung", subtitle: "Somatische Beruhigung")
-                            .onTapGesture { startExercise("Kurze Selbstberührung") }
-                        
-                        ExerciseRow(icon: "figure.run", title: "Mini-Bewegung", subtitle: "Druckabbau & Vitalität")
-                            .onTapGesture { startExercise("Mini-Bewegung") }
-                    }
+                    Spacer()
                 }
-                .padding(.bottom, 120)
+                
+            case .active:
+                // Hier übergeben wir die Logik, was passieren soll, wenn "Abbrechen" gedrückt wird
+                MasterView(onCancelAll: {
+                    withAnimation {
+                        exerciseState = .ready // Setzt den Status zurück auf den Startbildschirm
+                    }
+                })
+                .transition(.opacity)
             }
         }
-        .fullScreenCover(isPresented: $showingExercise) {
-            MovementSessionView(exerciseTitle: selectedExerciseTitle)
-        }
-    }
-    
-    private func startExercise(_ title: String) {
-        selectedExerciseTitle = title
-        showingExercise = true
-    }
-}
-
-struct ExerciseRow: View {
-    let icon: String
-    let title: String
-    let subtitle: String
-    
-    var body: some View {
-        HStack(spacing: 15) {
-            ZStack {
-                RoundedRectangle(cornerRadius: 12)
-                    .fill(Color(red: 25/255, green: 35/255, blue: 65/255))
-                    .frame(width: 54, height: 54)
-                Image(systemName: icon).foregroundColor(.white).font(.title3)
-            }
-            
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.system(size: 18, weight: .bold)).foregroundColor(.white)
-                Text(subtitle).font(.system(size: 14)).foregroundColor(.white.opacity(0.5))
-            }
-            Spacer()
-            Image(systemName: "chevron.right").foregroundColor(.white.opacity(0.3)).font(.system(size: 14, weight: .bold))
-        }
-        .padding(.vertical, 12).padding(.horizontal, 16)
-        .background(Color.white.opacity(0.03)).cornerRadius(20).padding(.horizontal)
+        .navigationBarHidden(true) // Verhindert, dass oben Platz für einen Titel reserviert wird
     }
 }
 #Preview {
-    Bewegung().preferredColorScheme(.dark)
+    Bewegung()
 }
