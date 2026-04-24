@@ -6,21 +6,14 @@ import SwiftUI
 class AuthManager {
     static let shared = AuthManager()
     
-    // Initialisierung der Firestore-Datenbank
     private let db = Firestore.firestore()
     
-    // Zugriff auf den aktuellen Firebase-User
     var currentUser: User? {
         return Auth.auth().currentUser
     }
-    
-    // Hilfsvariable für die ID
     var currentUserID: String? {
         return currentUser?.uid
     }
-    
-    // MARK: - User Daten laden (Vollständig)
-    // Diese Funktion muss INNERHALB der Klasse stehen
     func fetchFullUserData(uid: String, completion: @escaping ([String: Any]?) -> Void) {
         db.collection("users").document(uid).getDocument { snapshot, error in
             if let error = error {
@@ -37,8 +30,6 @@ class AuthManager {
             completion(data)
         }
     }
-    
-    // MARK: - Registrieren
     func registerUser(email: String, password: String, name: String, completion: @escaping (Bool, String?) -> Void) {
         Auth.auth().createUser(withEmail: email, password: password) { result, error in
             if let error = error {
@@ -67,8 +58,6 @@ class AuthManager {
             }
         }
     }
-    
-    // MARK: - Login
     func loginUser(email: String, password: String, completion: @escaping (Bool, String?) -> Void) {
         Auth.auth().signIn(withEmail: email, password: password) { result, error in
             if let error = error {
@@ -78,15 +67,13 @@ class AuthManager {
             completion(true, nil)
         }
     }
-    
-    // MARK: - Logout
     func logout(settings: UserSettings) {
         do {
             try Auth.auth().signOut()
             settings.isLoggedIn = false
             settings.isGuest = false
             settings.name = "Benutzer"
-            settings.profileImageURL = "" // Wichtig: Auch das Bild zurücksetzen
+            settings.profileImageURL = ""
         } catch {
             print("Fehler beim Logout: \(error.localizedDescription)")
         }

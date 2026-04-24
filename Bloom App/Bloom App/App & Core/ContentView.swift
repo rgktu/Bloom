@@ -3,14 +3,11 @@ import FirebaseAuth
 
 struct ContentView: View {
     
-    // UI & Navigation States
     @State private var animateGradient = false
     @State private var path = NavigationPath()
     @State private var showGuestAlert = false
     
-    // Persistente States
     @AppStorage("isLoggedIn") private var isLoggedIn: Bool = false
-    // Wir behalten die Variable, nutzen sie aber aktuell nicht aktiv für das UI
     @AppStorage("hasSeenOnboarding") private var hasSeenOnboarding: Bool = false
     
     @EnvironmentObject var settings: UserSettings
@@ -26,7 +23,6 @@ struct ContentView: View {
                 loginFlow
             }
         }
-        // Die .sheet Funktion ist hier entfernt, damit nichts aufpoppt.
         .onAppear {
             loadUserDataIfAuthenticated()
         }
@@ -36,7 +32,6 @@ struct ContentView: View {
     private var loginFlow: some View {
         NavigationStack(path: $path) {
             ZStack {
-                // Hintergrund
                 LinearGradient(
                     colors: [
                         Color(red: 10/255, green: 20/255, blue: 40/255),
@@ -54,7 +49,6 @@ struct ContentView: View {
                 }
                 
                 VStack(spacing: 0) {
-                    // Skip Button
                     HStack {
                         Spacer()
                         Button("Überspringen") {
@@ -83,7 +77,6 @@ struct ContentView: View {
                     
                     Spacer(minLength: 10)
                     
-                    // Logo Bereich
                     VStack(spacing: 0) {
                         HStack(spacing: 0) {
                             Image("bloom")
@@ -107,7 +100,6 @@ struct ContentView: View {
                     
                     Spacer(minLength: 20)
                     
-                    // Buttons
                     VStack(spacing: 14) {
                         Button(action: { path.append("login") }) {
                             Text("Kostenlos anmelden")
@@ -148,8 +140,6 @@ struct ContentView: View {
             }
         }
     }
-    
-    // MARK: - Helper Functions
     
     private func loadUserDataIfAuthenticated() {
         if let user = Auth.auth().currentUser {

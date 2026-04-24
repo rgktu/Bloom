@@ -13,7 +13,6 @@ struct KontaktView: View {
     @State private var showAlert = false
     @State private var alertMessage = ""
     
-    // MARK: - Akzent-Design
     private let accentGradient = LinearGradient(
         gradient: Gradient(colors: [Color.blue.opacity(0.6), Color.purple.opacity(0.4)]),
         startPoint: .topLeading,
@@ -22,10 +21,8 @@ struct KontaktView: View {
     
     var body: some View {
         ZStack {
-            // Hintergrund-Farbe
             Color(red: 10/255, green: 20/255, blue: 40/255).ignoresSafeArea()
             
-            // Subtiler Glow-Effekt im Hintergrund
             VStack {
                 Circle()
                     .fill(Color.blue.opacity(0.12))
@@ -38,7 +35,6 @@ struct KontaktView: View {
             ScrollView(showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 25) {
                     
-                    // Header mit Back-Button
                     HStack {
                         Button(action: { dismiss() }) {
                             Image(systemName: "chevron.left")
@@ -63,21 +59,18 @@ struct KontaktView: View {
                     }
                     
                     VStack(spacing: 20) {
-                        // Eingabefelder
                         contactField(label: "Name", text: $name, placeholder: "Dein Name")
                         
                         contactField(label: "E-Mail", text: $email, placeholder: "Deine E-Mail Adresse")
                             .keyboardType(.emailAddress)
                             .textInputAutocapitalization(.never)
                         
-                        // NACHRICHTEN FELD (VOLL TRANSPARENT)
                         VStack(alignment: .leading, spacing: 8) {
                             Text("Nachricht")
                                 .font(.caption).fontWeight(.bold)
                                 .foregroundColor(.white.opacity(0.5))
                             
                             ZStack(alignment: .topLeading) {
-                                // Rahmen & Hintergrund
                                 RoundedRectangle(cornerRadius: 16)
                                     .fill(Color.white.opacity(0.03))
                                     .overlay(
@@ -85,14 +78,12 @@ struct KontaktView: View {
                                             .stroke(accentGradient, lineWidth: 1.5)
                                     )
                                 
-                                // Der Editor selbst
                                 TextEditor(text: $message)
-                                    .scrollContentBackground(.hidden) // Entfernt das Weiß
-                                    .background(Color.clear)          // Macht es transparent
+                                    .scrollContentBackground(.hidden)
+                                    .background(Color.clear)
                                     .foregroundColor(.white)
                                     .padding(10)
                                 
-                                // Platzhalter Text
                                 if message.isEmpty {
                                     Text("Wie können wir dir helfen?")
                                         .foregroundColor(.white.opacity(0.2))
@@ -106,7 +97,6 @@ struct KontaktView: View {
                     }
                     .padding(.top, 10)
                     
-                    // Senden Button
                     Button(action: sendMessage) {
                         HStack(spacing: 12) {
                             if isSending {
@@ -148,7 +138,6 @@ struct KontaktView: View {
         }
     }
     
-    // Hilfskomponente für die Textfelder
     private func contactField(label: String, text: Binding<String>, placeholder: String) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(label)
@@ -171,7 +160,6 @@ struct KontaktView: View {
         }
     }
     
-    // Firebase Logik
     private func sendMessage() {
         isSending = true
         let db = Firestore.firestore()

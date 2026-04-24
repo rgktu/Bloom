@@ -7,46 +7,38 @@ import FirebaseAuth
 class MediaManager: ObservableObject {
     @Published var savedImages: [UserMedia] = []
     @Published var savedSounds: [UserMedia] = []
-    
-    
 
-    
-    // --- CLOUDINARY KONFIGURATION ---
     private let cloudName = "dbyzw701t"
     private let uploadPreset = "bloom_preset"
-    
+
     var currentUserID: String {
         return Auth.auth().currentUser?.uid ?? "Guest"
     }
-    
+
     private var userFolder: URL {
         let paths = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)
         let folder = paths[0].appendingPathComponent(currentUserID)
         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         return folder
     }
-    
+
     private var metadataURL: URL {
         return userFolder.appendingPathComponent("media_metadata.json")
     }
-    
+
     init() {
         loadAllMedia()
     }
-    
-    /// Lädt zuerst lokale Daten und synchronisiert dann mit der Cloud
+
     func loadAllMedia() {
-        loadFromDisk()      // Lokale Metadaten laden
-        syncWithFirestore() // Cloud Metadaten laden
-       
+        loadFromDisk()
+        syncWithFirestore()
     }
-    
-   
-    // --- FIRESTORE SYNCHRONISIERUNG ---
+
     func syncWithFirestore() {
         guard let userId = Auth.auth().currentUser?.uid else { return }
         let db = Firestore.firestore()
-        
+
         db.collection("users").document(userId).collection("media")
             .order(by: "createdAt", descending: true)
             .getDocuments { snapshot, error in
@@ -54,7 +46,7 @@ class MediaManager: ObservableObject {
                     print("Firestore Fehler: \(error?.localizedDescription ?? "Unbekannt")")
                     return
                 }
-                
+
                 let cloudMedia = documents.compactMap { doc -> UserMedia? in
                     let data = doc.data()
                     guard let url = data["fileURL"] as? String,
@@ -63,16 +55,16 @@ class MediaManager: ObservableObject {
                           let type = UserMedia.MediaType(rawValue: typeString),
                           let idString = data["id"] as? String,
                           let id = UUID(uuidString: idString) else { return nil }
-                    
+
                     return UserMedia(id: id, fileName: url, title: title, type: type)
                 }
-                
+
                 DispatchQueue.main.async {
                     self.mergeCloudMedia(cloudMedia)
                 }
             }
     }
-    
+
     private func mergeCloudMedia(_ cloudMedia: [UserMedia]) {
         for item in cloudMedia {
             if item.type == .image {
@@ -85,25 +77,23 @@ class MediaManager: ObservableObject {
                 }
             }
         }
-        // Nach dem Mergen speichern, damit die Cloud-Daten auch lokal bekannt sind
         self.saveToDisk()
     }
-    
-    // --- SPEICHERN & UPLOAD ---
+
     func saveMedia(url: URL, title: String, type: UserMedia.MediaType, isGuest: Bool) {
         let localFileName = "\(UUID().uuidString).\(url.pathExtension)"
         let destination = userFolder.appendingPathComponent(localFileName)
-        
+
         do {
             try FileManager.default.copyItem(at: url, to: destination)
             let newMedia = UserMedia(fileName: localFileName, title: title, type: type)
-            
+
             DispatchQueue.main.async {
                 if type == .image { self.savedImages.insert(newMedia, at: 0) }
                 else { self.savedSounds.insert(newMedia, at: 0) }
                 self.saveToDisk()
             }
-            
+
             if !isGuest {
                 uploadToCloudinary(fileURL: url, title: title, type: type, id: newMedia.id)
             }
@@ -111,34 +101,34 @@ class MediaManager: ObservableObject {
             print("Fehler beim lokalen Speichern: \(error)")
         }
     }
-    
+
     private func uploadToCloudinary(fileURL: URL, title: String, type: UserMedia.MediaType, id: UUID) {
         let resourceType = (type == .sound) ? "video" : "image"
         let urlString = "https://api.cloudinary.com/v1_1/\(cloudName)/\(resourceType)/upload"
-        
+
         guard let requestUrl = URL(string: urlString) else { return }
         var request = URLRequest(url: requestUrl)
         request.httpMethod = "POST"
-        
+
         let boundary = "Boundary-\(UUID().uuidString)"
         request.setValue("multipart/form-data; boundary=\(boundary)", forHTTPHeaderField: "Content-Type")
-        
+
         guard let fileData = try? Data(contentsOf: fileURL) else { return }
-        
+
         var body = Data()
         body.append("--\(boundary)\r\nContent-Disposition: form-data; name=\"upload_preset\"\r\n\r\n\(uploadPreset)\r\n".data(using: .utf8)!)
         let mimeType = (type == .sound) ? "audio/mpeg" : "image/jpeg"
         body.append("--\(boundary)\r\nContent-Disposition: form-data; name=\"file\"; filename=\"file\"\r\nContent-Type: \(mimeType)\r\n\r\n".data(using: .utf8)!)
         body.append(fileData)
         body.append("\r\n--\(boundary)--\r\n".data(using: .utf8)!)
-        
+
         request.httpBody = body
-        
+
         URLSession.shared.dataTask(with: request) { data, _, error in
             if let data = data,
                let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
                let secureURL = json["secure_url"] as? String {
-                
+
                 DispatchQueue.main.async {
                     print("Cloudinary Upload Erfolg: \(secureURL)")
                     self.saveLinkToFirestore(url: secureURL, title: title, type: type, id: id)
@@ -146,11 +136,11 @@ class MediaManager: ObservableObject {
             }
         }.resume()
     }
-    
+
     private func saveLinkToFirestore(url: String, title: String, type: UserMedia.MediaType, id: UUID) {
         guard let userId = Auth.auth().currentUser?.uid else { return }
         let db = Firestore.firestore()
-        
+
         db.collection("users").document(userId).collection("media").document(id.uuidString).setData([
             "fileURL": url,
             "title": title,
@@ -159,69 +149,63 @@ class MediaManager: ObservableObject {
             "id": id.uuidString
         ])
     }
-    
-    // --- LÖSCHEN ---
+
     func deleteMedia(_ item: UserMedia) {
         if item.type == .image {
             savedImages.removeAll { $0.id == item.id }
         } else {
             savedSounds.removeAll { $0.id == item.id }
         }
-        
+
         self.saveToDisk()
-        
+
         let fileURL = url(for: item)
         try? FileManager.default.removeItem(at: fileURL)
-        
+
         guard let userId = Auth.auth().currentUser?.uid else { return }
         let db = Firestore.firestore()
-        
+
         db.collection("users").document(userId).collection("media").document(item.id.uuidString).delete()
     }
-    
-    // --- DISK PERSISTENCE ---
+
     private func loadFromDisk() {
         guard let data = try? Data(contentsOf: metadataURL),
               let decoded = try? JSONDecoder().decode([UserMedia].self, from: data) else { return }
-        
+
         DispatchQueue.main.async {
             self.savedImages = decoded.filter { $0.type == .image }
             self.savedSounds = decoded.filter { $0.type == .sound }
         }
     }
-    
+
     private func saveToDisk() {
         let allMedia = savedImages + savedSounds
         if let encoded = try? JSONEncoder().encode(allMedia) {
             try? encoded.write(to: metadataURL)
         }
     }
-    
-    
+
     func clearData() {
         DispatchQueue.main.async {
-            // 1. Listen im Arbeitsspeicher leeren (UI wird leer)
             self.savedImages = []
             self.savedSounds = []
-            
-            // 2. Lokale Cache-Datei löschen, damit beim nächsten Start nichts Altes geladen wird
+
             try? FileManager.default.removeItem(at: self.metadataURL)
-            
+
             print("Lokale Daten wurden geleert. Datenbank bleibt unberührt.")
         }
     }
-    
+
     func url(for media: UserMedia) -> URL {
         if let localURL = media.getURL(for: currentUserID),
            FileManager.default.fileExists(atPath: localURL.path) {
             return localURL
         }
-        
+
         if media.fileName.hasPrefix("http") {
             return URL(string: media.fileName) ?? URL(string: "about:blank")!
         }
-        
+
         return URL(string: "about:blank")!
     }
 }
-
