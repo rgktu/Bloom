@@ -1,6 +1,4 @@
-// Master
 
-// Navigation route for package flow
 enum PackageRoute {
     case kopf
     case arme
@@ -15,7 +13,7 @@ struct MasterView: View {
     @State private var currentPackage: PackageRoute = .kopf
 
     var body: some View {
-        ZStack(alignment: .top) { // Richtet das X oben aus
+        ZStack(alignment: .top) {
             Color(red: 10/255, green: 20/255, blue: 40/255).ignoresSafeArea()
             
             VStack(spacing: 0) {
@@ -31,10 +29,9 @@ struct MasterView: View {
                     BeinePaketView(onNext: { withAnimation { onCancelAll() } })
                 }
             }
-            .padding(.bottom, 100) // 👈 DAS ist der entscheidende Fix
+            .padding(.bottom, 100)
 
-            // Das X oben rechts
-            // Das X oben LINKS
+            
             .overlay(alignment: .topLeading) {
                 HStack {
                     Button(action: { onCancelAll() }) {
@@ -49,8 +46,8 @@ struct MasterView: View {
 
                     Spacer()
                 }
-                .padding(.horizontal, 24)   // 🔥 gleich wie in deinen Paket-Views
-                .padding(.top, 20)          // 🔥 Feintuning für gleiche Höhe
+                .padding(.horizontal, 24)
+                .padding(.top, 20)
             
             }
         }
@@ -58,5 +55,5 @@ struct MasterView: View {
 }
 
 #Preview {
-    MasterView(onCancelAll: {}) // Hier das "{}" ergänzen
+    MasterView(onCancelAll: {})
 }

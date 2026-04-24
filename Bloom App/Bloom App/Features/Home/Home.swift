@@ -11,16 +11,13 @@ struct Homescreen: View {
     var body: some View {
         NavigationStack(path: $path) {
             ZStack(alignment: .bottom) {
-                // 1. Hintergrund
                 backgroundLayer
                 
-                // 2. Content
                 VStack(spacing: 0) {
                     contentSwitcher
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 
-                // 3. TabBar
                 CustomTabBar(selectedTab: $selectedTab, showSOS: $showSOS)
             }
             .ignoresSafeArea(.container, edges: .bottom)
@@ -91,7 +88,6 @@ struct Homescreen: View {
             .padding(.horizontal, 25)
             .padding(.top, 10)
             
-            // TAGEBUCH BUTTON
             Button(action: {
                 UIImpactFeedbackGenerator(style: .medium).impactOccurred()
                 path.append("Diary")
@@ -128,30 +124,24 @@ struct Homescreen: View {
     }
 }
 
-
-// MARK: - KORRIGIERTER 3D BUTTON (Mit Orbital-Schweben)
 struct MainCircleButton: View {
     @State private var isPulsing = false
-    // ✅ NEU: Zwei Variablen für die Kreisbewegung
     @State private var xOffset: CGFloat = 0
     @State private var yOffset: CGFloat = 0
     
     var body: some View {
         ZStack {
-            // Aura Animation
             Circle()
                 .stroke(Color.blue.opacity(0.4), lineWidth: 3)
                 .frame(width: 275, height: 275)
                 .scaleEffect(isPulsing ? 1.15 : 1.0)
                 .opacity(isPulsing ? 0 : 0.6)
             
-            // Hintergrund Glow
             Circle()
                 .fill(Color.blue.opacity(0.15))
                 .frame(width: 300, height: 300)
                 .blur(radius: 20)
             
-            // Button Körper
             Circle()
                 .fill(LinearGradient(
                     colors: [
@@ -178,8 +168,6 @@ struct MainCircleButton: View {
                 )
             
             VStack(spacing: 0) {
-                
-                // ✅ Fester Bereich für Logo
                 ZStack {
                     Image("bloom_logo_white")
                         .resizable()
@@ -187,12 +175,10 @@ struct MainCircleButton: View {
                         .scaleEffect(1.90)
                         .frame(width: 140, height: 140)
                         .shadow(color: .blue.opacity(0.5), radius: 12)
-                        // ✅ NEU: Kombinierter Offset für die Kreisbahn
                         .offset(x: xOffset, y: yOffset)
                 }
                 .frame(height: 150)
                 
-                // Text bleibt stabil
                 VStack(spacing: 4) {
                     Text("TAGEBUCH")
                         .font(.system(size: 15, weight: .bold))
@@ -207,17 +193,13 @@ struct MainCircleButton: View {
             }
         }
         .onAppear {
-            // Aura Wellen
             withAnimation(.easeInOut(duration: 2.0).repeatForever(autoreverses: false)) {
                 isPulsing = true
             }
             
-            // ✅ NEU: Sanftes Orbital-Schweben (minimaler Kreis)
-            // Horizontale Bewegung
             withAnimation(.easeInOut(duration: 3.0).repeatForever(autoreverses: true)) {
                 xOffset = 3
             }
-            // Vertikale Bewegung (leicht versetzt für den Kreiseffekt)
             withAnimation(.easeInOut(duration: 2.4).repeatForever(autoreverses: true)) {
                 yOffset = 4
             }
@@ -225,7 +207,6 @@ struct MainCircleButton: View {
     }
 }
 
-// MARK: - STYLES & PREVIEW
 struct DiaryButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
@@ -242,7 +223,6 @@ struct Homescreen_Previews: PreviewProvider {
     }
 }
 
-// MARK: - HILFSKOMPONENTEN
 struct CustomTabBar: View {
     @Binding var selectedTab: String
     @Binding var showSOS: Bool
@@ -266,10 +246,12 @@ struct CustomTabBar: View {
         }
     }
 }
+
 struct TabBarIcon: View {
     let icon: String; let isActive: Bool
     var body: some View { Image(systemName: icon).font(.system(size: 26, weight: .semibold)).foregroundColor(isActive ? Color(red: 65/255, green: 105/255, blue: 225/255) : Color.white.opacity(0.3)).frame(maxWidth: .infinity).contentShape(Rectangle()) }
 }
+
 struct BeruhigungCard: View {
     let icon: String; let title: String
     var body: some View {
@@ -280,6 +262,7 @@ struct BeruhigungCard: View {
         .padding(20).background(Color.white.opacity(0.07)).cornerRadius(24).overlay(RoundedRectangle(cornerRadius: 24).stroke(Color.white.opacity(0.1), lineWidth: 1))
     }
 }
+
 struct FavoriteCard: View {
     let icon: String; let title: String
     var body: some View {

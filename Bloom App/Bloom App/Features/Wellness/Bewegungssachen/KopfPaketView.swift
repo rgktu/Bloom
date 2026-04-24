@@ -1,4 +1,4 @@
-//Code 1
+
 
 import SwiftUI
 
@@ -751,7 +751,7 @@ struct KopfPaketView: View {
             let safeBottom = geo.safeAreaInsets.bottom
 
             ZStack {
-                // NEU Button (mittig unten)
+
                 VStack {
                     Spacer()
 
@@ -768,7 +768,7 @@ struct KopfPaketView: View {
                     .padding(.bottom, safeBottom + 20)
                 }
 
-                // ZURÜCK (links)
+               
                 VStack {
                     Spacer()
 
@@ -788,7 +788,7 @@ struct KopfPaketView: View {
                     .padding(.bottom, safeBottom + 8)
                 }
 
-                // ÜBERSPRINGEN (rechts)
+                
                 VStack {
                     Spacer()
 

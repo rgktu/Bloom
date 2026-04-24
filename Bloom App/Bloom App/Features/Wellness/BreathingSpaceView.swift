@@ -1,6 +1,5 @@
 import SwiftUI
 
-// MARK: - Datenmodell
 struct BreathingTechnique {
     let title: String
     let inhale: Int
@@ -14,7 +13,6 @@ struct BreathingTechnique {
 struct BreathingSpaceView: View {
     @Environment(\.dismiss) var dismiss
     
-    // MARK: - Konfiguration
     var selectedType: String = "4-7-8"
     
     private var technique: BreathingTechnique {
@@ -23,8 +21,6 @@ struct BreathingSpaceView: View {
             return BreathingTechnique(title: "Box Breathing", inhale: 4, hold1: 4, exhale: 4, hold2: 4, totalRounds: 8, description: "Ein (4s) • Halt (4s) • Aus (4s) • Halt (4s)")
         case "herz":
             return BreathingTechnique(title: "Herz-Kohärenz", inhale: 5, hold1: 0, exhale: 5, hold2: 0, totalRounds: 10, description: "Ein (5s) • Aus (5s)")
-            
-        // MARK: NEUE ÜBUNGEN
         case "bauch":
             return BreathingTechnique(title: "Bauchatmung", inhale: 4, hold1: 0, exhale: 6, hold2: 0, totalRounds: 10, description: "Ein (4s) • Aus (6s)")
         case "cyclic":
@@ -33,13 +29,11 @@ struct BreathingSpaceView: View {
             return BreathingTechnique(title: "4-2-4 Atmung", inhale: 4, hold1: 2, exhale: 4, hold2: 0, totalRounds: 8, description: "Ein (4s) • Halt (2s) • Aus (4s)")
         case "5-5":
             return BreathingTechnique(title: "5-5 Atmung", inhale: 5, hold1: 0, exhale: 5, hold2: 0, totalRounds: 10, description: "Ein (5s) • Aus (5s)")
-            
         default:
             return BreathingTechnique(title: "4-7-8 Methode", inhale: 4, hold1: 7, exhale: 8, hold2: 0, totalRounds: 5, description: "Ein (4s) • Halt (7s) • Aus (8s)")
         }
     }
 
-    // MARK: - States
     @State private var exerciseState: ExerciseState = .ready
     enum ExerciseState { case ready, countdown, active, finished }
     
@@ -58,11 +52,10 @@ struct BreathingSpaceView: View {
     var body: some View {
         ZStack {
             darkBG.ignoresSafeArea()
-            // MARK: - Dynamischer Navigations-/Pause-Button
+
             if exerciseState != .finished {
                 VStack {
                     HStack {
-                        // Linker Button: Zurück (im Start) ODER Pause/Play (während Übung)
                         Button(action: {
                             if exerciseState == .active {
                                 isPaused.toggle()
@@ -79,19 +72,17 @@ struct BreathingSpaceView: View {
                         
                         Spacer()
 
-                        // RECHTER BUTTON: Abbrechen (Nur sichtbar wenn die Übung aktiv ist)
                         if exerciseState == .active {
                             Button(action: {
-                                exerciseState = .ready // Setzt den State zurück
-                                dismiss() // Schließt die View
+                                exerciseState = .ready
+                                dismiss()
                             }) {
                                 Image(systemName: "xmark")
                                     .font(.system(size: 18, weight: .bold))
                                     .foregroundColor(.white.opacity(0.8))
                                     .padding(12)
-                                    .background(Circle().fill(Color.red.opacity(0.15))) // Leicht rötlich zur Warnung
+                                    .background(Circle().fill(Color.red.opacity(0.15)))
                             }
-                            .transition(.move(edge: .trailing).combined(with: .opacity))
                         }
                     }
                     .padding(.horizontal, 20)
@@ -102,7 +93,6 @@ struct BreathingSpaceView: View {
                 .zIndex(10)
             }
 
-            // MARK: - Content
             VStack(spacing: 0) {
                 switch exerciseState {
                 case .ready:
@@ -116,11 +106,9 @@ struct BreathingSpaceView: View {
                 }
             }
         }
-        .navigationBarBackButtonHidden(true) // Verhindert den doppelten Pfeil oben links
+        .navigationBarBackButtonHidden(true)
     }
 
-    // MARK: - View Segmente
-    
     private var readyScreen: some View {
         VStack {
             Text(technique.title)
@@ -194,7 +182,6 @@ struct BreathingSpaceView: View {
         }
     }
 
-    // MARK: - Logik
     private func startCountdownSequence() {
         withAnimation { exerciseState = .countdown }
         Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { timer in
@@ -213,29 +200,26 @@ struct BreathingSpaceView: View {
         remainingRounds = 1
         while remainingRounds <= technique.totalRounds {
             if exerciseState != .active { break }
-            
-            // 1. EINATMEN
+
             await performPhase(text: "Einatmen", duration: technique.inhale, targetScale: 1.25, targetAngle: 360)
-            
-            // 2. HALTEN 1
+
             if technique.hold1 > 0 && exerciseState == .active {
                 showTopGlow = true
                 await performPhase(text: "Halten", duration: technique.hold1, targetScale: 1.25, targetAngle: 360)
                 showTopGlow = false
             }
-            
-            // 3. AUSATMEN
+
             if exerciseState == .active {
                 await performPhase(text: "Ausatmen", duration: technique.exhale, targetScale: 1.0, targetAngle: 0)
             }
-            
-            // 4. HALTEN 2
+
             if technique.hold2 > 0 && exerciseState == .active {
                 await performPhase(text: "Halten", duration: technique.hold2, targetScale: 1.0, targetAngle: 0)
             }
-            
+
             remainingRounds += 1
         }
+
         if exerciseState == .active {
             withAnimation { exerciseState = .finished }
         }
@@ -257,7 +241,6 @@ struct BreathingSpaceView: View {
                 elapsed += 1
                 secondsLeft = duration - elapsed
             } else {
-                // Bei Pause warten (Check alle 0.1s)
                 try? await Task.sleep(nanoseconds: 100_000_000)
             }
             if exerciseState != .active { break }
@@ -265,7 +248,6 @@ struct BreathingSpaceView: View {
     }
 }
 
-// MARK: - Subviews (Unverändert)
 struct RhythmInfoBox: View {
     let description: String
     var body: some View {

@@ -7,11 +7,9 @@ struct SplashView: View {
     
     var body: some View {
         if isActive {
-            // Nach der Animation wird die Haupt-App geladen
             ContentView()
         } else {
             ZStack {
-                // 1. Hintergrund (Nur einmal, füllt den ganzen Bildschirm)
                 LinearGradient(
                     colors: [
                         Color(red: 10/255, green: 20/255, blue: 40/255),
@@ -23,12 +21,11 @@ struct SplashView: View {
                 )
                 .ignoresSafeArea()
                 
-                // 2. Logo und Text Bereich
                 VStack {
                     Spacer()
                     
-                    VStack(spacing: -110) { // Perfekter Abstand zwischen Blume und Text
-                        Image("bloom") // WICHTIG: Muss in den Assets "bloom" heißen
+                    VStack(spacing: -110) {
+                        Image("bloom")
                             .resizable()
                             .scaledToFit()
                             .frame(width: 450, height: 450)
@@ -42,19 +39,15 @@ struct SplashView: View {
                     
                     Spacer()
                     Spacer()
-                        Spacer()
-                    
-                    
+                    Spacer()
                 }
             }
             .onAppear {
-                // Startet die Logo-Animation (Größe & Sichtbarkeit)
                 withAnimation(.easeIn(duration: 1.2)) {
                     self.size = 1.0
                     self.opacity = 1.0
                 }
                 
-                // Wechselt nach 2.5 Sekunden zum Homescreen/Login
                 DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) {
                     withAnimation {
                         self.isActive = true
@@ -65,7 +58,6 @@ struct SplashView: View {
     }
 }
 
-// Preview Bereich für den Xcode Simulator rechts
 #Preview {
     SplashView()
         .environmentObject(UserSettings())

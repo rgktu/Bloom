@@ -20,7 +20,6 @@ class AudioManager: ObservableObject {
     private var timer: Timer?
 
     func startPlayer(sound: Sound) {
-            // Falls der Sound schon spielt -> Play/Pause
             if currentSound?.id == sound.id && player != nil {
                 playPause()
                 return
@@ -29,9 +28,7 @@ class AudioManager: ObservableObject {
             stopAndReset()
             currentSound = sound
             
-            // Wir prüfen: Hat der Sound eine URL?
             guard let url = sound.fileURL else {
-                // Falls keine URL da ist, suchen wir in den App-internen Dateien (Vögel, Regen etc.)
                 if let bundleUrl = Bundle.main.url(forResource: sound.fileName, withExtension: "mp3") ??
                                    Bundle.main.url(forResource: sound.fileName, withExtension: "wav") {
                     loadAudio(from: bundleUrl)
@@ -39,9 +36,7 @@ class AudioManager: ObservableObject {
                 return
             }
 
-            // --- ENTSCHEIDUNG: STREAMING ODER LOKAL ---
             if url.absoluteString.hasPrefix("http") {
-                // Szenario: Anderes Gerät oder App neu installiert -> STREAMING
                 print("Streaming von Cloudinary...")
                 DispatchQueue.global(qos: .userInitiated).async {
                     if let data = try? Data(contentsOf: url) {
@@ -54,12 +49,10 @@ class AudioManager: ObservableObject {
                     }
                 }
             } else {
-                // Szenario: Lied ist auf diesem Handy gespeichert -> LOKAL
                 loadAudio(from: url)
             }
         }
 
-        // Hilfsfunktion zum Laden lokaler Dateien
         private func loadAudio(from url: URL) {
             do {
                 let isAccessing = url.startAccessingSecurityScopedResource()
@@ -71,7 +64,6 @@ class AudioManager: ObservableObject {
             }
         }
 
-        // Hilfsfunktion zum Starten der Wiedergabe
         private func setupAndPlay() {
             player?.numberOfLoops = -1
             player?.prepareToPlay()
@@ -80,6 +72,7 @@ class AudioManager: ObservableObject {
             isPlaying = true
             startTimer()
         }
+
     func playPause() {
         guard let player = player else { return }
         if player.isPlaying {

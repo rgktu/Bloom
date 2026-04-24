@@ -1,4 +1,4 @@
-// Code 3
+
 
 import SwiftUI
 
@@ -15,7 +15,7 @@ struct OberkoerperPaketView: View {
     private let blue = Color(red: 47/255, green: 138/255, blue: 177/255)
     private let bg = Color(red: 10/255, green: 20/255, blue: 40/255)
 
-    // Intro
+
     private let peekStart = 0.0
     private let peekEnd = 2.4
     private let firstBubbleStart = 0.8
@@ -29,18 +29,18 @@ struct OberkoerperPaketView: View {
     private let countdownStart = 17.6
     private let countdownEnd = 20.6
 
-    // Übung 1: Seitlich dehnen
+    
     private let sideStretchCountdownDuration = 20.6
     private let sideStretchHoldDuration = 10.0
     private let sideStretchSwitchPause = 2.0
 
-    // Übung 2: Rücken sanft runden
+
     private let backStretchCountdownDuration = 3.0
     private let backStretchHoldDuration = 12.0
     private let backStretchReleasePause = 3.0
     private let backStretchSecondHoldDuration = 12.0
 
-    // Übung 3: Hüfte kreisen
+    
     private let hipCircleCountdownDuration = 3.0
     private let hipCircleForwardRounds = 8
     private let hipCircleBackwardRounds = 8
@@ -725,7 +725,7 @@ struct OberkoerperPaketView: View {
         totalPausedTime = 0
     }
 
-    // MARK: Intro helpers
+   
 
     private func introBubbleText(for t: Double) -> String? {
         if t >= firstBubbleStart && t < firstBubbleEnd {
@@ -766,7 +766,7 @@ struct OberkoerperPaketView: View {
         return 0.10
     }
 
-    // MARK: Übung 1 helpers
+    
 
     private func sideStretchLeftStart() -> Double { sideStretchCountdownDuration }
     private func sideStretchLeftEnd() -> Double { sideStretchLeftStart() + sideStretchHoldDuration }
@@ -831,7 +831,7 @@ struct OberkoerperPaketView: View {
         return 1.0
     }
 
-    // MARK: Übung 2 helpers
+ 
 
     private func backStretchFirstStart() -> Double { backStretchCountdownDuration }
     private func backStretchFirstEnd() -> Double { backStretchFirstStart() + backStretchHoldDuration }
@@ -907,7 +907,7 @@ struct OberkoerperPaketView: View {
         return 0.10
     }
 
-    // MARK: Übung 3 helpers
+    
 
     private func hipCircleForwardTotal() -> Double {
         Double(hipCircleForwardRounds) * hipCircleSecondsPerCircle

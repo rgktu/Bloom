@@ -6,11 +6,9 @@ struct BluehHistoryView: View {
 
     var body: some View {
         ZStack {
-            // Hintergrund passend zu deinem Profil
             Color(red: 10/255, green: 20/255, blue: 40/255).ignoresSafeArea()
             
             VStack(spacing: 0) {
-                // Custom Header
                 HStack {
                     Button(action: { dismiss() }) {
                         Image(systemName: "chevron.left")
@@ -22,7 +20,6 @@ struct BluehHistoryView: View {
                         .font(.headline)
                         .foregroundColor(.white)
                     Spacer()
-                    // Unsichtbarer Button für die Symmetrie
                     Image(systemName: "chevron.left").opacity(0)
                 }
                 .padding()
@@ -41,7 +38,6 @@ struct BluehHistoryView: View {
                 } else {
                     ScrollView {
                         VStack(spacing: 16) {
-                            // Sortiert: Neueste zuerst
                             ForEach(manager.bluehEntries.sorted(by: { $0.date > $1.date })) { entry in
                                 BluehEntryCard(entry: entry)
                             }
@@ -52,7 +48,6 @@ struct BluehHistoryView: View {
             }
             
             .onAppear {
-                // Stellt sicher, dass die Cloud-Daten geladen werden, wenn man die Seite öffnet
                 manager.fetchBluehEntriesFromFirestore()
             }
         }
@@ -66,23 +61,20 @@ struct BluehEntryCard: View {
     
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            // Datum oben links
             Text(entry.date.formatted(date: .abbreviated, time: .shortened))
                 .font(.caption.bold())
                 .foregroundColor(.blue.opacity(0.8))
             
-            // Frage und Antwort
             VStack(alignment: .leading, spacing: 6) {
                 Text(entry.promptQuestion)
                     .font(.system(size: 14, weight: .bold))
-                    .foregroundColor(.white.opacity(0.6)) // Frage etwas dezenter
+                    .foregroundColor(.white.opacity(0.6))
                 
                 Text(entry.promptAnswer)
                     .font(.system(size: 16, weight: .medium))
                     .foregroundColor(.white)
             }
             
-            // Freitext (nur anzeigen, wenn vorhanden)
             if !entry.freeText.isEmpty {
                 Divider().background(Color.white.opacity(0.1))
                 
@@ -97,7 +89,7 @@ struct BluehEntryCard: View {
             }
         }
         .padding()
-        .frame(maxWidth: .infinity, alignment: .leading) // Damit alle Karten gleich breit sind
+        .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color.white.opacity(0.05))
         .cornerRadius(20)
     }

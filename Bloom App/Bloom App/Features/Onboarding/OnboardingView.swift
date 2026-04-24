@@ -43,7 +43,7 @@ struct OnboardingView: View {
                 .controlSize(.large)
             }
         }
-        .tabViewStyle(.page) // Das erzeugt die Punkte unten zum Wischen
+        .tabViewStyle(.page)
         .indexViewStyle(.page(backgroundDisplayMode: .always))
     }
 }

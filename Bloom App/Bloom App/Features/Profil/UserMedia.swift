@@ -10,7 +10,7 @@ struct UserMedia: Codable, Identifiable {
         case image, sound
     }
     
-    // Hilfsfunktion: Liefert die korrekte URL, egal ob lokal oder Cloud
+    
     func getURL(for userID: String) -> URL? {
         if fileName.lowercased().hasPrefix("http") {
             return URL(string: fileName)

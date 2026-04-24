@@ -22,7 +22,7 @@ struct ForgotPasswordView: View {
             Color(red: 13/255, green: 22/255, blue: 38/255).ignoresSafeArea()
             
             VStack(spacing: 25) {
-                // Header
+
                 HStack {
                     Button(action: { dismiss() }) {
                         Image(systemName: "chevron.left")
@@ -48,7 +48,7 @@ struct ForgotPasswordView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal)
                 
-                // Eingabebereich
+
                 VStack(alignment: .leading, spacing: 20) {
                     BloomInputField(label: "E-MAIL", placeholder: "Deine registrierte Mail", text: $email)
                         .keyboardType(.emailAddress)
@@ -65,7 +65,7 @@ struct ForgotPasswordView: View {
                 
                 Spacer()
                 
-                // Aktions-Button
+
                 Button(action: {
                     sendResetLink()
                 }) {
@@ -87,7 +87,7 @@ struct ForgotPasswordView: View {
                 .disabled(!email.contains("@") || isLoading)
             }
             
-            // Erfolgsoverlay
+
             if showSuccess {
                 Color.black.opacity(0.9).ignoresSafeArea()
                 VStack(spacing: 20) {
@@ -114,7 +114,7 @@ struct ForgotPasswordView: View {
         .navigationBarHidden(true)
     }
     
-    // MARK: - Firebase Logik
+
     func sendResetLink() {
         errorMessage = ""
         isLoading = true

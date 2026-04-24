@@ -1,7 +1,6 @@
 import SwiftUI
 import Charts
 
-// 1. DER SAUBERE KALENDER (Mit roten Punkten bei Attacken)
 struct CleanCalendarView: View {
     @Binding var selectedDate: Date
     var entries: [DiaryEntry]
@@ -52,7 +51,6 @@ struct CleanCalendarView: View {
                                         .fill(isSameDay(date, selectedDate) ? Color.blue : Color.clear)
                                 )
                             
-                            // Der rote Punkt unter dem Datum
                             if hasAttack(on: date) {
                                 Circle()
                                     .fill(Color.red)
@@ -95,7 +93,6 @@ struct CleanCalendarView: View {
               let firstOfMonth = calendar.date(from: calendar.dateComponents([.year, .month], from: date)) else { return [] }
         
         let weekday = calendar.component(.weekday, from: firstOfMonth)
-        // Anpassung für deutschen Wochenstart (Montag)
         let offset = (weekday + 5) % 7
         
         var days: [Date?] = Array(repeating: nil, count: offset)
@@ -108,9 +105,7 @@ struct CleanCalendarView: View {
     }
 }
 
-// 2. DIE HAUPTVIEW (KalenderAuswertung)
 struct KalenderAuswertung: View {
-    // GEÄNDERT: Nutzt das globale EnvironmentObject
     @EnvironmentObject var manager: DiaryManager
     @State private var selectedDate = Date()
     
@@ -124,8 +119,6 @@ struct KalenderAuswertung: View {
             
             ScrollView {
                 VStack(spacing: 25) {
-                    
-                    // Header
                     HStack {
                         Text("Kalender")
                             .font(.system(size: 34, weight: .bold))
@@ -135,11 +128,9 @@ struct KalenderAuswertung: View {
                     .padding(.horizontal)
                     .padding(.top, 20)
 
-                    // Kalender Komponente
                     CleanCalendarView(selectedDate: $selectedDate, entries: manager.entries)
                         .padding(.horizontal)
 
-                    // INFO BOX für den gewählten Tag
                     let tagesEintraege = entries(for: selectedDate)
                     VStack(alignment: .leading, spacing: 12) {
                         Text(selectedDate.formatted(Date.FormatStyle().day().month(.wide).year().locale(Locale(identifier: "de_DE"))))
@@ -167,7 +158,6 @@ struct KalenderAuswertung: View {
                     .background(RoundedRectangle(cornerRadius: 20).fill(Color.white.opacity(0.08)))
                     .padding(.horizontal)
 
-                    // MONATSÜBERSICHT CHART
                     VStack(alignment: .leading, spacing: 15) {
                         Text("STRESSVERLAUF")
                             .font(.caption.bold())

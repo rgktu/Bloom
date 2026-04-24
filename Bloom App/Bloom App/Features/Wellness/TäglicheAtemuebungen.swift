@@ -1,10 +1,3 @@
-//
-//  Atemuebungen.swift
-//  Bloom App
-//
-//  Created by Göktu on 19.01.26.
-//
-
 import SwiftUI
 import UIKit
 
@@ -23,7 +16,6 @@ struct AtemuebungView: View {
     @State private var countdownValue: Int = 5
     @State private var roundScale: CGFloat = 1.0
     
-    // NEU: States für Pause und Abbruch-Kontrolle
     @State private var isPaused: Bool = false
     @State private var isExerciseRunning: Bool = false
 
@@ -31,12 +23,10 @@ struct AtemuebungView: View {
         ZStack {
             Color(red: 10/255, green: 17/255, blue: 33/255).ignoresSafeArea()
 
-            // MARK: - Navigation & Controls
             if exerciseState != .finished {
                 VStack {
                     HStack {
                         if exerciseState == .active {
-                            // PAUSE / PLAY BUTTON (Links)
                             Button(action: { isPaused.toggle() }) {
                                 Image(systemName: isPaused ? "play.fill" : "pause.fill")
                                     .font(.system(size: 18, weight: .bold))
@@ -44,11 +34,9 @@ struct AtemuebungView: View {
                                     .padding(12)
                                     .background(Circle().fill(Color.white.opacity(0.1)))
                             }
-                            .transition(.move(edge: .leading).combined(with: .opacity))
                             
                             Spacer()
                             
-                            // ABBRECHEN BUTTON (Rechts)
                             Button(action: { cancelExercise() }) {
                                 HStack(spacing: 6) {
                                     Text("Abbrechen")
@@ -60,18 +48,10 @@ struct AtemuebungView: View {
                                 .padding(.horizontal, 15)
                                 .background(Capsule().fill(Color.white.opacity(0.1)))
                             }
-                            .transition(.move(edge: .trailing).combined(with: .opacity))
                             
                         } else if exerciseState == .ready {
-                            // ZURÜCK BUTTON (Nur im Start-Screen)
                             Button(action: { withAnimation { selectedTab = "house" } }) {
-                                HStack(spacing: 6) {
-                                    // Image(systemName: "chevron.left")
-                                    // Text("Zurück")
-                                    
-                                    // Das ist der Zurück button ist aber unnötig
-                                    
-                                }
+                                HStack(spacing: 6) {}
                                 .font(.system(size: 18, weight: .medium))
                                 .foregroundColor(.white.opacity(0.6))
                             }
@@ -138,50 +118,48 @@ struct AtemuebungView: View {
                         .padding(.horizontal, 30).padding(.bottom, 160)
 
                 case .finished:
-                                    VStack(spacing: 0) {
-                                        Spacer().frame(height: 40)
-                                        Image("bloom")
-                                            .resizable()
-                                            .scaledToFit()
-                                            .frame(width: 270, height: 270)
-                                            .shadow(color: Color.blue.opacity(0.4), radius: 30)
-                                            .padding(.bottom, 30)
-                                        
-                                        // Hier wurde "Max" entfernt und alles in eine Zeile gepackt
-                                        Text("Gut gemacht!")
-                                            .font(.system(size: 42, weight: .bold))
-                                            .foregroundColor(.white)
-                                            .multilineTextAlignment(.center)
-                                            .padding(.bottom, 15)
-                                        
-                                        Text("Wie fühlst du dich jetzt?")
-                                            .font(.system(size: 20))
-                                            .foregroundColor(.white.opacity(0.6))
-                                            .padding(.bottom, 70)
-                                        
-                                        VStack(spacing: 20) {
-                                            Button(action: { withAnimation { selectedTab = "house" } }) {
-                                                Text("Viel besser")
-                                                    .font(.system(size: 18, weight: .medium))
-                                                    .foregroundColor(.white)
-                                                    .frame(maxWidth: .infinity)
-                                                    .frame(height: 65)
-                                                    .background(RoundedRectangle(cornerRadius: 35).stroke(Color.white.opacity(0.2), lineWidth: 1.5))
-                                            }
-                                            Button(action: { restart() }) {
-                                                Text("Noch etwas unruhig")
-                                                    .font(.system(size: 18, weight: .medium))
-                                                    .foregroundColor(.white)
-                                                    .frame(maxWidth: .infinity)
-                                                    .frame(height: 65)
-                                                    .background(RoundedRectangle(cornerRadius: 35).stroke(Color.white.opacity(0.2), lineWidth: 1.5))
-                                            }
-                                        }
-                                        .padding(.horizontal, 40)
-                                        
-                                        // Der flexible Spacer verhindert, dass das Layout über den Bildschirm hinausragt
-                                        Spacer()
-                                    }
+                    VStack(spacing: 0) {
+                        Spacer().frame(height: 40)
+                        Image("bloom")
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: 270, height: 270)
+                            .shadow(color: Color.blue.opacity(0.4), radius: 30)
+                            .padding(.bottom, 30)
+                        
+                        Text("Gut gemacht!")
+                            .font(.system(size: 42, weight: .bold))
+                            .foregroundColor(.white)
+                            .multilineTextAlignment(.center)
+                            .padding(.bottom, 15)
+                        
+                        Text("Wie fühlst du dich jetzt?")
+                            .font(.system(size: 20))
+                            .foregroundColor(.white.opacity(0.6))
+                            .padding(.bottom, 70)
+                        
+                        VStack(spacing: 20) {
+                            Button(action: { withAnimation { selectedTab = "house" } }) {
+                                Text("Viel besser")
+                                    .font(.system(size: 18, weight: .medium))
+                                    .foregroundColor(.white)
+                                    .frame(maxWidth: .infinity)
+                                    .frame(height: 65)
+                                    .background(RoundedRectangle(cornerRadius: 35).stroke(Color.white.opacity(0.2), lineWidth: 1.5))
+                            }
+                            Button(action: { restart() }) {
+                                Text("Noch etwas unruhig")
+                                    .font(.system(size: 18, weight: .medium))
+                                    .foregroundColor(.white)
+                                    .frame(maxWidth: .infinity)
+                                    .frame(height: 65)
+                                    .background(RoundedRectangle(cornerRadius: 35).stroke(Color.white.opacity(0.2), lineWidth: 1.5))
+                            }
+                        }
+                        .padding(.horizontal, 40)
+                        
+                        Spacer()
+                    }
                 }
             }
         }
@@ -197,7 +175,6 @@ struct AtemuebungView: View {
         }
     }
 
-    // MARK: - Logik
     private func startCountdownSequence() {
         withAnimation { exerciseState = .countdown }
         countdownValue = 3
@@ -250,7 +227,7 @@ struct AtemuebungView: View {
                 if remainingRounds == 0 { break }
                 await pause(2, text: "Pause", glow: false)
             } else {
-                try? await Task.sleep(nanoseconds: 200_000_000) // Warten bei Pause
+                try? await Task.sleep(nanoseconds: 200_000_000)
             }
         }
         
@@ -312,7 +289,6 @@ struct AtemuebungView: View {
     }
 }
 
-// MARK: - Subviews (Unverändert)
 struct BreathingCircleView: View {
     let arcAngle: Double; let showTopGlow: Bool; let counterText: String; let circleScale: CGFloat
     let lightBlue = Color(red: 47/255, green: 138/255, blue: 177/255)
