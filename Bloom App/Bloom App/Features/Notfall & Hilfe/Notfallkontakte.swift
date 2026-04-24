@@ -27,10 +27,10 @@ struct Notfallkontakte: View {
             
             VStack(spacing: 0) {
                 
-                // --- CUSTOM HEADER (Zentriert wie im Account-Screen) ---
+                
                 customHeader
                 
-                // --- TITEL BEREICH ---
+              
                 VStack(spacing: 15) {
                     Image(systemName: "phone.circle.fill")
                         .font(.system(size: 70))
@@ -50,7 +50,7 @@ struct Notfallkontakte: View {
                 .padding(.top, 10)
                 .padding(.bottom, 25)
                 
-                // MARK: - SCROLLBARER BEREICH
+           
                 ScrollView(.vertical, showsIndicators: false) {
                     VStack(spacing: 15) {
                         if manager.emergencyContacts.isEmpty {
@@ -78,7 +78,7 @@ struct Notfallkontakte: View {
                             }
                         }
                         
-                        // Hinzufügen Button
+                        
                         Button(action: { showAddSheet.toggle() }) {
                             HStack {
                                 Image(systemName: "plus.circle")
@@ -102,7 +102,7 @@ struct Notfallkontakte: View {
                 }
             }
             
-            // MARK: - FIXIERTE INFO-BOX
+           
             VStack {
                 Spacer()
                 HStack(alignment: .top, spacing: 15) {
@@ -123,7 +123,7 @@ struct Notfallkontakte: View {
                 .padding(.bottom, 20)
             }
         }
-        // Das hier entfernt den zweiten, automatischen Pfeil:
+        
         .navigationBarBackButtonHidden(true)
         .id(currentUserID)
         .onAppear {
@@ -141,7 +141,7 @@ struct Notfallkontakte: View {
         }
     }
     
-    // --- Korrigierte Header Komponente (Zentriert) ---
+   
     private var customHeader: some View {
         ZStack {
             HStack {
@@ -163,7 +163,7 @@ struct Notfallkontakte: View {
         .padding(.vertical, 15)
     }
     
-    // MARK: - Kontakt Zeile
+    
     struct ContactRow: View {
         let contact: EmergencyContact
         let accentBlue = Color(red: 55/255, green: 130/255, blue: 250/255)
@@ -210,7 +210,7 @@ struct Notfallkontakte: View {
         }
     }
     
-    // MARK: - AddContactSheet
+    
     struct AddContactSheet: View {
         @Environment(\.dismiss) var dismiss
         @State private var name = ""

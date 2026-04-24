@@ -6,7 +6,6 @@ import Combine
 struct Profil: View {
     @Binding var path: NavigationPath
     
-    // NEU: Status für die Abmelde-Warnung
     @State private var showLogoutAlert = false
     
     @EnvironmentObject var manager: DiaryManager
@@ -19,15 +18,12 @@ struct Profil: View {
         Auth.auth().currentUser?.uid ?? "Guest"
     }
     
-    // Diese Variable sorgt dafür, dass SwiftUI das Bild immer neu lädt,
-    // indem sie einen Zeitstempel an die URL anhängt.
     private var cacheBustingURL: URL? {
         guard !settings.profileImageURL.isEmpty, let url = URL(string: settings.profileImageURL) else { return nil }
         
         var components = URLComponents(url: url, resolvingAgainstBaseURL: true)
         var queryItems = components?.queryItems ?? []
         
-        // Verhindert, dass das alte Bild aus dem Cache geladen wird
         queryItems.removeAll(where: { $0.name == "t" })
         queryItems.append(URLQueryItem(name: "t", value: String(settings.lastImageUpdate)))
         
@@ -38,14 +34,11 @@ struct Profil: View {
     
     var body: some View {
         ZStack {
-            // Hintergrund
             Color(red: 10/255, green: 20/255, blue: 40/255).ignoresSafeArea()
             
             ScrollView(showsIndicators: false) {
                 VStack(spacing: 30) {
                     
-                    // --- 1. PROFIL HEADER ---
-                    // --- 1. PROFIL HEADER ---
                     VStack(spacing: 15) {
                         if let url = cacheBustingURL {
                             AsyncImage(url: url, transaction: Transaction(animation: .default)) { phase in
@@ -65,7 +58,7 @@ struct Profil: View {
                             .frame(width: 100, height: 100)
                             .clipShape(Circle())
                             .overlay(Circle().stroke(Color.white.opacity(0.1), lineWidth: 1))
-                            .id(settings.lastImageUpdate) // Zwingt die View zum Refresh
+                            .id(settings.lastImageUpdate)
                             
                         } else {
                             backupImageView
@@ -81,39 +74,36 @@ struct Profil: View {
                     
                     .padding(.top, 40)
                     
-                    // --- 2. SEKTION: BEI NOTFÄLLEN ---
-                                        VStack(alignment: .leading, spacing: 12) {
-                                            Text("BEI NOTFÄLLEN")
-                                                .font(.caption).fontWeight(.bold)
-                                                .foregroundColor(.white.opacity(0.5)).padding(.horizontal)
-                                            
-                                            VStack(spacing: 0) {
-                                                NavigationLink(destination: Notfallkontakte()) {
-                                                    ProfileRow(icon: "person.2.wave.2.fill", title: "Notfallkontakte", iconColor: .orange)
-                                                }
-                                            }
-                                            .background(Color.white.opacity(0.05))
-                                            .cornerRadius(20)
-                                        }
-                                        .padding(.horizontal)
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text("BEI NOTFÄLLEN")
+                            .font(.caption).fontWeight(.bold)
+                            .foregroundColor(.white.opacity(0.5)).padding(.horizontal)
+                        
+                        VStack(spacing: 0) {
+                            NavigationLink(destination: Notfallkontakte()) {
+                                ProfileRow(icon: "person.2.wave.2.fill", title: "Notfallkontakte", iconColor: .orange)
+                            }
+                        }
+                        .background(Color.white.opacity(0.05))
+                        .cornerRadius(20)
+                    }
+                    .padding(.horizontal)
 
-                                        // NEU: --- SEKTION: MEINE EINTRÄGE ---
-                                        VStack(alignment: .leading, spacing: 12) {
-                                            Text("MEIN TAGEBUCH")
-                                                .font(.caption).fontWeight(.bold)
-                                                .foregroundColor(.white.opacity(0.5)).padding(.horizontal)
-                                            
-                                            VStack(spacing: 0) {
-                                                NavigationLink(destination: BluehHistoryView()) {
-                                                    ProfileRow(icon: "book.closed.fill", title: "Blüh-Einträge ansehen", iconColor: .blue)
-                                                }
-                                            }
-                                            .background(Color.white.opacity(0.05))
-                                            .cornerRadius(20)
-                                        }
-                                        .padding(.horizontal)
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text("MEIN TAGEBUCH")
+                            .font(.caption).fontWeight(.bold)
+                            .foregroundColor(.white.opacity(0.5)).padding(.horizontal)
+                        
+                        VStack(spacing: 0) {
+                            NavigationLink(destination: BluehHistoryView()) {
+                                ProfileRow(icon: "book.closed.fill", title: "Blüh-Einträge ansehen", iconColor: .blue)
+                            }
+                        }
+                        .background(Color.white.opacity(0.05))
+                        .cornerRadius(20)
+                    }
+                    .padding(.horizontal)
                     
-                    // --- 3. SEKTION: ALLGEMEIN ---
                     VStack(alignment: .leading, spacing: 12) {
                         Text("ALLGEMEIN")
                             .font(.caption).fontWeight(.bold)
@@ -135,7 +125,6 @@ struct Profil: View {
                     }
                     .padding(.horizontal)
                     
-                    // --- 4. ABMELDEN BUTTON ---
                     Button(action: {
                         showLogoutAlert = true
                     }) {
@@ -193,8 +182,6 @@ struct Profil: View {
         db.collection("users").document(uid).addSnapshotListener { snapshot, error in
             if let data = snapshot?.data(), let urlString = data["profileImageURL"] as? String {
                 DispatchQueue.main.async {
-                    // Wir aktualisieren die URL und den Zeitstempel JEDES MAL,
-                    // wenn Firebase eine Änderung meldet.
                     self.settings.profileImageURL = urlString
                     self.settings.lastImageUpdate = Date().timeIntervalSince1970
                 }
@@ -202,12 +189,7 @@ struct Profil: View {
         }
     }
 }
-    
-    
-    
-    
-    
-// MARK: - ProfileRow
+
 struct ProfileRow: View {
     let icon: String
     let title: String
@@ -228,6 +210,7 @@ struct ProfileRow: View {
         .padding()
     }
 }
+
 #Preview {
     struct PreviewWrapper: View {
         @State private var path = NavigationPath()

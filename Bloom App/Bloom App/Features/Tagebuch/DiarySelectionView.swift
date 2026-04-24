@@ -1,13 +1,13 @@
 import SwiftUI
 
-// MARK: - DIARY SELECTION VIEW
+
 struct DiarySelectionView: View {
     @Environment(\.dismiss) var dismiss
     @Binding var path: NavigationPath
     
     var body: some View {
         ZStack {
-            // Hintergrund (Passend zum Homescreen)
+            
             LinearGradient(
                 colors: [
                     Color(red: 10/255, green: 20/255, blue: 40/255),
@@ -27,9 +27,10 @@ struct DiarySelectionView: View {
                 
                 Spacer()
                 
-                // Zwei 3D-Buttons nebeneinander
+              
+            
                 HStack(spacing: 25) {
-                    // 1. BLÜHTAGEBUCH
+
                     Button(action: {
                         UIImpactFeedbackGenerator(style: .medium).impactOccurred()
                         path.append("Bluehtagebuch")
@@ -43,7 +44,7 @@ struct DiarySelectionView: View {
                     }
                     .buttonStyle(DiaryButtonStyle())
                     
-                    // 2. NACHKLANG
+
                     Button(action: {
                         UIImpactFeedbackGenerator(style: .medium).impactOccurred()
                         path.append("Nachklang")
@@ -76,7 +77,7 @@ struct DiarySelectionView: View {
     }
 }
 
-// MARK: - ÜBERARBEITETE 3D KOMPONENTE (Small Version)
+
 struct SmallCircleSelection: View {
     let title: String
     let subtitle: String
@@ -87,20 +88,20 @@ struct SmallCircleSelection: View {
     
     var body: some View {
         ZStack {
-            // Aura Animation (wie beim Main Button)
+
             Circle()
                 .stroke(glowColor.opacity(0.3), lineWidth: 2)
                 .frame(width: 165, height: 165)
                 .scaleEffect(isPulsing ? 1.12 : 1.0)
                 .opacity(isPulsing ? 0 : 0.5)
             
-            // Hintergrund Glow
+
             Circle()
                 .fill(glowColor.opacity(0.12))
                 .frame(width: 180, height: 180)
                 .blur(radius: 15)
             
-            // Button Körper mit Gradient & Shadow
+
             Circle()
                 .fill(LinearGradient(
                     colors: [
@@ -125,7 +126,7 @@ struct SmallCircleSelection: View {
                         .offset(y: 1).padding(1)
                 )
             
-            // Content
+
             VStack(spacing: 6) {
                 Image(systemName: icon)
                     .font(.system(size: 38, weight: .light))
@@ -151,4 +152,4 @@ struct SmallCircleSelection: View {
     }
 }
 
-// --- Homescreen Code bleibt wie zuvor, nutzt aber jetzt diese Styles ---
+

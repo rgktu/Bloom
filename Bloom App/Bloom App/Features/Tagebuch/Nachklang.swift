@@ -2,14 +2,14 @@ import SwiftUI
 
 struct DiaryEntryView: View {
     @Environment(\.dismiss) var dismiss
-    // GEÄNDERT: Nutzt jetzt den globalen Manager anstatt ein lokales StateObject
+
     @EnvironmentObject var manager: DiaryManager
     
     @State private var currentStep = 1
     @State private var animateGradient = false
     @State private var contentOpacity: Double = 0
     
-    // MARK: - Daten-States
+    
     @State private var time = Date()
     @State private var location = ""
     @State private var locationCustom = ""
@@ -29,7 +29,7 @@ struct DiaryEntryView: View {
 
     var body: some View {
         ZStack {
-            // MARK: - Hintergrund
+
             ZStack {
                 Color(red: 0.03, green: 0.05, blue: 0.12)
                 Circle()
@@ -57,7 +57,7 @@ struct DiaryEntryView: View {
                     .padding(.top, 10)
                     .padding(.bottom, 20)
                 
-                // MARK: - Content
+
                 ZStack {
                     VStack {
                         Spacer()
@@ -134,7 +134,7 @@ struct DiaryEntryView: View {
         .onAppear { withAnimation(.easeIn(duration: 0.6)) { contentOpacity = 1 } }
     }
     
-    // MARK: - Logik
+
     private func saveAndDismiss() {
         let entry = DiaryEntry(
             date: time,
@@ -154,7 +154,7 @@ struct DiaryEntryView: View {
             duration: duration,
             realityCheck: realityCheck
         )
-        // Nutzt den globalen Manager zum Speichern
+
         manager.addEntry(entry)
         dismiss()
     }
@@ -212,7 +212,7 @@ struct DiaryEntryView: View {
     }
 }
 
-// MARK: - Hilfskomponenten (unverändert)
+
 struct StepContent<Content: View>: View {
     let title: String
     let content: Content

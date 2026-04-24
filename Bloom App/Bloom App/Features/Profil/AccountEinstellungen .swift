@@ -8,17 +8,14 @@ struct AccountEinstellungen: View {
     @EnvironmentObject var settings: UserSettings
     @Environment(\.dismiss) var dismiss
     
-    // MARK: - States
     @State private var selectedItem: PhotosPickerItem? = nil
     @State private var profileImage: UIImage? = nil
     @State private var isPasswordVisible: Bool = false
     
-    // Status-Meldungen für den User
     @State private var showAlert = false
     @State private var alertMessage = ""
     @State private var isSaving = false
     
-    // MARK: - Colors
     private let bgDark = Color(red: 10/255, green: 20/255, blue: 40/255)
     private let cardBlue = Color(red: 25/255, green: 31/255, blue: 50/255)
     private let accentBlue = Color(red: 55/255, green: 130/255, blue: 250/255)
@@ -30,7 +27,6 @@ struct AccountEinstellungen: View {
             VStack(spacing: 0) {
                 customHeader
                 
-            
                 ScrollView(showsIndicators: false) {
                     VStack(spacing: 30) {
                         profileSection
@@ -68,7 +64,6 @@ struct AccountEinstellungen: View {
             }
         }
         .navigationBarHidden(true)
-        // WICHTIG: Diese Logik hat gefehlt! Sie verarbeitet das ausgewählte Bild.
         .onChange(of: selectedItem) { oldValue, newItem in
             Task {
                 if let data = try? await newItem?.loadTransferable(type: Data.self),
@@ -85,9 +80,6 @@ struct AccountEinstellungen: View {
         }
     }
     
-    
-    
-
     private var customHeader: some View {
         ZStack {
             HStack {
@@ -95,7 +87,7 @@ struct AccountEinstellungen: View {
                     Image(systemName: "chevron.left")
                         .foregroundColor(.white)
                         .font(.system(size: 18, weight: .semibold))
-                        .padding(12) // Vergrößert den Klickbereich
+                        .padding(12)
                         .background(Circle().fill(Color.white.opacity(0.08)))
                 }
                 Spacer()
@@ -109,8 +101,6 @@ struct AccountEinstellungen: View {
         .padding(.vertical, 15)
     }
     
-    
-    // MARK: - Profile Image Section
     private var profileSection: some View {
         let isGuest = Auth.auth().currentUser?.isAnonymous ?? true
         
@@ -161,7 +151,6 @@ struct AccountEinstellungen: View {
         .disabled(isGuest || isSaving)
     }
 
-    // MARK: - Account Card
     private var accountCard: some View {
         let isGuest = Auth.auth().currentUser?.isAnonymous ?? true
         
@@ -219,7 +208,6 @@ struct AccountEinstellungen: View {
         .frame(height: 54)
     }
     
-    // MARK: - CLOUD LOGIK
     private func uploadProfileImage(uiImage: UIImage) {
         guard let uid = Auth.auth().currentUser?.uid,
               let imageData = uiImage.jpegData(compressionQuality: 0.5) else { return }

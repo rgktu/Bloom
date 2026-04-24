@@ -8,7 +8,6 @@
 import SwiftUI
 
 struct ResetPasswordView: View {
-    // WICHTIG: Erwartet jetzt den Pfad
     @Binding var path: NavigationPath
     
     @State private var newPass = ""
@@ -20,7 +19,6 @@ struct ResetPasswordView: View {
             Color(red: 13/255, green: 22/255, blue: 38/255).ignoresSafeArea()
             
             VStack(spacing: 25) {
-                // Header mit Zurück-Button
                 HStack {
                     Button(action: { dismiss() }) {
                         Image(systemName: "chevron.left")
@@ -48,11 +46,9 @@ struct ResetPasswordView: View {
                 .padding(.horizontal)
                 
                 Spacer()
-                
-                // Speicher-Button: Schließt alles und geht zurück zum Start
+
                 Button(action: {
-                    // Hier Passwort-Logik einfügen
-                    path = NavigationPath() // Setzt alles zurück auf Anfang
+                    path = NavigationPath()
                 }) {
                     Text("Speichern")
                         .font(.headline)
@@ -70,8 +66,6 @@ struct ResetPasswordView: View {
         .navigationBarHidden(true)
     }
 }
-
-// Preview für Xcode
 #Preview {
     ResetPasswordView(path: .constant(NavigationPath()))
 }

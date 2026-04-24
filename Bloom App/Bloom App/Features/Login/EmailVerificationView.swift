@@ -17,7 +17,7 @@ struct EmailVerificationView: View {
             Color(red: 13/255, green: 22/255, blue: 38/255).ignoresSafeArea()
             
             VStack(spacing: 30) {
-                // Illustration oder Icon
+
                 ZStack {
                     Circle()
                         .fill(Color.blue.opacity(0.1))
@@ -43,9 +43,9 @@ struct EmailVerificationView: View {
                 
                 Spacer()
                 
-                // Button um zum Login zu gehen
+
                 Button(action: {
-                    path = NavigationPath() // Zurück zum Start
+                    path = NavigationPath()
                 }) {
                     Text("Zum Login")
                         .font(.headline)
@@ -57,7 +57,7 @@ struct EmailVerificationView: View {
                 }
                 
                 Button(action: {
-                    // Logik für "E-Mail erneut senden"
+
                 }) {
                     Text("E-Mail nicht erhalten? Erneut senden")
                         .font(.footnote)

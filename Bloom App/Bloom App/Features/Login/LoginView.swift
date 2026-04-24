@@ -2,34 +2,34 @@ import SwiftUI
 import FirebaseAuth
 
 struct LoginView: View {
-    // MARK: - States
+
     @State private var email = ""
     @State private var passwort = ""
     
-    @State private var errorMessage = "" // Für Firebase-Fehler
-    @State private var isLoading = false // Zeigt Ladezustand an
+    @State private var errorMessage = ""
+    @State private var isLoading = false
     
     
     @Binding var path: NavigationPath
     
-    // Zugriff auf den globalen Login-Status
+
     @AppStorage("isLoggedIn") private var isLoggedIn: Bool = false
     @EnvironmentObject var settings: UserSettings
-    @EnvironmentObject var mediaManager: MediaManager // Diese Zeile hinzufügen
+    @EnvironmentObject var mediaManager: MediaManager
     
-    // Validierung: Check, ob Felder gefüllt sind und nicht gerade geladen wird
+
     var isFormValid: Bool {
         return email.contains("@") && passwort.count >= 6 && !isLoading
     }
     
     var body: some View {
         ZStack {
-            // Hintergrundfarbe passend zum Bloom-Look
+
             Color(red: 13/255, green: 22/255, blue: 38/255)
                 .ignoresSafeArea()
             
             VStack(spacing: 0) {
-                // Zurück-Button (oben links)
+
                 HStack {
                     Button(action: {
                         if !path.isEmpty {
@@ -49,7 +49,7 @@ struct LoginView: View {
                 ScrollView(showsIndicators: false) {
                     VStack(alignment: .leading, spacing: 30) {
                         
-                        // Header
+
                         VStack(alignment: .leading, spacing: 8) {
                             Text("Willkommen zurück")
                                 .font(.system(size: 34, weight: .bold))
@@ -60,7 +60,7 @@ struct LoginView: View {
                         }
                         .padding(.top, 20)
                         
-                        // Eingabefelder
+
                         VStack(spacing: 20) {
                             BloomInputField(label: "E-MAIL", placeholder: "Deine E-Mail Adresse", text: $email)
                                 .keyboardType(.emailAddress)
@@ -70,14 +70,14 @@ struct LoginView: View {
                                 BloomInputField(label: "PASSWORT", placeholder: "********", text: $passwort, isSecure: true)
                                 
                                 Button("Passwort vergessen?") {
-                                    path.append("forgotPassword") // Stellt sicher, dass "forgotPassword" in deinem NavigationStack registriert ist
+                                    path.append("forgotPassword")
                                 }
                                 .font(.caption)
                                 .foregroundColor(.blue)
                             }
                         }
                         
-                        // Fehlermeldung Anzeige
+
                         if !errorMessage.isEmpty {
                             HStack(alignment: .top, spacing: 8) {
                                 Image(systemName: "exclamationmark.circle.fill")
@@ -95,7 +95,7 @@ struct LoginView: View {
                     .padding(.horizontal, 25)
                 }
                 
-                // Button Bereich unten
+
                 VStack(spacing: 16) {
                     Button(action: {
                         login()
@@ -138,14 +138,14 @@ struct LoginView: View {
         }
         .navigationBarHidden(true)
     }
-    // MARK: - Login Logik
+
     private func login() {
         withAnimation { errorMessage = "" }
         isLoading = true
         
         AuthManager.shared.loginUser(email: email, password: passwort) { success, error in
             if success {
-                // Nutzer-ID sicher abrufen
+
                 guard let uid = AuthManager.shared.currentUser?.uid else {
                     self.isLoading = false
                     self.isLoggedIn = true
@@ -153,30 +153,30 @@ struct LoginView: View {
                     return
                 }
 
-                // Alle Daten laden (Name, Profilbild-URL, Sounds etc.)
+
                 AuthManager.shared.fetchFullUserData(uid: uid) { userData in
                     DispatchQueue.main.async {
-                        // ... innerhalb von AuthManager.shared.fetchFullUserData ...
+                      
                         if let data = userData {
                             settings.name = data["name"] as? String ?? "Benutzer"
                             settings.email = email
                             settings.profileImageURL = data["profileImageURL"] as? String ?? ""
                             
-                            // JETZT AKTIVIEREN:
+
                             mediaManager.loadAllMedia()
                         }
 
                         self.isLoading = false
-                        self.isLoggedIn = true // Erst hier umschalten, wenn Daten da sind
-                        self.path = NavigationPath() // Navigation zurücksetzen
+                        self.isLoggedIn = true
+                        self.path = NavigationPath()
                     }
                 }
             } else {
-                // Fehlerbehandlung
+              
                 DispatchQueue.main.async {
                     self.isLoading = false
                     
-                    // Unterstützt sowohl Error als auch String als Fehlertyp
+                   
                     let message: String? = {
                         if let err = error as? Error {
                             return err.localizedDescription
@@ -204,7 +204,7 @@ struct LoginView: View {
             }
         }
     }
-    // Preview für Xcode
+    
     struct LoginView_Previews: PreviewProvider {
         static var previews: some View {
             LoginView(path: .constant(NavigationPath()))

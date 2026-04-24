@@ -1,4 +1,4 @@
-// Code 2 
+
 
 import SwiftUI
 
@@ -15,7 +15,7 @@ struct ArmePaketView: View {
     private let blue = Color(red: 47/255, green: 138/255, blue: 177/255)
     private let bg = Color(red: 10/255, green: 20/255, blue: 40/255)
 
-    // Intro
+    
     private let peekStart = 0.0
     private let peekEnd = 2.4
     private let firstBubbleStart = 0.8
@@ -29,19 +29,19 @@ struct ArmePaketView: View {
     private let countdownStart = 17.8
     private let countdownEnd = 20.8
 
-    // Übung 1: Arme kreisen
+    
     private let armCircleCountdownDuration = 20.8
     private let armCircleForwardRounds = 8
     private let armCircleBackwardRounds = 8
     private let armCircleSecondsPerCircle = 3.4
     private let armCirclePauseBetweenDirections = 2.0
 
-    // Übung 2: Arm vor der Brust dehnen
+    
     private let armStretchCountdownDuration = 3.0
     private let armStretchHoldDuration = 10.0
     private let armStretchSwitchPause = 2.0
 
-    // Übung 3: Arme über dem Kopf dehnen
+   
     private let overHeadCountdownDuration = 3.0
     private let overHeadHoldDuration = 10.0
     private let overHeadSwitchPause = 2.0
@@ -640,7 +640,7 @@ struct ArmePaketView: View {
     ) -> some View {
         VStack(spacing: 12) {
             
-            // Mitte: Neu Button
+            
             Button(action: restartAction) {
                 Text("Neu")
                     .font(.subheadline.weight(.semibold))
@@ -652,7 +652,8 @@ struct ArmePaketView: View {
                     )
             }
 
-            // Unten: Zurück / Überspringen
+            
+        
             HStack {
                 Button(action: backAction) {
                     HStack(spacing: 5) {
@@ -679,7 +680,7 @@ struct ArmePaketView: View {
             .padding(.horizontal, 24)
             
         }
-        .padding(.bottom, 20) // Abstand zum Screenrand
+        .padding(.bottom, 20)
     }
 
     private func adjustedElapsed(at currentDate: Date) -> Double {
@@ -712,7 +713,7 @@ struct ArmePaketView: View {
         totalPausedTime = 0
     }
 
-    // MARK: Intro helpers
+    
 
     private func bubbleText(for t: Double) -> String? {
         if t >= firstBubbleStart && t < firstBubbleEnd {
@@ -808,7 +809,7 @@ struct ArmePaketView: View {
         return 0.10
     }
 
-    // MARK: Übung 1 helpers
+
 
     private func armCircleForwardTotal() -> Double {
         Double(armCircleForwardRounds) * armCircleSecondsPerCircle
@@ -890,7 +891,7 @@ struct ArmePaketView: View {
         return 1.0
     }
 
-    // MARK: Übung 2 helpers
+    
 
     private func armStretchLeftStart() -> Double { armStretchCountdownDuration }
     private func armStretchLeftEnd() -> Double { armStretchLeftStart() + armStretchHoldDuration }
@@ -971,7 +972,7 @@ struct ArmePaketView: View {
         return 0.10
     }
 
-    // MARK: Übung 3 helpers
+    
 
     private func overHeadLeftStart() -> Double { overHeadCountdownDuration }
     private func overHeadLeftEnd() -> Double { overHeadLeftStart() + overHeadHoldDuration }

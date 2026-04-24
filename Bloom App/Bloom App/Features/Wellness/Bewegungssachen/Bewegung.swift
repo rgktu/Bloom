@@ -12,7 +12,7 @@ struct Bewegung: View {
             switch exerciseState {
             case .ready:
                 VStack(spacing: 0) {
-                    // Benutze einen Spacer statt festem Padding für oben
+                    
                     Spacer().frame(height: 30)
                     
                     Text("Tägliche Bewegung")
@@ -44,16 +44,16 @@ struct Bewegung: View {
                 }
                 
             case .active:
-                // Hier übergeben wir die Logik, was passieren soll, wenn "Abbrechen" gedrückt wird
+                
                 MasterView(onCancelAll: {
                     withAnimation {
-                        exerciseState = .ready // Setzt den Status zurück auf den Startbildschirm
+                        exerciseState = .ready
                     }
                 })
                 .transition(.opacity)
             }
         }
-        .navigationBarHidden(true) // Verhindert, dass oben Platz für einen Titel reserviert wird
+        .navigationBarHidden(true) 
     }
 }
 #Preview {

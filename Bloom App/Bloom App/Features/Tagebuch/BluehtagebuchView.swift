@@ -2,7 +2,7 @@ import SwiftUI
 
 struct DiaryView: View {
     
-    @EnvironmentObject var manager: DiaryManager // Damit greifst du auf den globalen Manager zu
+    @EnvironmentObject var manager: DiaryManager
     @Environment(\.dismiss) var dismiss
     @State private var animateGradient = false
     @State private var currentStep = 1
@@ -15,30 +15,30 @@ struct DiaryView: View {
     
     
     let allQuestions = [
-            // Fokus: Dankbarkeit & Positives
+          
             "Wofür bist du heute besonders dankbar?",
             "Was war der schönste Moment deines Tages?",
             "Was hat dich heute zum Lächeln gebracht?",
             
-            // Fokus: Self-Care & Achtsamkeit
+         
             "Was hast du heute nur für dich selbst getan?",
             "Wie hast du heute für deinen Körper gesorgt?",
             "Welche Begegnung oder welches Gespräch tat dir heute gut?",
             
-            // Fokus: Reflexion & Wachstum
+          
             "Worauf bist du heute stolz (auch wenn es eine Kleinigkeit ist)?",
             "Was hat dir heute Energie gegeben?",
             "Gibt es etwas, das du heute gerne loslassen möchtest?",
             "Welcher Gedanke hat dich heute am meisten begleitet?",
             
-            // Fokus: Kreativ / Abschluss
+        
             "Wenn der heutige Tag ein Buchkapitel wäre, wie hieße es?",
             "Was nimmst du als Erkenntnis aus dem heutigen Tag mit?"
         ]
 
     var body: some View {
         ZStack {
-            // DEIN ORIGINALES DESIGN (Farben & Animation)
+           
             ZStack {
                 Color(red: 0.03, green: 0.05, blue: 0.12)
                 Circle()
@@ -62,7 +62,7 @@ struct DiaryView: View {
             }
 
             VStack(spacing: 0) {
-                // HEADER (Jetzt mit mehr Platz zum Rand)
+            
                 headerView
                     .padding(.horizontal, 25)
                     .padding(.top, 10)
@@ -87,13 +87,13 @@ struct DiaryView: View {
                                             .foregroundColor(.white)
                                             .padding(20)
                                             .frame(maxWidth: .infinity, alignment: .leading)
-                                            // Runder & ohne ekligen Rahmen
+
                                             .background(RoundedRectangle(cornerRadius: 25, style: .continuous).fill(Color.white.opacity(0.07)))
                                     }
                                 }
                                 
                                 HStack(spacing: 20) {
-                                    // DEIN ORIGINALER ZUFALLS-BUTTON
+                                    
                                     Button(action: {
                                         withAnimation(.easeInOut) { refreshPrompts() }
                                     }) {
@@ -144,7 +144,6 @@ struct DiaryView: View {
         randomPrompts = Array(allQuestions.shuffled().prefix(3))
     }
 
-    // EDITOR SCREEN (Jetzt optimiert zum Schreiben)
     private func editorScreen(title: String, text: Binding<String>, onNext: @escaping () -> Void) -> some View {
         VStack(alignment: .leading, spacing: 15) {
             Text(title)
@@ -152,7 +151,7 @@ struct DiaryView: View {
                 .foregroundColor(.white)
                 .padding(.horizontal, 25)
             
-            // TextEditor ohne hässlichen Rahmen, weiche Ecken
+            
             TextEditor(text: text)
                 .scrollContentBackground(.hidden)
                 .padding(20)
@@ -218,9 +217,9 @@ struct DiaryView: View {
             Spacer()
             
             Button("Fertig") {
-                            // Hier werden die Daten jetzt SAUBER getrennt an den Manager übergeben!
+                            
                             manager.addBluehEntry(
-                                mood: 5.0, // Falls du später einen Stimmungsslider hast, kannst du den hier einbauen
+                                mood: 5.0,
                                 promptQuestion: selectedPrompt,
                                 promptAnswer: promptAnswer,
                                 freeText: freeJournalText

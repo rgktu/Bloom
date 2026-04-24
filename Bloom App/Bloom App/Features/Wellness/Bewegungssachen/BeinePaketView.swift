@@ -1,4 +1,3 @@
-// Code 4 
 
 import SwiftUI
 
@@ -15,7 +14,6 @@ struct BeinePaketView: View {
     private let blue = Color(red: 47/255, green: 138/255, blue: 177/255)
     private let bg = Color(red: 10/255, green: 20/255, blue: 40/255)
 
-    // Intro-Timing
     private let peekStart = 0.0
     private let peekEnd = 2.6
     private let firstBubbleStart = 0.8
@@ -31,19 +29,19 @@ struct BeinePaketView: View {
     private let countdownStart = 15.8
     private let countdownEnd = 18.8
 
-    // Übung 1: Knie heben
+    
     private let kneeLiftCountdownDuration = 18.8
     private let kneeLiftLeftRounds = 8
     private let kneeLiftRightRounds = 8
     private let kneeLiftSecondsPerRep = 2.0
     private let kneeLiftPauseBetweenSides = 2.0
 
-    // Übung 2: Bein nach hinten dehnen
+
     private let quadStretchCountdownDuration = 3.0
     private let quadStretchHoldDuration = 10.0
     private let quadStretchSwitchPause = 2.0
 
-    // Übung 3: Fußgelenke kreisen
+    
     private let ankleCircleCountdownDuration = 3.0
     private let ankleCircleLeftRounds = 8
     private let ankleCircleRightRounds = 8
@@ -770,8 +768,7 @@ struct BeinePaketView: View {
         totalPausedTime = 0
     }
 
-    // MARK: Intro Helpers
-
+   
     private func introBubbleText(for t: Double) -> String? {
         if t >= firstBubbleStart && t < firstBubbleEnd {
             return "Ich hoffe, es geht dir gut.\nSchritt für Schritt schaffen wir es\nauch heute durch diese Übungen."
@@ -830,7 +827,7 @@ struct BeinePaketView: View {
         return 0.10
     }
 
-    // MARK: Übung 1 Helpers
+   
 
     private func kneeLiftLeftTotal() -> Double {
         Double(kneeLiftLeftRounds) * kneeLiftSecondsPerRep
@@ -918,7 +915,7 @@ struct BeinePaketView: View {
         return 1.0
     }
 
-    // MARK: Übung 2 Helpers
+    
 
     private func quadStretchLeftStart() -> Double { quadStretchCountdownDuration }
     private func quadStretchLeftEnd() -> Double { quadStretchLeftStart() + quadStretchHoldDuration }
@@ -999,7 +996,7 @@ struct BeinePaketView: View {
         return 0.10
     }
 
-    // MARK: Übung 3 Helpers
+
 
     private func ankleCircleLeftTotal() -> Double {
         Double(ankleCircleLeftRounds) * ankleCircleSecondsPerCircle

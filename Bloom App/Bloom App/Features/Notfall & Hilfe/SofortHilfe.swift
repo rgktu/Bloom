@@ -1,11 +1,3 @@
-//
-//  SofortHilfe.swift
-//  Bloom App
-//
-//  Created by TA613 on 11.02.26.
-//
-
-
 import SwiftUI
 
 struct SofortHilfe: View {
@@ -13,22 +5,18 @@ struct SofortHilfe: View {
     
     var body: some View {
         ZStack {
-            // Hintergrund-Farbe passend zum Bloom-Design
             Color(red: 10/255, green: 20/255, blue: 40/255)
                 .ignoresSafeArea()
             
             VStack(spacing: 25) {
-                // Icon Bereich
                 Image(systemName: "bell.badge.fill")
                     .font(.system(size: 60))
                     .foregroundColor(.blue)
                 
-                // Titel
                 Text("Sofort-Hilfe")
                     .font(.title.bold())
                     .foregroundColor(.white)
                 
-                // Content Bereich
                 VStack(spacing: 15) {
                     Text("In Bearbeitung")
                         .font(.headline)
@@ -41,7 +29,6 @@ struct SofortHilfe: View {
                         .padding(.horizontal, 30)
                 }
                 
-                // Professioneller Lade-Indikator
                 ProgressView()
                     .tint(.white)
                     .scaleEffect(1.2)

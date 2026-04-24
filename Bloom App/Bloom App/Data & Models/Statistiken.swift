@@ -1,7 +1,6 @@
 import SwiftUI
 
 struct Statistiken: View {
-    // Greift jetzt auf den globalen Manager aus Bloom_AppApp zu
     @EnvironmentObject var manager: DiaryManager
     
     let darkBG = Color(red: 0.03, green: 0.05, blue: 0.12)
@@ -10,7 +9,6 @@ struct Statistiken: View {
         ZStack {
             darkBG.ignoresSafeArea()
             
-            // Hintergrund-Glow
             Circle()
                 .fill(Color.blue.opacity(0.1))
                 .frame(width: 400)
@@ -20,7 +18,6 @@ struct Statistiken: View {
             ScrollView(showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 35) {
                     
-                    // HEADER
                     HStack(alignment: .top) {
                         VStack(alignment: .leading, spacing: 4) {
                             Text("NACHKLANG ANALYSE")
@@ -38,7 +35,6 @@ struct Statistiken: View {
                     .padding(.horizontal, 25)
                     .padding(.top, 20)
                     
-                    // MARK: - ZEN SYMPTOM CLOUD (Echte % aus Schritt 7)
                     VStack(alignment: .leading, spacing: 10) {
                         Text("SYMPTOME")
                             .font(.system(size: 12, weight: .bold))
@@ -49,25 +45,18 @@ struct Statistiken: View {
                             .frame(height: 200)
                     }
                     
-                    // MARK: - TOP 2 ANALYSE (Alle Kategorien aus deinem Flow)
                     VStack(alignment: .leading, spacing: 40) {
                         
-                        // Schritt 4: Tätigkeit
                         StatGroup(title: "TÄTIGKEITEN", data: calculateTopTwo(for: \.activity))
                         
-                        // Schritt 2: Orte
                         StatGroup(title: "HÄUFIGSTE ORTE", data: calculateTopTwo(for: \.location))
                         
-                        // Schritt 3: Begleitung
                         StatGroup(title: "UMFELD", data: calculateTopTwo(for: \.company))
                         
-                        // Schritt 6: Erster Auslöser
                         StatGroup(title: "ERSTE ANZEICHEN", data: calculateTopTwo(for: \.firstNotice))
                         
-                        // Schritt 10: Verhalten
                         StatGroup(title: "REAKTIONEN", data: calculateTopTwo(for: \.reaction))
                         
-                        // Schritt 1: Zeit-Analyse (Berechnet aus dem Date-Objekt)
                         StatGroup(title: "TAGESZEIT", data: calculateTimeStats())
                     }
                     .padding(.horizontal, 25)
@@ -78,7 +67,6 @@ struct Statistiken: View {
         }
     }
     
-    // MARK: - ECHTE TOP 2 LOGIK
     func calculateTopTwo(for keyPath: KeyPath<DiaryEntry, String>) -> [(name: String, count: Int, ratio: Double)] {
         let dict = Dictionary(grouping: manager.entries, by: { $0[keyPath: keyPath] })
             .filter { !$0.key.isEmpty && $0.key != "Etwas anderes" && $0.key != "Anderer Ort" }
@@ -92,7 +80,6 @@ struct Statistiken: View {
         return sorted.prefix(2).map { (name: $0.name, count: $0.count, ratio: Double($0.count) / maxCount) }
     }
     
-    // Spezielle Logik für Schritt 1 (Uhrzeit)
     func calculateTimeStats() -> [(name: String, count: Int, ratio: Double)] {
         let hours = manager.entries.map { Calendar.current.component(.hour, from: $0.date) }
         var periods = ["Morgens": 0, "Mittags": 0, "Abends": 0, "Nachts": 0]
@@ -112,8 +99,6 @@ struct Statistiken: View {
     }
 }
 
-// MARK: - SUBVIEWS (Cloud & Group)
-// Hier die ZenCloudView und StatGroup aus dem vorherigen Code einfügen...
 struct ZenCloudView: View {
     let entries: [DiaryEntry]
     
@@ -162,13 +147,11 @@ struct ZenElement: View {
                 .font(.system(size: 12))
                 .foregroundColor(.gray)
         }
-        // Statische Verteilung basierend auf Index für Ordnung
         .position(x: bounds.width * (index == 0 ? 0.5 : (index % 2 == 0 ? 0.25 : 0.75)),
                   y: bounds.height * (index == 0 ? 0.5 : (index < 3 ? 0.25 : 0.75)))
         .offset(y: yOffset)
         .opacity(opacity)
         .onAppear {
-            // Extrem langsame, beruhigende Animation
             withAnimation(.easeInOut(duration: Double.random(in: 4...6)).repeatForever(autoreverses: true)) {
                 yOffset = 15
                 opacity = 1.0
@@ -177,7 +160,6 @@ struct ZenElement: View {
     }
 }
 
-// MARK: - Design-orientierte Balken
 struct StatGroup: View {
     let title: String
     let data: [(name: String, count: Int, ratio: Double)]
@@ -226,11 +208,8 @@ struct StatGroup: View {
     }
 }
 
-// Hilfsextension
 extension View {
     func center() -> some View {
         self.frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
-
-

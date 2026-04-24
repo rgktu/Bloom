@@ -4,37 +4,32 @@ import UniformTypeIdentifiers
 import PhotosUI
 
 struct Beruhigung: View {
-    // MARK: - States & Environment
+    
     @Environment(\.dismiss) var dismiss
-    @EnvironmentObject var mediaManager: MediaManager // NEU: Zugriff auf permanenten Speicher
+    @EnvironmentObject var mediaManager: MediaManager
     @EnvironmentObject var settings: UserSettings
     
     @State private var selectedCategory = "Atem"
     @StateObject private var audioManager = AudioManager()
     
-    // States für Datei-Import
     @State private var showFilePicker = false
     @State private var selectedItems: [PhotosPickerItem] = []
     
-    // NEU: States für das Löschen von Dateien
     @State private var itemToDelete: UserMedia?
     @State private var showDeleteAlert = false
     
-    // States für die Alben & Vollbild-Swipe
     @State private var selectedAlbum: String? = nil
     @State private var isFullScreen: Bool = false
     @State private var fullScreenIndex: Int = 0
     @State private var fullScreenImages: [Image] = []
     
-    // Hilfs-States für flüssiges Spulen
     @State private var isDraggingSlider = false
     @State private var dragTime: Double = 0
     
-    // Ersetze/Ergänze diese Zeilen:
-    @State private var fullScreenMedia: [UserMedia] = [] // Die Liste der Medien für das Vollbild
-    
+    @State private var fullScreenMedia: [UserMedia] = []
+
     let categories = ["Atem", "Sounds", "Bilder"]
-    
+
     let tracks = [
         Sound(title: "Meeresrauschen", subtitle: "Sanfte Wellen", fileName: "ocean", icon: "waveform"),
         Sound(title: "Regen", subtitle: "Beruhigend • Schlaf", fileName: "rain", icon: "cloud.rain"),
@@ -42,28 +37,24 @@ struct Beruhigung: View {
         Sound(title: "Lagerfeuer", subtitle: "Wald • Knistern", fileName: "fire", icon: "flame.fill"),
         Sound(title: "Glockenspiel", subtitle: "Bambus • Meditation", fileName: "chimes", icon: "bell.fill")
     ]
-    
-    // Kombiniert vorgefertigte und eigene Sounds für den Player
+
     var allAvailableSounds: [Sound] {
         let customSounds = mediaManager.savedSounds.map { media in
             Sound(title: media.title, subtitle: "Eigene Datei", fileName: "", icon: "music.note", fileURL: mediaManager.url(for: media))
         }
         return tracks + customSounds
     }
-    
-    // MARK: - Main View
+
     var body: some View {
         ZStack(alignment: .bottom) {
             Color(red: 10/255, green: 15/255, blue: 25/255).ignoresSafeArea()
             
             VStack(spacing: 0) {
-                // Header und Kategorien nur anzeigen, wenn KEIN Album ausgewählt ist
                 if selectedAlbum == nil {
                     headerView
                     categoryScrollView
                 }
                 
-                // Haupt-ScrollView
                 ScrollView(showsIndicators: false) {
                     VStack(spacing: 25) {
                         if selectedCategory == "Atem" {
@@ -81,22 +72,18 @@ struct Beruhigung: View {
                 }
             }
             
-            // MARK: SMOOTH MINI PLAYER
             if audioManager.currentSound != nil {
                 smoothMiniPlayer
             }
             
-            // MARK: VOLLBILD ANSICHT
             if isFullScreen {
                 fullScreenImageView()
             }
         }
         .navigationBarBackButtonHidden(isFullScreen || selectedAlbum != nil)
         
-        // MARK: - Import von Audiodateien
         .fileImporter(isPresented: $showFilePicker, allowedContentTypes: [.mp3], allowsMultipleSelection: false) { result in
             if case .success(let urls) = result, let url = urls.first {
-                // Wichtig: Zugriff auf externe Dateien anfordern
                 if url.startAccessingSecurityScopedResource() {
                     let title = url.deletingPathExtension().lastPathComponent
                     mediaManager.saveMedia(url: url, title: title, type: .sound, isGuest: Auth.auth().currentUser?.isAnonymous ?? true)
@@ -105,7 +92,6 @@ struct Beruhigung: View {
             }
         }
         
-        // MARK: - Lösch-Bestätigung (Alert)
         .alert("Datei endgültig löschen?", isPresented: $showDeleteAlert) {
             Button("Abbrechen", role: .cancel) { itemToDelete = nil }
             Button("Löschen", role: .destructive) {
@@ -113,7 +99,6 @@ struct Beruhigung: View {
                     withAnimation { mediaManager.deleteMedia(item) }
                     itemToDelete = nil
                     
-                    // Falls der gelöschte Sound gerade spielt, stoppe ihn
                     if let current = audioManager.currentSound, current.title == item.title {
                         audioManager.playPause()
                         audioManager.currentSound = nil
@@ -124,11 +109,9 @@ struct Beruhigung: View {
             Text("Möchtest du diese eigene Datei vom Gerät entfernen? Dies kann nicht rückgängig gemacht werden.")
         }
     }
-    
-    // MARK: - Smooth Player View (Unverändert)
+
     private var smoothMiniPlayer: some View {
         VStack(spacing: 0) {
-            // 1. OBEN: Infos und Steuerung
             HStack(spacing: 15) {
                 ZStack {
                     RoundedRectangle(cornerRadius: 14)
@@ -179,7 +162,6 @@ struct Beruhigung: View {
             .padding(.horizontal, 20)
             .padding(.top, 20)
             
-            // 2. UNTEN: Smooth Timeline
             VStack(spacing: 6) {
                 Slider(value: Binding(
                     get: { isDraggingSlider ? dragTime : audioManager.currentTime },
@@ -220,7 +202,6 @@ struct Beruhigung: View {
         .animation(.spring(response: 0.5, dampingFraction: 0.8), value: audioManager.currentSound)
     }
 
-    // MARK: - Sections & Helpers
     private var headerView: some View {
         HStack {
             Text("Beruhigung").font(.system(size: 34, weight: .bold)).foregroundColor(.white)
@@ -265,7 +246,6 @@ struct Beruhigung: View {
 
     private var soundSection: some View {
         VStack(spacing: 15) {
-            // Vorgefertigte Sounds
             sectionTitle("Deine Playlist")
             ForEach(tracks) { track in
                 SoundRow(track: track, isPlaying: audioManager.currentSound?.id == track.id && audioManager.isPlaying)
@@ -275,7 +255,6 @@ struct Beruhigung: View {
                     }
             }
             
-            // Eigene Sounds aus dem MediaManager
             if !mediaManager.savedSounds.isEmpty {
                 sectionTitle("Eigene (Gedrückt halten zum Löschen)")
                     .font(.caption)
@@ -290,7 +269,6 @@ struct Beruhigung: View {
                             audioManager.currentTime = 0
                             audioManager.startPlayer(sound: track)
                         }
-                        // LÖSCH-GESTE
                         .onLongPressGesture {
                             itemToDelete = media
                             showDeleteAlert = true
@@ -309,143 +287,126 @@ struct Beruhigung: View {
         }
     }
 
-    // MARK: - BILDER SECTION (ALBEN WIEDERHERGESTELLT)
-        private var bilderSection: some View {
-            VStack(spacing: 20) {
-                if let album = selectedAlbum {
-                    // --- 1. HEADER (Zurück-Button & Titel) ---
-                    HStack {
-                        Button(action: { withAnimation(.spring()) { selectedAlbum = nil } }) {
-                            HStack(spacing: 8) {
-                                Image(systemName: "chevron.left")
-                                Text("Zurück")
-                            }
-                            .foregroundColor(.blue)
+    private var bilderSection: some View {
+        VStack(spacing: 20) {
+            if let album = selectedAlbum {
+                HStack {
+                    Button(action: { withAnimation(.spring()) { selectedAlbum = nil } }) {
+                        HStack(spacing: 8) {
+                            Image(systemName: "chevron.left")
+                            Text("Zurück")
                         }
-                        Spacer()
-                        Text(album).font(.headline).foregroundColor(.white)
-                        Spacer()
-                        Text("Zurück").opacity(0).disabled(true)
+                        .foregroundColor(.blue)
                     }
-                    .padding(.bottom, 10)
+                    Spacer()
+                    Text(album).font(.headline).foregroundColor(.white)
+                    Spacer()
+                    Text("Zurück").opacity(0).disabled(true)
+                }
+                .padding(.bottom, 10)
 
-                    // --- 2. DAS GRID (Eigene oder Kategorie-Bilder) ---
-                    LazyVGrid(columns: [GridItem(.flexible(), spacing: 15), GridItem(.flexible(), spacing: 15)], spacing: 15) {
-                        if album == "Eigene" {
-                            // DEINE LOGIK FÜR EIGENE BILDER
-                            ForEach(Array(mediaManager.savedImages.enumerated()), id: \.element.id) { index, media in
-                                let mediaUrl = mediaManager.url(for: media)
-                                
-                                Group {
-                                    if media.fileName.hasPrefix("http") {
-                                        // Cloudinary/Web Bild
-                                        AsyncImage(url: mediaUrl) { phase in
-                                            if let image = phase.image {
-                                                image.resizable().scaledToFill()
-                                            } else {
-                                                Color.white.opacity(0.1)
-                                            }
+                LazyVGrid(columns: [GridItem(.flexible(), spacing: 15), GridItem(.flexible(), spacing: 15)], spacing: 15) {
+                    if album == "Eigene" {
+                        ForEach(Array(mediaManager.savedImages.enumerated()), id: \.element.id) { index, media in
+                            let mediaUrl = mediaManager.url(for: media)
+                            
+                            Group {
+                                if media.fileName.hasPrefix("http") {
+                                    AsyncImage(url: mediaUrl) { phase in
+                                        if let image = phase.image {
+                                            image.resizable().scaledToFill()
+                                        } else {
+                                            Color.white.opacity(0.1)
                                         }
-                                    } else {
-                                        // Dein lokaler Thumbnail-Loader
-                                        LocalImageThumbnail(url: mediaUrl)
                                     }
+                                } else {
+                                    LocalImageThumbnail(url: mediaUrl)
                                 }
+                            }
+                            .frame(minWidth: 0, maxWidth: .infinity, minHeight: 180, maxHeight: 180)
+                            .clipShape(RoundedRectangle(cornerRadius: 18))
+                            .onTapGesture {
+                                fullScreenImages = []
+                                fullScreenMedia = mediaManager.savedImages
+                                fullScreenIndex = index
+                                withAnimation(.spring()) { isFullScreen = true }
+                            }
+                            .onLongPressGesture {
+                                itemToDelete = media
+                                showDeleteAlert = true
+                            }
+                        }
+                    } else {
+                        let albumImages = galleryImages.filter { $0.category == album }
+                        ForEach(Array(albumImages.enumerated()), id: \.element.id) { index, gImg in
+                            Image(gImg.imageName)
+                                .resizable()
+                                .scaledToFill()
                                 .frame(minWidth: 0, maxWidth: .infinity, minHeight: 180, maxHeight: 180)
                                 .clipShape(RoundedRectangle(cornerRadius: 18))
                                 .onTapGesture {
-                                    // Alte Image-Liste leeren, damit es keine Konflikte gibt
-                                    fullScreenImages = []
-                                    
-                                    // Die neue UserMedia-Liste befüllen
-                                    fullScreenMedia = mediaManager.savedImages
+                                    fullScreenMedia = []
+                                    fullScreenImages = albumImages.map { Image($0.imageName) }
                                     fullScreenIndex = index
                                     withAnimation(.spring()) { isFullScreen = true }
                                 }
-                                .onLongPressGesture {
-                                    itemToDelete = media
-                                    showDeleteAlert = true
-                                }
-                            }
-                        } else {
-                            // DEINE ALTEN KATEGORIE-BILDER (Wald, Sommer, Nacht)
-                            let albumImages = galleryImages.filter { $0.category == album }
-                            ForEach(Array(albumImages.enumerated()), id: \.element.id) { index, gImg in
-                                Image(gImg.imageName)
-                                    .resizable()
-                                    .scaledToFill()
-                                    .frame(minWidth: 0, maxWidth: .infinity, minHeight: 180, maxHeight: 180)
-                                    .clipShape(RoundedRectangle(cornerRadius: 18))
-                                    .onTapGesture {
-                                        // UserMedia-Liste leeren
-                                        fullScreenMedia = []
-                                        
-                                        // Normale Images befüllen
-                                        fullScreenImages = albumImages.map { Image($0.imageName) }
-                                        fullScreenIndex = index
-                                        withAnimation(.spring()) { isFullScreen = true }
-                                    }
-                            }
                         }
                     }
-                    
-                    // --- 3. UPLOAD BUTTON (Nur bei "Eigene") ---
-                    if album == "Eigene" {
-                        PhotosPicker(selection: $selectedItems, matching: .images) {
-                            HStack {
-                                Image(systemName: "plus.circle.fill")
-                                Text("Bild hinzufügen")
-                            }
-                            .font(.headline).foregroundColor(.white.opacity(0.8))
-                            .frame(maxWidth: .infinity).padding(.vertical, 18)
-                            .background(RoundedRectangle(cornerRadius: 22).stroke(Color.white.opacity(0.1), lineWidth: 1.5))
+                }
+
+                if album == "Eigene" {
+                    PhotosPicker(selection: $selectedItems, matching: .images) {
+                        HStack {
+                            Image(systemName: "plus.circle.fill")
+                            Text("Bild hinzufügen")
                         }
-                        .onChange(of: selectedItems) { _, newValue in loadImages(from: newValue) }
-                        .padding(.top, 10)
+                        .font(.headline).foregroundColor(.white.opacity(0.8))
+                        .frame(maxWidth: .infinity).padding(.vertical, 18)
+                        .background(RoundedRectangle(cornerRadius: 22).stroke(Color.white.opacity(0.1), lineWidth: 1.5))
                     }
-                    
-                } else {
-                    // --- 4. ALBEN ÜBERSICHT (DEIN ORIGINAL DESIGN) ---
-                    let allAlbums = ["Wald & Moos", "Sommer & Strand", "Nacht & Sterne", "Eigene"]
-                    
-                    LazyVGrid(columns: [GridItem(.flexible(), spacing: 15), GridItem(.flexible(), spacing: 15)], spacing: 20) {
-                        ForEach(allAlbums, id: \.self) { albumName in
-                            Button(action: { withAnimation(.spring()) { selectedAlbum = albumName } }) {
-                                VStack(alignment: .leading, spacing: 8) {
-                                    ZStack {
-                                        RoundedRectangle(cornerRadius: 22)
-                                            .fill(Color.white.opacity(0.05))
-                                            .frame(height: 160)
-                                        
-                                        if albumName == "Eigene" {
-                                            Image(systemName: "folder.badge.plus")
-                                                .font(.system(size: 40))
-                                                .foregroundColor(.blue.opacity(0.5))
-                                        } else {
-                                            // VORSCHAU DER ALTEN BILDER
-                                            let albumImages = galleryImages.filter { $0.category == albumName }
-                                            if let firstImg = albumImages.first {
-                                                Image(firstImg.imageName)
-                                                    .resizable()
-                                                    .scaledToFill()
-                                                    .frame(minWidth: 0, maxWidth: .infinity, minHeight: 160, maxHeight: 160)
-                                                    .clipShape(RoundedRectangle(cornerRadius: 22))
-                                            }
+                    .onChange(of: selectedItems) { _, newValue in loadImages(from: newValue) }
+                    .padding(.top, 10)
+                }
+                
+            } else {
+                let allAlbums = ["Wald & Moos", "Sommer & Strand", "Nacht & Sterne", "Eigene"]
+                
+                LazyVGrid(columns: [GridItem(.flexible(), spacing: 15), GridItem(.flexible(), spacing: 15)], spacing: 20) {
+                    ForEach(allAlbums, id: \.self) { albumName in
+                        Button(action: { withAnimation(.spring()) { selectedAlbum = albumName } }) {
+                            VStack(alignment: .leading, spacing: 8) {
+                                ZStack {
+                                    RoundedRectangle(cornerRadius: 22)
+                                        .fill(Color.white.opacity(0.05))
+                                        .frame(height: 160)
+                                    
+                                    if albumName == "Eigene" {
+                                        Image(systemName: "folder.badge.plus")
+                                            .font(.system(size: 40))
+                                            .foregroundColor(.blue.opacity(0.5))
+                                    } else {
+                                        let albumImages = galleryImages.filter { $0.category == albumName }
+                                        if let firstImg = albumImages.first {
+                                            Image(firstImg.imageName)
+                                                .resizable()
+                                                .scaledToFill()
+                                                .frame(minWidth: 0, maxWidth: .infinity, minHeight: 160, maxHeight: 160)
+                                                .clipShape(RoundedRectangle(cornerRadius: 22))
                                         }
                                     }
-                                    
-                                    Text(albumName).font(.system(size: 16, weight: .bold)).foregroundColor(.white).padding(.leading, 5)
-                                    
-                                    let imageCount = albumName == "Eigene" ? mediaManager.savedImages.count : galleryImages.filter { $0.category == albumName }.count
-                                    Text("\(imageCount) Bilder").font(.caption).foregroundColor(.white.opacity(0.4)).padding(.leading, 5)
                                 }
+                                
+                                Text(albumName).font(.system(size: 16, weight: .bold)).foregroundColor(.white).padding(.leading, 5)
+                                
+                                let imageCount = albumName == "Eigene" ? mediaManager.savedImages.count : galleryImages.filter { $0.category == albumName }.count
+                                Text("\(imageCount) Bilder").font(.caption).foregroundColor(.white.opacity(0.4)).padding(.leading, 5)
                             }
                         }
                     }
                 }
             }
         }
-    
+    }
 
     private func sectionTitle(_ title: String) -> some View {
         Text(title).font(.title3.bold()).foregroundColor(.white).frame(maxWidth: .infinity, alignment: .leading).padding(.top, 10)
@@ -457,13 +418,10 @@ struct Beruhigung: View {
         return String(format: "%02d:%02d", minutes, seconds)
     }
 
-    // MARK: - Bilder Speichern via MediaManager
     private func loadImages(from items: [PhotosPickerItem]) {
         for item in items {
             item.loadTransferable(type: Data.self) { result in
                 if case .success(let data) = result, let data = data {
-                    // Wir speichern die Daten kurz im Cache-Ordner ab,
-                    // damit der MediaManager sie permanent in den App-Ordner kopieren kann.
                     let tempURL = FileManager.default.temporaryDirectory.appendingPathComponent("\(UUID().uuidString).jpg")
                     do {
                         try data.write(to: tempURL)
@@ -478,15 +436,13 @@ struct Beruhigung: View {
         }
         selectedItems = []
     }
-    
-    // MARK: - VOLLBILDMODUS (MIT SWIPE)
+
     private func fullScreenImageView() -> some View {
         ZStack {
             Color.black.ignoresSafeArea()
             
             TabView(selection: $fullScreenIndex) {
                 
-                // 1. Eigene Bilder (UserMedia) anzeigen
                 if !fullScreenMedia.isEmpty {
                     ForEach(0..<fullScreenMedia.count, id: \.self) { index in
                         let media = fullScreenMedia[index]
@@ -500,7 +456,6 @@ struct Beruhigung: View {
                                     ProgressView().tint(.white)
                                 }
                             } else {
-                                // Sicherere Variante für lokale Bilder im Vollbild:
                                 if let data = try? Data(contentsOf: url), let uiImage = UIImage(data: data) {
                                     Image(uiImage: uiImage)
                                         .resizable()
@@ -511,7 +466,6 @@ struct Beruhigung: View {
                         .tag(index)
                     }
                 }
-                // 2. Vorgefertigte Bilder (Images) anzeigen
                 else if !fullScreenImages.isEmpty {
                     ForEach(0..<fullScreenImages.count, id: \.self) { index in
                         fullScreenImages[index]
@@ -523,19 +477,12 @@ struct Beruhigung: View {
             }
             .tabViewStyle(PageTabViewStyle(indexDisplayMode: .always))
             .ignoresSafeArea()
-            
-            // Close Button
-            VStack {
-                
-                Spacer()
-            }
         }
         .transition(.opacity)
         .zIndex(10)
     }
 }
 
-// MARK: - EXTERNE KOMPONENTEN
 struct CategoryButton: View {
     let title: String; let isActive: Bool
     var body: some View {
@@ -597,12 +544,10 @@ struct LocalImageThumbnail: View {
                     .resizable()
                     .aspectRatio(contentMode: .fill)
             } else {
-                // Ein Platzhalter, damit es keine Sprünge gibt
                 Color.gray.opacity(0.1)
             }
         }
         .task {
-            // Lädt das Bild asynchron im Hintergrund
             if let image = await loadThumbnail(from: url) {
                 self.loadedImage = image
             }
@@ -610,16 +555,14 @@ struct LocalImageThumbnail: View {
     }
 
     private func loadThumbnail(from url: URL) async -> UIImage? {
-        // Diese Funktion läuft im Hintergrund
         return await Task.detached(priority: .userInitiated) {
             guard let data = try? Data(contentsOf: url),
                   let source = CGImageSourceCreateWithData(data as CFData, nil) else { return nil }
             
-            // Hier passiert die Magie: Wir laden nur eine kleine Version des Bildes (Thumbnail)
             let options: [CFString: Any] = [
                 kCGImageSourceCreateThumbnailFromImageAlways: true,
                 kCGImageSourceCreateThumbnailWithTransform: true,
-                kCGImageSourceThumbnailMaxPixelSize: 300 // Max. 300 Pixel groß
+                kCGImageSourceThumbnailMaxPixelSize: 300
             ]
             
             if let cgImage = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary) {
