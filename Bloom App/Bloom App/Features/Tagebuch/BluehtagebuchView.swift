@@ -128,7 +128,7 @@ struct DiaryView: View {
                             withAnimation(.spring()) { currentStep = 3 }
                         }
                     } else if currentStep == 3 {
-                        editorScreen(title: "Freie Seite", text: $freeJournalText) {
+                        editorScreen(title: "Erzähle was du möchtest, du bist frei.", text: $freeJournalText) {
                             withAnimation(.spring()) { currentStep = 4 }
                         }
                     } else {
