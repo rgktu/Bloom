@@ -102,7 +102,7 @@ struct ContentView: View {
                     
                     VStack(spacing: 14) {
                         Button(action: { path.append("login") }) {
-                            Text("Kostenlos anmelden")
+                            Text("Anmelden")
                                 .font(.headline)
                                 .foregroundColor(.white)
                                 .frame(maxWidth: .infinity)

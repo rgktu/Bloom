@@ -93,7 +93,7 @@ struct AccountEinstellungen: View {
                 Spacer()
             }
             
-            Text("Notfallkontakte")
+            Text("Account Einstellungen")
                 .font(.system(size: 18, weight: .bold))
                 .foregroundColor(.white)
         }

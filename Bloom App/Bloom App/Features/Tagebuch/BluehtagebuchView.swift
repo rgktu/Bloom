@@ -11,34 +11,23 @@ struct DiaryView: View {
     @State private var freeJournalText: String = ""
     @State private var randomPrompts: [String] = []
     
-    
-    
-    
     let allQuestions = [
-          
-            "Wofür bist du heute besonders dankbar?",
-            "Was war der schönste Moment deines Tages?",
-            "Was hat dich heute zum Lächeln gebracht?",
-            
-         
-            "Was hast du heute nur für dich selbst getan?",
-            "Wie hast du heute für deinen Körper gesorgt?",
-            "Welche Begegnung oder welches Gespräch tat dir heute gut?",
-            
-          
-            "Worauf bist du heute stolz (auch wenn es eine Kleinigkeit ist)?",
-            "Was hat dir heute Energie gegeben?",
-            "Gibt es etwas, das du heute gerne loslassen möchtest?",
-            "Welcher Gedanke hat dich heute am meisten begleitet?",
-            
-        
-            "Wenn der heutige Tag ein Buchkapitel wäre, wie hieße es?",
-            "Was nimmst du als Erkenntnis aus dem heutigen Tag mit?"
-        ]
+        "Wofür bist du heute besonders dankbar?",
+        "Was war der schönste Moment deines Tages?",
+        "Was hat dich heute zum Lächeln gebracht?",
+        "Was hast du heute nur für dich selbst getan?",
+        "Wie hast du heute für deinen Körper gesorgt?",
+        "Welche Begegnung oder welches Gespräch tat dir heute gut?",
+        "Worauf bist du heute stolz (auch wenn es eine Kleinigkeit ist)?",
+        "Was hat dir heute Energie gegeben?",
+        "Gibt es etwas, das du heute gerne loslassen möchtest?",
+        "Welcher Gedanke hat dich heute am meisten begleitet?",
+        "Wenn der heutige Tag ein Buchkapitel wäre, wie hieße es?",
+        "Was nimmst du als Erkenntnis aus dem heutigen Tag mit?"
+    ]
 
     var body: some View {
         ZStack {
-           
             ZStack {
                 Color(red: 0.03, green: 0.05, blue: 0.12)
                 Circle()
@@ -46,7 +35,6 @@ struct DiaryView: View {
                     .frame(width: 450, height: 450)
                     .blur(radius: 80)
                     .offset(x: animateGradient ? 100 : -100, y: animateGradient ? -150 : 150)
-                
                 Circle()
                     .fill(Color.purple.opacity(0.15))
                     .frame(width: 400, height: 400)
@@ -62,7 +50,6 @@ struct DiaryView: View {
             }
 
             VStack(spacing: 0) {
-            
                 headerView
                     .padding(.horizontal, 25)
                     .padding(.top, 10)
@@ -85,15 +72,16 @@ struct DiaryView: View {
                                         Text(prompt)
                                             .font(.system(size: 16, weight: .medium))
                                             .foregroundColor(.white)
+                                            .multilineTextAlignment(.center)
+                                            .lineLimit(nil)
+                                            .fixedSize(horizontal: false, vertical: true)
                                             .padding(20)
-                                            .frame(maxWidth: .infinity, alignment: .leading)
-
+                                            .frame(maxWidth: .infinity)
                                             .background(RoundedRectangle(cornerRadius: 25, style: .continuous).fill(Color.white.opacity(0.07)))
                                     }
                                 }
                                 
                                 HStack(spacing: 20) {
-                                    
                                     Button(action: {
                                         withAnimation(.easeInOut) { refreshPrompts() }
                                     }) {
@@ -117,6 +105,7 @@ struct DiaryView: View {
                                             .foregroundColor(.blue)
                                     }
                                 }
+                                .frame(maxWidth: .infinity)
                                 .padding(.top, 10)
                             }
                             Spacer()
@@ -150,8 +139,6 @@ struct DiaryView: View {
                 .font(.title3.bold())
                 .foregroundColor(.white)
                 .padding(.horizontal, 25)
-            
-            
             TextEditor(text: text)
                 .scrollContentBackground(.hidden)
                 .padding(20)
@@ -159,9 +146,7 @@ struct DiaryView: View {
                 .foregroundColor(.white)
                 .font(.system(size: 18))
                 .padding(.horizontal, 20)
-            
             Spacer()
-            
             Button(action: onNext) {
                 HStack {
                     Text("Weiter")
@@ -209,30 +194,26 @@ struct DiaryView: View {
             Image(systemName: "sparkles")
                 .font(.system(size: 80))
                 .foregroundStyle(LinearGradient(colors: [.blue, .purple], startPoint: .topLeading, endPoint: .bottomTrailing))
-            
             Text("Gespeichert")
                 .font(.system(size: 32, weight: .bold, design: .rounded))
                 .foregroundColor(.white)
-            
             Spacer()
-            
             Button("Fertig") {
-                            
-                            manager.addBluehEntry(
-                                mood: 5.0,
-                                promptQuestion: selectedPrompt,
-                                promptAnswer: promptAnswer,
-                                freeText: freeJournalText
-                            )
-                            dismiss()
-                        }
-                .font(.headline)
-                .foregroundColor(.white)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 18)
-                .background(Capsule().fill(Color.blue))
-                .padding(.horizontal, 40)
-                .padding(.bottom, 30)
+                manager.addBluehEntry(
+                    mood: 5.0,
+                    promptQuestion: selectedPrompt,
+                    promptAnswer: promptAnswer,
+                    freeText: freeJournalText
+                )
+                dismiss()
+            }
+            .font(.headline)
+            .foregroundColor(.white)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 18)
+            .background(Capsule().fill(Color.blue))
+            .padding(.horizontal, 40)
+            .padding(.bottom, 30)
         }
     }
 }

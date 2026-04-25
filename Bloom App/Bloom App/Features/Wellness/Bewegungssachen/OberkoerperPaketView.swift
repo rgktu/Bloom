@@ -1,5 +1,3 @@
-
-
 import SwiftUI
 
 struct OberkoerperPaketView: View {
@@ -422,7 +420,7 @@ struct OberkoerperPaketView: View {
 
                 Spacer()
             }
-            .padding(.horizontal, 24)
+            .padding(.horizontal, 44)
         }
     }
 
@@ -638,59 +636,63 @@ struct OberkoerperPaketView: View {
         restartAction: @escaping () -> Void,
         skipAction: @escaping () -> Void
     ) -> some View {
-        ZStack {
-            VStack {
-                Spacer()
+        GeometryReader { geo in
+            let safeBottom = geo.safeAreaInsets.bottom
 
-                Button(action: restartAction) {
-                    Text("Neu")
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(.white)
-                        .frame(width: 140, height: 42)
-                        .background(
-                            Capsule()
-                                .fill(blue.opacity(0.85))
-                        )
-                }
-                .padding(.bottom, 50)
-            }
-
-            VStack {
-                Spacer()
-
-                HStack {
-                    Button(action: backAction) {
-                        HStack(spacing: 5) {
-                            Image(systemName: "arrow.left")
-                            Text("Zurück")
-                        }
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(Color.white.opacity(0.6))
-                    }
-
+            ZStack {
+                // Center: "Neu" höher setzen
+                VStack {
                     Spacer()
-                }
-                .padding(.horizontal, 24)
-                .padding(.bottom, 2)
-            }
-
-            VStack {
-                Spacer()
-
-                HStack {
-                    Spacer()
-
-                    Button(action: skipAction) {
-                        HStack(spacing: 5) {
-                            Text("Überspringen")
-                            Image(systemName: "arrow.right")
-                        }
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(Color.white.opacity(0.6))
+                    Button(action: restartAction) {
+                        Text("Neu")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(.white)
+                            .frame(width: 150, height: 44)
+                            .background(
+                                Capsule()
+                                    .fill(blue.opacity(0.85))
+                            )
                     }
+                    .padding(.bottom, safeBottom + 26) // höher als vorher (war 50 fix)
                 }
-                .padding(.horizontal, 24)
-                .padding(.bottom, 2)
+
+                // Links: Zurück mit mehr Luft und etwas mehr Icon/Text-Abstand
+                VStack {
+                    Spacer()
+                    HStack {
+                        Button(action: backAction) {
+                            HStack(spacing: 8) {
+                                Image(systemName: "arrow.left")
+                                Text("Zurück")
+                            }
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(Color.white.opacity(0.72))
+                            .contentShape(Rectangle())
+                        }
+                        Spacer()
+                    }
+                    .padding(.horizontal, 26)
+                    .padding(.bottom, safeBottom + 10)
+                }
+
+                // Rechts: Überspringen mit mehr Luft und etwas mehr Icon/Text-Abstand
+                VStack {
+                    Spacer()
+                    HStack {
+                        Spacer()
+                        Button(action: skipAction) {
+                            HStack(spacing: 8) {
+                                Text("Überspringen")
+                                Image(systemName: "arrow.right")
+                            }
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(Color.white.opacity(0.72))
+                            .contentShape(Rectangle())
+                        }
+                    }
+                    .padding(.horizontal, 26)
+                    .padding(.bottom, safeBottom + 10)
+                }
             }
         }
     }

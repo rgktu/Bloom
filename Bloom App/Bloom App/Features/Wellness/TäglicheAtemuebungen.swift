@@ -98,10 +98,13 @@ struct AtemuebungView: View {
 
                 case .active:
                     Text("Tägliche Atemübungen")
-                        .font(.title).fontWeight(.bold).foregroundStyle(.white).padding(.top, 85)
+                        .font(.system(size: 16, weight: .medium))
+                        .foregroundColor(.white.opacity(0.5))
+                        .padding(.top, 85)
+                    
                     VStack(spacing: 15) {
                         Text(isPaused ? "PAUSIERT" : statusText.uppercased())
-                            .font(.system(size: 20, weight: .bold))
+                            .font(.system(size: 32, weight: .bold))
                             .foregroundStyle(isPaused ? Color.white.opacity(0.3) : Color(red: 47/255, green: 138/255, blue: 177/255))
                             .tracking(2)
                         
@@ -334,8 +337,4 @@ struct OrbitDotsRing: View {
             }
         }
     }
-}
-
-#Preview {
-    AtemuebungView(selectedTab: .constant("wind"))
 }

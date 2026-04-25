@@ -138,11 +138,13 @@ struct BreathingSpaceView: View {
     private var activeExerciseScreen: some View {
         VStack(spacing: 25) {
             Text(technique.title)
-                .font(.system(size: 22, weight: .bold)).foregroundStyle(.white).padding(.top, 60)
+                .font(.system(size: 16, weight: .medium))
+                .foregroundColor(.white.opacity(0.5))
+                .padding(.top, 60)
             
             VStack(spacing: 25) {
                 Text(isPaused ? "PAUSIERT" : statusText.uppercased())
-                    .font(.system(size: 16, weight: .bold))
+                    .font(.system(size: 32, weight: .bold))
                     .foregroundStyle(isPaused ? Color.white.opacity(0.4) : themeBlue)
                     .tracking(3)
                 
