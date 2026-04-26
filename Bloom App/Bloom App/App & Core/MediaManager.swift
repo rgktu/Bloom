@@ -209,3 +209,77 @@ class MediaManager: ObservableObject {
         return URL(string: "about:blank")!
     }
 }
+struct MediaView: View { // Oder wie deine View heißt
+    @StateObject var mediaManager = MediaManager()
+    
+    // WICHTIG: Das hier muss rein, damit das Handy weiß, welches Bild offen ist
+    @State private var selectedMedia: UserMedia? = nil
+    
+    var body: some View {
+        ScrollView {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 100))]) {
+                ForEach(mediaManager.savedImages) { image in
+                    // Klick-Logik hinzufügen
+                    Button(action: {
+                        self.selectedMedia = image // Hier wird das Bild "aktiviert"
+                    }) {
+                        AsyncImage(url: mediaManager.url(for: image)) { img in
+                            img.resizable().aspectRatio(contentMode: .fill)
+                        } placeholder: {
+                            Color.gray
+                        }
+                        .frame(width: 100, height: 100)
+                        .clipped()
+                    }
+                }
+            }
+        }
+        // HIER kommt die Verbindung zur neuen Detail-Datei:
+        .fullScreenCover(item: $selectedMedia) { media in
+            ImageDetailView(media: media, manager: mediaManager)
+        }
+    }
+}
+// Diese View sorgt für das "Raus-Swipen" und den sichtbaren X-Button
+struct ImageDetailView: View {
+    let media: UserMedia
+    let manager: MediaManager
+    @Environment(\.dismiss) var dismiss
+    @State private var offset: CGSize = .zero
+
+    var body: some View {
+        ZStack {
+            Color.black.ignoresSafeArea()
+                .opacity(1.0 - Double(offset.height / 500))
+
+            AsyncImage(url: manager.url(for: media)) { img in
+                img.resizable().aspectRatio(contentMode: .fit)
+            } placeholder: { ProgressView() }
+            .offset(y: offset.height)
+            .gesture(
+                DragGesture().onChanged { self.offset = $0.translation }
+                    .onEnded { _ in
+                        if self.offset.height > 100 { dismiss() }
+                        else { withAnimation { self.offset = .zero } }
+                    }
+            )
+
+            // Button mit extra viel Abstand nach oben für echte Handys
+            VStack {
+                HStack {
+                    Spacer()
+                    Button(action: { dismiss() }) {
+                        Image(systemName: "xmark.circle.fill")
+                            .font(.system(size: 35))
+                            .foregroundColor(.white)
+                            .padding(20)
+                            .background(Color.black.opacity(0.4).clipShape(Circle()))
+                    }
+                    .padding(.top, 60) // SCHIEBT DEN BUTTON INS SICHTFELD
+                    .padding(.trailing, 20)
+                }
+                Spacer()
+            }
+        }
+    }
+}
