@@ -30,9 +30,16 @@ struct SplashView: View {
                             .scaledToFit()
                             .frame(width: 450, height: 450)
                         
-                        Text("Bloom")
-                            .font(.system(size: 65, weight: .bold))
-                            .foregroundColor(.white)
+                        VStack(spacing: 8) {
+                            Text("Bloom")
+                                .font(.system(size: 65, weight: .bold))
+                                .foregroundColor(.white)
+                            
+                            Text("wachse über dich hinaus")
+                                .font(.system(size: 18, weight: .medium, design: .serif))
+                                .foregroundColor(.white.opacity(0.8))
+                                .italic()
+                        }
                     }
                     .scaleEffect(size)
                     .opacity(opacity)

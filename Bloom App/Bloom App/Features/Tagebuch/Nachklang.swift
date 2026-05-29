@@ -59,13 +59,13 @@ struct DiaryEntryView: View {
                         Spacer()
                         switch currentStep {
                         case 1:
+                            // FIX: colorInvert + colorMultiply entfernt → Uhrzeit ist jetzt weiß erkennbar
                             StepContent(title: "Um wie viel Uhr fing es ungefähr an?", onCancel: { dismiss() }) {
                                 HStack(spacing: 10) {
                                     DatePicker("", selection: $time, displayedComponents: .hourAndMinute)
                                         .datePickerStyle(.wheel)
                                         .labelsHidden()
-                                        .colorInvert()
-                                        .colorMultiply(.white)
+                                        .colorScheme(.dark)
                                         .frame(width: 200)
                                     Text("Uhr")
                                         .font(.title3.bold())
@@ -73,16 +73,20 @@ struct DiaryEntryView: View {
                                 }
                             } onNext: { nextStep() }
                             
-                        case 2: StepContent(title: "Wo warst du?", onCancel: { dismiss() }) {
-                                OptionGrid(options: ["Zuhause", "Arbeit/Schule", "Unterwegs", "Supermarkt", "Draußen", "Anderer Ort"], selection: $location, showTextField: $locationCustom, customTag: "Anderer Ort")
+                        case 2:
+                            // FIX: "Unterwegs" aus Ortsoptionen entfernt (ergibt keinen Sinn als Ort)
+                            StepContent(title: "Wo warst du?", onCancel: { dismiss() }) {
+                                OptionGrid(options: ["Zuhause", "Arbeit/Schule", "Supermarkt", "Draußen", "Öffentliche Verkehrsmittel", "Anderer Ort"], selection: $location, showTextField: $locationCustom, customTag: "Anderer Ort")
                             } onNext: { nextStep() }
                             
                         case 3: StepContent(title: "Mit wem warst du?", onCancel: { dismiss() }) {
                                 OptionGrid(options: ["Allein", "Vertraute Person", "Mehrere Vertraute", "Unbekannte", "Menschenmenge"], selection: $company)
                             } onNext: { nextStep() }
                             
-                        case 4: StepContent(title: "Was hast du gerade gemacht?", onCancel: { dismiss() }) {
-                                OptionGrid(options: ["Ruhige Tätigkeit", "Unterwegs sein", "Sport", "Warten", "Vortrag", "Etwas anderes"], selection: $activity, showTextField: $activityCustom, customTag: "Etwas anderes")
+                        case 4:
+                            // FIX: "Unterwegs sein" durch "Pendeln/Fahren" ersetzt – passt besser zu "Was hast du gemacht?"
+                            StepContent(title: "Was hast du gerade gemacht?", onCancel: { dismiss() }) {
+                                OptionGrid(options: ["Ruhige Tätigkeit", "Pendeln/Fahren", "Sport", "Warten", "Vortrag/Präsentation", "Etwas anderes"], selection: $activity, showTextField: $activityCustom, customTag: "Etwas anderes")
                             } onNext: { nextStep() }
                             
                         case 5: StepContent(title: "Wie hoch war dein Stresslevel davor?", onCancel: { dismiss() }) {
@@ -109,11 +113,15 @@ struct DiaryEntryView: View {
                                 OptionGrid(options: ["Geflohen", "Hilfe gesucht", "Techniken", "Ablenkung", "Nichts", "Etwas anderes"], selection: $reaction, showTextField: $reactionCustom, customTag: "Etwas anderes")
                             } onNext: { nextStep() }
                             
-                        case 11: StepContent(title: "Wie lange dauerte es?", onCancel: { dismiss() }) {
-                                OptionGrid(options: ["< 5 Min", "5-15 Min", "15-30 Min", "> 30 Min"], selection: $duration)
+                        case 11:
+                            // FIX: "Ich weiß es nicht genau" als Option hinzugefügt
+                            StepContent(title: "Wie lange dauerte es?", onCancel: { dismiss() }) {
+                                OptionGrid(options: ["< 5 Min", "5-15 Min", "15-30 Min", "> 30 Min", "Ich weiß es nicht genau"], selection: $duration)
                             } onNext: { nextStep() }
                             
-                        case 12: StepContent(title: "Ist das Befürchtete eingetreten?", onCancel: { dismiss() }) {
+                        case 12:
+                            // FIX: Frage präziser formuliert
+                            StepContent(title: "Ist eingetreten, wovor du dich gefürchtet hast?", onCancel: { dismiss() }) {
                                 OptionGrid(options: ["Nein", "Ja", "Teilweise"], selection: $realityCheck)
                             } onNext: { nextStep() }
                             
@@ -151,7 +159,6 @@ struct DiaryEntryView: View {
         )
 
         manager.addEntry(entry)
-        // Hier zum Homescreen zurückkehren (dismiss schließt das aktuelle Fenster)
         dismiss()
     }
     

@@ -53,6 +53,7 @@ struct BreathingSpaceView: View {
         ZStack {
             darkBG.ignoresSafeArea()
 
+            // Header Navigation & Steuerung
             if exerciseState != .finished {
                 VStack {
                     HStack {
@@ -158,6 +159,7 @@ struct BreathingSpaceView: View {
             
             Spacer()
             
+            // Die Info-Box ist jetzt nur noch reiner Text und sieht nicht mehr aus wie ein Button
             RhythmInfoBox(description: technique.description)
                 .padding(.horizontal, 40)
                 .padding(.bottom, 80)
@@ -184,7 +186,13 @@ struct BreathingSpaceView: View {
         }
     }
 
+    // Setzt alle Werte korrekt zurück, bevor es losgeht
     private func startCountdownSequence() {
+        countdownValue = 3
+        isPaused = false
+        arcAngle = 0
+        circleScale = 1.0
+        
         withAnimation { exerciseState = .countdown }
         Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { timer in
             if countdownValue > 1 {
@@ -227,43 +235,68 @@ struct BreathingSpaceView: View {
         }
     }
 
+    // Geteilte Animation: Sorgt dafür, dass der Kreis bei Pause SOFORT anhält
     private func performPhase(text: String, duration: Int, targetScale: CGFloat, targetAngle: Double) async {
         statusText = text
         secondsLeft = duration
         
-        withAnimation(.easeInOut(duration: Double(duration))) {
-            circleScale = targetScale
-            arcAngle = targetAngle
-        }
+        let fps = 30
+        let totalSteps = duration * fps
+        let stepDuration = 1.0 / Double(fps)
+        let sleepNanos = UInt64(stepDuration * 1_000_000_000)
         
-        var elapsed = 0
-        while elapsed < duration {
+        let startAngle = arcAngle
+        let startScale = circleScale
+        let angleDiff = targetAngle - startAngle
+        let scaleDiff = targetScale - startScale
+        
+        var currentStep = 0
+        
+        while currentStep < totalSteps {
             if !isPaused {
-                try? await Task.sleep(nanoseconds: 1_000_000_000)
-                elapsed += 1
-                secondsLeft = duration - elapsed
+                try? await Task.sleep(nanoseconds: sleepNanos)
+                currentStep += 1
+                
+                let progress = Double(currentStep) / Double(totalSteps)
+                
+                // Weiches Ein- und Ausfedern (EaseInOut)
+                let easedProgress = (1.0 - cos(.pi * progress)) / 2.0
+                
+                withAnimation(.linear(duration: stepDuration)) {
+                    arcAngle = startAngle + (angleDiff * easedProgress)
+                    circleScale = startScale + (scaleDiff * easedProgress)
+                }
+                
+                // Aktualisiert die restlichen Sekunden
+                if currentStep % fps == 0 {
+                    secondsLeft = duration - (currentStep / fps)
+                }
             } else {
-                try? await Task.sleep(nanoseconds: 100_000_000)
+                // Bei Pause: Stoppt jede Bewegung und wartet
+                try? await Task.sleep(nanoseconds: 100_000_000) // Prüft alle 0.1s
             }
+            
+            // Bricht ab, wenn der Nutzer das "X" drückt
             if exerciseState != .active { break }
         }
     }
 }
 
+// Die Box sieht jetzt aus wie informativer Text und NICHT mehr wie ein Button
 struct RhythmInfoBox: View {
     let description: String
     var body: some View {
-        HStack(spacing: 15) {
-            Circle().fill(Color(red: 47/255, green: 138/255, blue: 177/255)).frame(width: 8, height: 8)
-            VStack(alignment: .leading, spacing: 2) {
-                Text("RHYTHMUS").font(.system(size: 10, weight: .bold)).foregroundColor(.white.opacity(0.4)).tracking(1)
-                Text(description).font(.system(size: 14, weight: .medium)).foregroundColor(.white)
-            }
-            Spacer()
+        VStack(spacing: 8) {
+            Text("RHYTHMUS")
+                .font(.system(size: 11, weight: .bold))
+                .foregroundColor(.white.opacity(0.4))
+                .tracking(2)
+            Text(description)
+                .font(.system(size: 16, weight: .semibold))
+                .foregroundColor(.white)
+                .multilineTextAlignment(.center)
         }
-        .padding(18)
-        .background(RoundedRectangle(cornerRadius: 20).fill(Color.white.opacity(0.05)))
-        .overlay(RoundedRectangle(cornerRadius: 20).stroke(Color.white.opacity(0.1), lineWidth: 1))
+        .padding(.vertical, 15)
     }
 }
 

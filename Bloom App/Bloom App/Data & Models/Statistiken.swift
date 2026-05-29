@@ -1,9 +1,17 @@
 import SwiftUI
+import FirebaseAuth
 
 struct Statistiken: View {
     @EnvironmentObject var manager: DiaryManager
+    @EnvironmentObject var settings: UserSettings
     
     let darkBG = Color(red: 0.03, green: 0.05, blue: 0.12)
+    
+    // FIX: Prüfen ob Nutzer wirklich eingeloggt ist (kein Gast)
+    private var isLoggedIn: Bool {
+        guard let user = Auth.auth().currentUser else { return false }
+        return !user.isAnonymous
+    }
     
     var body: some View {
         ZStack {
@@ -15,54 +23,106 @@ struct Statistiken: View {
                 .blur(radius: 80)
                 .offset(x: -150, y: -200)
             
-            ScrollView(showsIndicators: false) {
-                VStack(alignment: .leading, spacing: 35) {
-                    
-                    HStack(alignment: .top) {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text("NACHKLANG ANALYSE")
-                                .font(.system(size: 12, weight: .bold))
-                                .foregroundColor(.gray)
-                                .kerning(1.2)
-                            Text("Muster erkennen")
-                                .font(.system(size: 34, weight: .light))
-                                .foregroundColor(.white)
-                        }
-                        Spacer()
-                        Image(systemName: "chart.bar.fill")
-                            .foregroundColor(.white.opacity(0.5))
-                    }
-                    .padding(.horizontal, 25)
-                    .padding(.top, 20)
-                    
-                    VStack(alignment: .leading, spacing: 10) {
-                        Text("SYMPTOME")
+            if isLoggedIn {
+                // FIX: Muster nur für eingeloggte Nutzer anzeigen
+                statisticsContent
+            } else {
+                loginRequiredView
+            }
+        }
+    }
+    
+    // FIX: Hinweis-View für nicht eingeloggte Nutzer
+    private var loginRequiredView: some View {
+        VStack(spacing: 30) {
+            
+            HStack(alignment: .top) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("NACHKLANG ANALYSE")
+                        .font(.system(size: 12, weight: .bold))
+                        .foregroundColor(.gray)
+                        .kerning(1.2)
+                    Text("Muster erkennen")
+                        .font(.system(size: 34, weight: .light))
+                        .foregroundColor(.white)
+                }
+                Spacer()
+                Image(systemName: "chart.bar.fill")
+                    .foregroundColor(.white.opacity(0.5))
+            }
+            .padding(.horizontal, 25)
+            .padding(.top, 20)
+            
+            Spacer()
+            
+            VStack(spacing: 20) {
+                Image(systemName: "lock.fill")
+                    .font(.system(size: 50))
+                    .foregroundColor(.white.opacity(0.3))
+                
+                Text("Konto erforderlich")
+                    .font(.system(size: 22, weight: .bold))
+                    .foregroundColor(.white)
+                
+                Text("Um deine Muster zu erkennen und Statistiken zu sehen, melde dich mit einem Konto an. Deine Einträge werden sicher gespeichert und sind nur für dich sichtbar.")
+                    .font(.system(size: 15))
+                    .foregroundColor(.white.opacity(0.5))
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 40)
+            }
+            
+            Spacer()
+        }
+    }
+    
+    private var statisticsContent: some View {
+        ScrollView(showsIndicators: false) {
+            VStack(alignment: .leading, spacing: 35) {
+                
+                HStack(alignment: .top) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("NACHKLANG ANALYSE")
                             .font(.system(size: 12, weight: .bold))
                             .foregroundColor(.gray)
-                            .padding(.horizontal, 25)
-                        
-                        ZenCloudView(entries: manager.entries)
-                            .frame(height: 200)
+                            .kerning(1.2)
+                        Text("Muster erkennen")
+                            .font(.system(size: 34, weight: .light))
+                            .foregroundColor(.white)
                     }
-                    
-                    VStack(alignment: .leading, spacing: 40) {
-                        
-                        StatGroup(title: "TÄTIGKEITEN", data: calculateTopTwo(for: \.activity))
-                        
-                        StatGroup(title: "HÄUFIGSTE ORTE", data: calculateTopTwo(for: \.location))
-                        
-                        StatGroup(title: "UMFELD", data: calculateTopTwo(for: \.company))
-                        
-                        StatGroup(title: "ERSTE ANZEICHEN", data: calculateTopTwo(for: \.firstNotice))
-                        
-                        StatGroup(title: "REAKTIONEN", data: calculateTopTwo(for: \.reaction))
-                        
-                        StatGroup(title: "TAGESZEIT", data: calculateTimeStats())
-                    }
-                    .padding(.horizontal, 25)
-                    
-                    Color.clear.frame(height: 120)
+                    Spacer()
+                    Image(systemName: "chart.bar.fill")
+                        .foregroundColor(.white.opacity(0.5))
                 }
+                .padding(.horizontal, 25)
+                .padding(.top, 20)
+                
+                VStack(alignment: .leading, spacing: 10) {
+                    Text("SYMPTOME")
+                        .font(.system(size: 12, weight: .bold))
+                        .foregroundColor(.gray)
+                        .padding(.horizontal, 25)
+                    
+                    ZenCloudView(entries: manager.entries)
+                        .frame(height: 200)
+                }
+                
+                VStack(alignment: .leading, spacing: 40) {
+                    
+                    StatGroup(title: "TÄTIGKEITEN", data: calculateTopTwo(for: \.activity))
+                    
+                    StatGroup(title: "HÄUFIGSTE ORTE", data: calculateTopTwo(for: \.location))
+                    
+                    StatGroup(title: "UMFELD", data: calculateTopTwo(for: \.company))
+                    
+                    StatGroup(title: "ERSTE ANZEICHEN", data: calculateTopTwo(for: \.firstNotice))
+                    
+                    StatGroup(title: "REAKTIONEN", data: calculateTopTwo(for: \.reaction))
+                    
+                    StatGroup(title: "TAGESZEIT", data: calculateTimeStats())
+                }
+                .padding(.horizontal, 25)
+                
+                Color.clear.frame(height: 120)
             }
         }
     }

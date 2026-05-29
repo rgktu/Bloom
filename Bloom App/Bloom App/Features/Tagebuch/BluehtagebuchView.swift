@@ -80,38 +80,37 @@ struct DiaryView: View {
                                             .background(RoundedRectangle(cornerRadius: 25, style: .continuous).fill(Color.white.opacity(0.07)))
                                     }
                                 }
-                                
-                                HStack(spacing: 20) {
-                                    Button(action: {
-                                        withAnimation(.easeInOut) { refreshPrompts() }
-                                    }) {
-                                        HStack {
-                                            Image(systemName: "arrow.clockwise")
-                                            Text("Neu laden")
-                                        }
-                                        .font(.system(size: 14, weight: .medium))
-                                        .foregroundColor(.white.opacity(0.5))
-                                        .padding(.vertical, 10)
-                                        .padding(.horizontal, 15)
-                                        .background(Capsule().fill(Color.white.opacity(0.1)))
-                                    }
-                                    
-                                    Button(action: {
-                                        selectedPrompt = "Freies Schreiben"
-                                        withAnimation(.spring()) { currentStep = 3 }
-                                    }) {
-                                        Text("Frei schreiben")
-                                            .font(.system(size: 14, weight: .bold))
-                                            .foregroundColor(.blue)
-                                    }
-                                }
-                                .frame(maxWidth: .infinity)
-                                .padding(.top, 10)
                             }
-                            Spacer()
+                            
+                            HStack(spacing: 20) {
+                                Button(action: {
+                                    withAnimation(.easeInOut) { refreshPrompts() }
+                                }) {
+                                    HStack {
+                                        Image(systemName: "arrow.clockwise")
+                                        Text("Neu laden")
+                                    }
+                                    .font(.system(size: 14, weight: .medium))
+                                    .foregroundColor(.white.opacity(0.5))
+                                    .padding(.vertical, 10)
+                                    .padding(.horizontal, 15)
+                                    .background(Capsule().fill(Color.white.opacity(0.1)))
+                                }
+                                
+                                Button(action: {
+                                    selectedPrompt = "Freies Schreiben"
+                                    withAnimation(.spring()) { currentStep = 3 }
+                                }) {
+                                    Text("Frei schreiben")
+                                        .font(.system(size: 14, weight: .bold))
+                                        .foregroundColor(.blue)
+                                }
+                            }
+                            .frame(maxWidth: .infinity)
+                            .padding(.top, 10)
                         }
-                        .padding(.horizontal, 25)
-                        
+                        .padding(.horizontal, 25) // <-- Hier ist das Padding nun an der richtigen Stelle!
+                        Spacer()
                     } else if currentStep == 2 {
                         editorScreen(title: selectedPrompt, text: $promptAnswer) {
                             withAnimation(.spring()) { currentStep = 3 }
@@ -164,27 +163,30 @@ struct DiaryView: View {
     }
 
     private var headerView: some View {
-        HStack {
-            Button(action: {
-                if currentStep > 1 && currentStep < 4 {
-                    withAnimation { currentStep -= 1 }
-                } else {
-                    dismiss()
+        ZStack {
+            HStack {
+                Button(action: {
+                    if currentStep > 1 && currentStep < 4 {
+                        withAnimation { currentStep -= 1 }
+                    } else {
+                        dismiss()
+                    }
+                }) {
+                    Image(systemName: currentStep > 1 && currentStep < 4 ? "chevron.left" : "xmark")
+                        .font(.system(size: 15, weight: .bold))
+                        .foregroundColor(.white.opacity(0.6))
+                        .padding(12)
+                        .background(Circle().fill(.white.opacity(0.1)))
                 }
-            }) {
-                Image(systemName: currentStep > 1 && currentStep < 4 ? "chevron.left" : "xmark")
-                    .font(.system(size: 15, weight: .bold))
-                    .foregroundColor(.white.opacity(0.6))
-                    .padding(12)
-                    .background(Circle().fill(.white.opacity(0.1)))
+                Spacer()
+                Text("\(min(currentStep, 3))/3")
+                    .font(.system(size: 14, weight: .bold, design: .monospaced))
+                    .foregroundColor(.white.opacity(0.4))
             }
-            Spacer()
-            Text("Blühungstagebuch").font(.headline).foregroundColor(.white)
-            Spacer()
-            Text("\(min(currentStep, 3))/3")
-                .font(.system(size: 14, weight: .bold, design: .monospaced))
-                .foregroundColor(.white.opacity(0.4))
-                .frame(width: 50)
+            
+            Text("Blühungstagebuch")
+                .font(.headline)
+                .foregroundColor(.white)
         }
     }
 
