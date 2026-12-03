@@ -1,48 +1,62 @@
 
-# 🌸 BLOOM – Unterstützung bei Panikattacken
+# 💠 BLOOM
 
 <p align="center">
   <img src="bloom-preview.png" alt="BLOOM App Preview" width="100%">
 </p>
 
 <p align="center">
-  <strong>Du bist nicht allein. Ein kleiner Schritt zu mehr Sicherheit und Ruhe.</strong>
+  **Unterstützung bei Panikattacken**
+  
+  *Du bist nicht allein. Ein kleiner Schritt zu mehr Sicherheit und Ruhe.*
 </p>
 
 ---
 
-## 📌 Über das Projekt
+## 🔹 App-Demo
+
+<!--
+MP4 im GitHub-README-Editor hochladen.
+Die von GitHub erzeugte Video-URL anschließend
+hier auf eine eigene Zeile setzen.
+-->
+
+https://github.com/user-attachments/assets/VIDEO-ID
+
+---
+
+## 🔹 Über das Projekt
 
 **BLOOM** ist eine mobile Anwendung, die Menschen unterstützt, die unter Panikattacken und starken Angstgefühlen leiden.
 
 Die App bietet verschiedene Funktionen, um persönliche Erfahrungen zu dokumentieren, mögliche Auslöser zu erkennen und in belastenden Situationen schnell Unterstützung zu erreichen.
 
-Ziel ist es, eine einfach bedienbare und alltagsnahe digitale Unterstützung zu schaffen, die Betroffenen hilft, ihre persönlichen Erfahrungen besser zu verstehen und bewusster mit Angst und Stress umzugehen.
+Ziel ist es, eine einfach bedienbare und alltagsnahe digitale Unterstützung zu schaffen.
 
-## ✨ Funktionen
+## 💠 Funktionen
 
-- **📖 Persönliches Tagebuch:** Schnelle Dokumentation von Gefühlen, Gedanken und Panikattacken.
-- **🆘 Notfallfunktion:** Versand vorbereiteter Notfallnachrichten an ausgewählte Vertrauenspersonen.
-- **📍 Standortübermittlung:** Optionale Übermittlung des aktuellen Standorts im Notfall.
-- **🌬️ Atemübungen:** Geführte Atemtechniken zur Unterstützung in belastenden Situationen.
-- **🧘 Entspannungsübungen:** Sanfte Bewegungs- und Körperübungen zum Umgang mit Anspannung und Unruhe.
-- **📊 Persönliche Auswertung:** Erkennung wiederkehrender Situationen, möglicher Auslöser und individueller Muster.
+- 🔹 **Persönliches Tagebuch:** Dokumentation von Gefühlen, Gedanken und Panikattacken.
+- 🔹 **Notfallfunktion:** Versand vorbereiteter Nachrichten an Vertrauenspersonen.
+- 🔹 **Standortübermittlung:** Optionale Übermittlung des aktuellen Standorts.
+- 🔹 **Atemübungen:** Geführte Atemtechniken für belastende Situationen.
+- 🔹 **Entspannungsübungen:** Sanfte Bewegungs- und Körperübungen.
+- 🔹 **Persönliche Auswertung:** Erkennung wiederkehrender Situationen und möglicher Auslöser.
 
-## 📔 Persönliches Tagebuch
+## 🔹 Persönliches Tagebuch
 
-Das Tagebuch ermöglicht eine unkomplizierte Dokumentation persönlicher Erfahrungen, ohne lange Texte verfassen zu müssen.
+Das Tagebuch ermöglicht eine unkomplizierte Dokumentation persönlicher Erfahrungen.
 
-Die gesammelten Einträge können dabei helfen, langfristig folgende Zusammenhänge zu erkennen:
+Die gesammelten Einträge helfen dabei, langfristig Zusammenhänge zu erkennen:
 
 - Situationen, in denen Panikattacken auftreten
 - Orte und Umstände, die häufiger mit Angst verbunden sind
 - Wiederkehrende Gedanken und Gefühle
 - Mögliche persönliche Auslöser
-- Hilfreiche Strategien zur Bewältigung schwieriger Situationen
+- Hilfreiche Strategien zur Bewältigung
 
 Die Auswertungen dienen der persönlichen Reflexion und stellen keine medizinische Diagnose dar.
 
-## 🆘 Notfallfunktion
+## 🔹 Notfallfunktion
 
 In einer akuten Angstsituation kann es schwierig sein, selbstständig Hilfe zu organisieren.
 
@@ -50,7 +64,7 @@ BLOOM soll diesen Prozess vereinfachen. Über eine schnell erreichbare Notfallfu
 
 Sofern aktiviert und berechtigt, kann zusätzlich der aktuelle Standort übermittelt werden.
 
-## 🌿 Entspannung und Atemübungen
+## 🔹 Entspannung und Atemübungen
 
 BLOOM bietet verschiedene Übungen zur Unterstützung in belastenden Momenten:
 
@@ -60,28 +74,26 @@ BLOOM bietet verschiedene Übungen zur Unterstützung in belastenden Momenten:
 - Übungen zur Körperwahrnehmung
 - Entspannung bei innerer Unruhe
 
-## 🎯 Projektziel
+## 🔹 Projektziel
 
 Das Ziel von BLOOM ist die Entwicklung einer benutzerfreundlichen mobilen Anwendung, die Menschen mit Panikattacken im Alltag unterstützt.
 
-Durch die Verbindung von Tagebuch, Notfallfunktion, persönlichen Auswertungen und Entspannungsübungen soll eine zentrale Anlaufstelle für die persönliche Selbsthilfe entstehen.
+Die Kombination aus Tagebuch, Notfallfunktion, persönlichen Auswertungen und Entspannungsübungen soll helfen, eigene Muster besser zu verstehen und in schwierigen Situationen leichter Unterstützung zu erreichen.
 
-BLOOM soll Nutzern helfen, eigene Muster besser zu verstehen, persönliche Fortschritte festzuhalten und in schwierigen Situationen leichter Unterstützung zu erreichen.
-
-## 🔒 Datenschutz und Sicherheit
+## 🔹 Datenschutz und Sicherheit
 
 Der Schutz persönlicher Daten hat bei BLOOM einen hohen Stellenwert.
 
-Insbesondere folgende Informationen erfordern einen verantwortungsvollen Umgang:
+Besonders sensible Informationen sind:
 
 - Persönliche Tagebucheinträge
 - Emotionale und gesundheitsbezogene Angaben
 - Standortinformationen
 - Hinterlegte Notfallkontakte
 
-Datenschutz und sichere Datenübertragung sollen daher zentrale Bestandteile der Entwicklung sein.
+Datenschutz und sichere Datenübertragung sollen zentrale Bestandteile der Entwicklung sein.
 
-## ⚠️ Medizinischer Hinweis
+## 🔹 Medizinischer Hinweis
 
 BLOOM ist eine unterstützende Selbsthilfe-Anwendung und ersetzt keine ärztliche oder psychotherapeutische Behandlung.
 
@@ -92,5 +104,5 @@ Bei akuten medizinischen Notfällen ist unverzüglich der örtliche Notruf zu ko
 ---
 
 <p align="center">
-  <strong>🌸 BLOOM – Kleine Schritte. Mehr Verständnis. Mehr Sicherheit.</strong>
+  💠 **BLOOM – Kleine Schritte. Mehr Verständnis. Mehr Sicherheit.**
 </p>
