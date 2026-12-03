@@ -1,7 +1,15 @@
 
 # 🌸 BLOOM – Unterstützung bei Panikattacken
 
-> Du bist nicht allein. Ein kleiner Schritt zu mehr Sicherheit und Ruhe.
+<p align="center">
+  <img src="bloom-preview.png" alt="BLOOM App Preview" width="100%">
+</p>
+
+<p align="center">
+  <strong>Du bist nicht allein. Ein kleiner Schritt zu mehr Sicherheit und Ruhe.</strong>
+</p>
+
+---
 
 ## 📌 Über das Projekt
 
@@ -83,4 +91,6 @@ Bei akuten medizinischen Notfällen ist unverzüglich der örtliche Notruf zu ko
 
 ---
 
-**BLOOM – Kleine Schritte. Mehr Verständnis. Mehr Sicherheit.**
+<p align="center">
+  <strong>🌸 BLOOM – Kleine Schritte. Mehr Verständnis. Mehr Sicherheit.</strong>
+</p>
