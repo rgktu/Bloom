@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  *Unterstützung bei Panikattacken*
+  Unterstützung bei Panikattacken
   
   *Du bist nicht allein. Ein kleiner Schritt zu mehr Sicherheit und Ruhe.*
 </p>
@@ -98,5 +98,5 @@ Bei akuten medizinischen Notfällen ist unverzüglich der örtliche Notruf zu ko
 ---
 
 <p align="center">
-  💠 *BLOOM – Kleine Schritte. Mehr Verständnis. Mehr Sicherheit.*
+  💠 BLOOM – Kleine Schritte. Mehr Verständnis. Mehr Sicherheit.
 </p>
