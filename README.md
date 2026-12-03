@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  **Unterstützung bei Panikattacken**
+  *Unterstützung bei Panikattacken*
   
   *Du bist nicht allein. Ein kleiner Schritt zu mehr Sicherheit und Ruhe.*
 </p>
@@ -15,13 +15,7 @@
 
 ## 🔹 App-Demo
 
-<!--
-MP4 im GitHub-README-Editor hochladen.
-Die von GitHub erzeugte Video-URL anschließend
-hier auf eine eigene Zeile setzen.
--->
-
-https://github.com/user-attachments/assets/VIDEO-ID
+[▶️ BLOOM App-Demo ansehen](BLOOM.mp4)
 
 ---
 
@@ -104,5 +98,5 @@ Bei akuten medizinischen Notfällen ist unverzüglich der örtliche Notruf zu ko
 ---
 
 <p align="center">
-  💠 **BLOOM – Kleine Schritte. Mehr Verständnis. Mehr Sicherheit.**
+  💠 *BLOOM – Kleine Schritte. Mehr Verständnis. Mehr Sicherheit.*
 </p>
